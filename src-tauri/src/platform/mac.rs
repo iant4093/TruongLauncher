@@ -309,8 +309,9 @@ fn user_id() -> Option<u32> {
         .map(|m| m.uid())
 }
 
-/// Moves the app to the Trash, with its login item, and with its data when asked.
+/// Moves the app to the Trash, with its login items and helpers, and with its data when asked.
 pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> Result<(), String> {
+    run_app_cleanup(&installed.location, delete_data);
     for agent in launch_agents_for(&installed.location) {
         if let Some(uid) = user_id() {
             let _ = Command::new("/bin/launchctl")
@@ -328,8 +329,63 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
         for path in data_paths(app) {
             super::trash_if_present(&path)?;
         }
+        for (path, keep) in super::extra_data_paths(app) {
+            super::trash_keeping(&path, keep)?;
+        }
     }
     Ok(())
+}
+
+/// Runs the app's own uninstall clean-up (`--uninstall-cleanup`, plus `--delete-data`), which
+/// stops its helpers, removes what it registered and, when asked, data it keeps elsewhere
+/// (sign-ins, a replay buffer on another drive). Only builds whose Info.plist has
+/// `TruongUninstallCleanup` know the switch; older ones would open their window instead.
+fn run_app_cleanup(bundle: &Path, delete_data: bool) {
+    let Ok(info) = plist::from_file::<_, plist::Dictionary>(bundle.join("Contents/Info.plist"))
+    else {
+        return;
+    };
+    if info
+        .get("TruongUninstallCleanup")
+        .and_then(plist::Value::as_boolean)
+        != Some(true)
+    {
+        return;
+    }
+    let Some(exe) = info
+        .get("CFBundleExecutable")
+        .and_then(plist::Value::as_string)
+        .filter(|e| !e.is_empty() && !e.contains('/') && *e != "..")
+    else {
+        return;
+    };
+    let mut command = Command::new(bundle.join("Contents/MacOS").join(exe));
+    command.arg("--uninstall-cleanup");
+    if delete_data {
+        command.arg("--delete-data");
+    }
+    let Ok(mut child) = command
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+    else {
+        return;
+    };
+    let started = std::time::Instant::now();
+    loop {
+        match child.try_wait() {
+            Ok(None) if started.elapsed() < std::time::Duration::from_secs(60) => {
+                std::thread::sleep(std::time::Duration::from_millis(200));
+            }
+            Ok(None) | Err(_) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return;
+            }
+            Ok(Some(_)) => return,
+        }
+    }
 }
 
 /// The app's settings, caches and saved state, by its identifier.
@@ -338,7 +394,7 @@ pub fn data_paths(app: &CatalogApp) -> Vec<PathBuf> {
         return Vec::new();
     };
     let lib = home.join("Library");
-    let mut paths = vec![
+    vec![
         lib.join("Application Support").join(id),
         lib.join("Caches").join(id),
         lib.join("WebKit").join(id),
@@ -346,15 +402,7 @@ pub fn data_paths(app: &CatalogApp) -> Vec<PathBuf> {
         lib.join("Saved Application State")
             .join(format!("{id}.savedState")),
         lib.join("Preferences").join(format!("{id}.plist")),
-    ];
-    if let Kind::Desktop(d) = app.kind {
-        paths.extend(
-            d.extra_data
-                .iter()
-                .filter_map(|&dir| super::settings_dir(dir)),
-        );
-    }
-    paths
+    ]
 }
 
 pub fn trash_item(path: &Path) -> Result<(), String> {

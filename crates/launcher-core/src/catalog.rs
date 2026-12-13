@@ -30,7 +30,22 @@ pub struct Desktop {
     pub auto_update: Option<SettingsDir>,
     /// Extra data folders to move to the Trash on "Also delete data", besides the
     /// identifier-named ones.
-    pub extra_data: &'static [SettingsDir],
+    pub extra_data: &'static [ExtraData],
+}
+
+/// A data folder an app keeps outside its identifier-named folders.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExtraData {
+    pub dir: SettingsDir,
+    /// Entries directly inside `dir` that hold the user's own files (photos sent from the
+    /// phone, for example) and are never deleted.
+    pub keep: &'static [&'static str],
+}
+
+impl ExtraData {
+    pub const fn all(dir: SettingsDir) -> Self {
+        Self { dir, keep: &[] }
+    }
 }
 
 /// A folder under the per-user data roots.
@@ -42,6 +57,13 @@ pub enum SettingsDir {
     /// `~/Library/Application Support/<name>` on Mac, `%APPDATA%\<name>` on Windows
     /// (`dirs::data_dir`).
     RoamingData(&'static str),
+    /// `~/Library/Application Support/<mac>` on Mac, `%LOCALAPPDATA%\<windows>` on Windows,
+    /// for folders named differently on each (the `directories` crate's `ProjectDirs`).
+    /// `windows` may hold more than one folder, separated by `\`.
+    PerOs {
+        mac: &'static str,
+        windows: &'static str,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -58,6 +80,8 @@ pub struct MacNative {
     pub sums_keys: &'static [&'static str],
     /// `UserDefaults` key for the app's own "install updates automatically" switch.
     pub auto_update_default: Option<&'static str>,
+    /// Data folders besides the identifier-named ones, moved to the Trash on "Also delete data".
+    pub extra_data: &'static [ExtraData],
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -154,7 +178,7 @@ const fn desktop(
     identifier: &'static str,
     pubkey: &'static str,
     auto_update: Option<SettingsDir>,
-    extra_data: &'static [SettingsDir],
+    extra_data: &'static [ExtraData],
 ) -> CatalogApp {
     CatalogApp {
         id,
@@ -180,7 +204,11 @@ pub const APPS: &[CatalogApp] = &[
         "com.iantruong.truongphoto",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU5N0Y3OEMzM0FBNkM0NUMKUldSY3hLWTZ3M2gvV1ZMVnBOUUgrY05zR1ZDMnlrbTBDUmFvRzFOVjVaR0p1K1V0RXFtQlhBRjgK",
         Some(SettingsDir::LocalData("com.iantruong.truongphoto")),
-        &[],
+        // Library, thumbnails, caches and models; `uploads` holds photos sent from the phone.
+        &[ExtraData {
+            dir: SettingsDir::LocalData("TruongPhoto"),
+            keep: &["uploads"],
+        }],
     ),
     desktop(
         "truongsync",
@@ -189,7 +217,7 @@ pub const APPS: &[CatalogApp] = &[
         "com.iantruong.truongsync",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE1M0FBQTJDMUZBRTUwQkIKUldTN1VLNGZMS282RmVjMDVxb3IvcWJiMjZEcXBmMXNBNDVkb2hpaXFZZFB2NXJtZUxGaUFVT1gK",
         Some(SettingsDir::RoamingData("TruongSync")),
-        &[SettingsDir::RoamingData("TruongSync")],
+        &[ExtraData::all(SettingsDir::RoamingData("TruongSync"))],
     ),
     desktop(
         "truongclips",
@@ -198,7 +226,11 @@ pub const APPS: &[CatalogApp] = &[
         "com.truong.clips",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlBOTM1NzZGNjQ4MEMxRTQKUldUa3dZQmtiMWVUbWc4bnRzV3k0ZGlOVSt5VXhMNVJ1U0xsK1hPakdmYlJzUVpxUC84RnVYZVMK",
         Some(SettingsDir::LocalData("com.truong.clips")),
-        &[],
+        // Settings, library, replay buffer, previews and models. Saved clips are elsewhere.
+        &[ExtraData::all(SettingsDir::PerOs {
+            mac: "com.truong.TruongClips",
+            windows: "truong\\TruongClips",
+        })],
     ),
     desktop(
         "truongstream",
@@ -241,6 +273,7 @@ pub const APPS: &[CatalogApp] = &[
             },
             sums_keys: &["pXOVZv2innD/hYJWcZzApiY/QbiqiHYfsRI5f4JGf5k="],
             auto_update_default: Some("installUpdatesAutomatically"),
+            extra_data: &[ExtraData::all(SettingsDir::RoamingData("TruongCleaner"))],
         }),
     },
     CatalogApp {
@@ -255,6 +288,7 @@ pub const APPS: &[CatalogApp] = &[
             tags: TagStyle::Semver,
             sums_keys: &[],
             auto_update_default: None,
+            extra_data: &[],
         }),
     },
     CatalogApp {

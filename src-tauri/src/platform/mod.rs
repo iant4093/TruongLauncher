@@ -1,6 +1,6 @@
 //! What differs between macOS and Windows: finding an installed app, installing, removing,
 //! opening and quitting it.
-use launcher_core::catalog::{CatalogApp, Kind, SettingsDir};
+use launcher_core::catalog::{CatalogApp, ExtraData, Kind, SettingsDir};
 use std::path::{Path, PathBuf};
 
 #[cfg(target_os = "macos")]
@@ -48,6 +48,13 @@ pub fn settings_dir(dir: SettingsDir) -> Option<PathBuf> {
         }
         .map(|d| d.join(name)),
         SettingsDir::RoamingData(name) => dirs::data_dir().map(|d| d.join(name)),
+        SettingsDir::PerOs { mac, windows } => {
+            if cfg!(target_os = "windows") {
+                dirs::data_local_dir().map(|d| windows.split('\\').fold(d, |d, part| d.join(part)))
+            } else {
+                dirs::data_dir().map(|d| d.join(mac))
+            }
+        }
     }
 }
 
@@ -106,6 +113,49 @@ pub fn trash_if_present(path: &Path) -> Result<(), String> {
         return Ok(());
     }
     trash_item(path)
+}
+
+/// The extra data folders an app lists in the catalog, each with the entries to keep.
+pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static str])> {
+    let extra: &[ExtraData] = match app.kind {
+        Kind::Desktop(d) => d.extra_data,
+        Kind::MacNative(n) => n.extra_data,
+        Kind::Ios(_) | Kind::Web(_) => &[],
+    };
+    extra
+        .iter()
+        .filter_map(|e| settings_dir(e.dir).map(|p| (p, e.keep)))
+        .collect()
+}
+
+/// Moves `path` to the Trash or Recycle Bin, except the entries directly inside it named in
+/// `keep` (the user's own files). The folder itself goes when nothing in it is kept.
+pub fn trash_keeping(path: &Path, keep: &[&str]) -> Result<(), String> {
+    let Ok(meta) = std::fs::symlink_metadata(path) else {
+        return Ok(());
+    };
+    if keep.is_empty() || !meta.is_dir() {
+        return trash_item(path);
+    }
+    let entries = std::fs::read_dir(path).map_err(|e| e.to_string())?;
+    let mut kept = false;
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let keep_it = name
+            .to_str()
+            .is_some_and(|n| keep.iter().any(|k| n.eq_ignore_ascii_case(k)));
+        let empty_dir = entry.file_type().is_ok_and(|t| t.is_dir())
+            && std::fs::read_dir(entry.path()).is_ok_and(|mut e| e.next().is_none());
+        if keep_it && !empty_dir {
+            kept = true;
+            continue;
+        }
+        trash_item(&entry.path())?;
+    }
+    if !kept {
+        trash_item(path)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
