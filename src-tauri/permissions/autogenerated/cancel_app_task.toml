@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cancel-app-task"
+description = "Enables the cancel_app_task command without any pre-configured scope."
+commands.allow = ["cancel_app_task"]
+
+[[permission]]
+identifier = "deny-cancel-app-task"
+description = "Denies the cancel_app_task command without any pre-configured scope."
+commands.deny = ["cancel_app_task"]

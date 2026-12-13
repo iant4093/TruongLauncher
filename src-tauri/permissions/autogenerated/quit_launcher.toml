@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-quit-launcher"
+description = "Enables the quit_launcher command without any pre-configured scope."
+commands.allow = ["quit_launcher"]
+
+[[permission]]
+identifier = "deny-quit-launcher"
+description = "Denies the quit_launcher command without any pre-configured scope."
+commands.deny = ["quit_launcher"]

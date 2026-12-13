@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-check-apps"
+description = "Enables the check_apps command without any pre-configured scope."
+commands.allow = ["check_apps"]
+
+[[permission]]
+identifier = "deny-check-apps"
+description = "Denies the check_apps command without any pre-configured scope."
+commands.deny = ["check_apps"]

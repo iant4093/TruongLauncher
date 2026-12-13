@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-clear-app-error"
+description = "Enables the clear_app_error command without any pre-configured scope."
+commands.allow = ["clear_app_error"]
+
+[[permission]]
+identifier = "deny-clear-app-error"
+description = "Denies the clear_app_error command without any pre-configured scope."
+commands.deny = ["clear_app_error"]

@@ -1,0 +1,35 @@
+/* TruongLauncher: the app list and its cards. Colours and spacing come from theme.css. */
+
+.app-group { margin-bottom: 22px; }
+.group-note { margin: -2px 0 10px; color: var(--text-muted); font-size: 12px; }
+.app-list { display: flex; flex-direction: column; gap: 8px; }
+
+.app-card { padding: 12px 14px; }
+.app-card-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.app-icon { flex: none; width: 48px; height: 48px; border-radius: 11px; }
+.app-card-text { flex: 1; min-width: 0; }
+.app-card-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.app-name { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+.app-blurb { margin-top: 2px; color: var(--text-secondary); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-version { margin-top: 3px; color: var(--text-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-card-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.app-card-actions .button { display: inline-flex; align-items: center; gap: 6px; }
+.app-progress { margin-top: 10px; }
+.app-progress > .is-indeterminate { animation: launcher-slide 1.2s ease-in-out infinite; }
+.app-error { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
+.app-error .icon-button { width: 22px; height: 22px; color: inherit; flex: none; }
+
+.nav-item .nav-count { margin-left: auto; min-width: 18px; padding: 0 6px; border-radius: 999px; background: #3a3a3a; color: var(--text-primary); font-size: 11px; line-height: 18px; text-align: center; }
+
+.check-row { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 13px; color: var(--text-primary); cursor: pointer; }
+.check-row + .confirm-actions { margin-top: 16px; }
+
+.view-actions .button { display: inline-flex; align-items: center; gap: 6px; }
+.spin { animation: launcher-spin 1s linear infinite; }
+
+@keyframes launcher-spin { to { transform: rotate(360deg); } }
+@keyframes launcher-slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .app-progress > .is-indeterminate { animation: none; }
+}
