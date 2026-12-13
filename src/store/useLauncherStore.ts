@@ -18,7 +18,8 @@ interface LauncherState {
   check: (force: boolean) => Promise<void>;
   install: (app: AppView) => Promise<void>;
   quitAndUpdate: (app: AppView) => Promise<void>;
-  updateAll: () => Promise<void>;
+  /** Updates the chosen apps together. Open ones are quit, updated and opened again. */
+  updateSelected: (apps: AppView[]) => Promise<void>;
   uninstall: (app: AppView, deleteData: boolean) => Promise<void>;
   open: (app: AppView) => Promise<void>;
   openPage: (app: AppView) => Promise<void>;
@@ -106,7 +107,7 @@ export const useLauncherStore = create<LauncherState>((set, get) => ({
     const ok = await confirmAction(
       `Quit ${app.name} and update it?`,
       'Quit and update',
-      `${app.name} closes, updates to ${app.latestVersion ?? 'the newest version'} and opens again. Anything unsaved in it may be lost.`,
+      `${app.name} closes once ${app.latestVersion ?? 'the new version'} has downloaded, then updates and opens again. Anything unsaved in it may be lost.`,
       'primary',
     );
     if (!ok) return;
@@ -117,16 +118,24 @@ export const useLauncherStore = create<LauncherState>((set, get) => ({
     }
   },
 
-  updateAll: async () => {
-    if (get().updatingAll) return;
+  updateSelected: async (apps) => {
+    if (get().updatingAll || apps.length === 0) return;
+    const open = apps.filter((a) => a.running);
+    if (open.length > 0) {
+      const names = open.map((a) => a.name).join(', ');
+      const ok = await confirmAction(
+        open.length === 1 ? `Quit ${names} and update it?` : `Quit ${names} and update them?`,
+        'Quit and update',
+        `${open.length === 1 ? 'It closes' : 'They close'} once the new version has downloaded, then update${open.length === 1 ? 's' : ''} and open${open.length === 1 ? 's' : ''} again. Anything unsaved may be lost.`,
+        'primary',
+      );
+      if (!ok) return;
+    }
     set({ updatingAll: true });
     try {
-      const result = await api.updateAll();
+      const result = await api.updateApps(apps.map((a) => a.id));
       const parts: string[] = [];
       if (result.updated.length > 0) parts.push(`Updated ${result.updated.join(', ')}.`);
-      if (result.skippedRunning.length > 0) {
-        parts.push(`${result.skippedRunning.join(', ')} ${result.skippedRunning.length === 1 ? 'is' : 'are'} open, so left as is.`);
-      }
       if (result.failed.length > 0) parts.push(`${result.failed.join(', ')} didn't update.`);
       if (parts.length === 0) parts.push('Everything is up to date.');
       const message = parts.join(' ');

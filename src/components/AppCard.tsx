@@ -178,7 +178,13 @@ const Actions: React.FC<{ app: AppView; onUninstall: () => void }> = ({ app, onU
   );
 };
 
-export const AppCard: React.FC<{ app: AppView }> = ({ app }) => {
+export interface CardSelect {
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}
+
+export const AppCard: React.FC<{ app: AppView; select?: CardSelect }> = ({ app, select }) => {
   const openPage = useLauncherStore((s) => s.openPage);
   const clearError = useLauncherStore((s) => s.clearError);
   const [confirmUninstall, setConfirmUninstall] = useState(false);
@@ -188,6 +194,16 @@ export const AppCard: React.FC<{ app: AppView }> = ({ app }) => {
   return (
     <div className="card app-card" data-testid={`app-${app.id}`}>
       <div className="app-card-main">
+        {select && (
+          <input
+            type="checkbox"
+            className="app-select"
+            aria-label={`Update ${app.name}`}
+            checked={select.checked}
+            disabled={select.disabled}
+            onChange={(e) => select.onChange(e.target.checked)}
+          />
+        )}
         <img className="app-icon" src={`/apps/${app.id}.png`} width={48} height={48} alt="" />
         <div className="app-card-text">
           <div className="app-card-title">

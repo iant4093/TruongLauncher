@@ -120,8 +120,11 @@ pub async fn quit_and_update_app(launcher: Launch<'_>, id: String) -> Result<Str
 }
 
 #[tauri::command]
-pub async fn update_all_apps(launcher: Launch<'_>) -> Result<UpdateAllResult, String> {
-    Ok(launcher.update_all().await)
+pub async fn update_apps(
+    launcher: Launch<'_>,
+    ids: Vec<String>,
+) -> Result<UpdateAllResult, String> {
+    Ok(launcher.update_apps(&ids).await)
 }
 
 #[tauri::command]

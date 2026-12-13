@@ -36,7 +36,6 @@ export interface AppView {
 
 export interface UpdateAllResult {
   updated: string[];
-  skippedRunning: string[];
   failed: string[];
 }
 

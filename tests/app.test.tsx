@@ -114,3 +114,32 @@ describe('formatAgo', () => {
     expect(formatAgo(now - 3 * 3600_000, now)).toBe('3 h ago');
   });
 });
+
+describe('updates screen', () => {
+  it('ticks every update, open apps too, and updates only what stays ticked', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const { UpdatesView } = await import('../src/views/UpdatesView');
+    act(() => {
+      useLauncherStore.setState({
+        loaded: true,
+        apps: [
+          app(),
+          app({ id: 'truongsync', name: 'TruongSync', running: true }),
+          app({ id: 'truongclips', name: 'TruongClips' }),
+        ],
+      });
+    });
+    const { container } = render(<UpdatesView />);
+    const main = () => container.querySelector('.view-header .button-primary') as HTMLButtonElement;
+    expect(screen.getByRole('button', { name: /Update all 3/ })).toBeTruthy();
+    expect(screen.getByText('1 open app quits, updates and opens again')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Update TruongSync'));
+    expect(screen.getByRole('button', { name: /^Update 2$/ })).toBeTruthy();
+    expect(screen.queryByText(/open app quits/)).toBeNull();
+    fireEvent.click(screen.getByLabelText('Select all'));
+    expect(screen.getByRole('button', { name: /Update all 3/ })).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Select all'));
+    expect(main().textContent).toBe('Update');
+    expect(main().disabled).toBe(true);
+  });
+});

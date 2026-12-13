@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-update-apps"
+description = "Enables the update_apps command without any pre-configured scope."
+commands.allow = ["update_apps"]
+
+[[permission]]
+identifier = "deny-update-apps"
+description = "Denies the update_apps command without any pre-configured scope."
+commands.deny = ["update_apps"]

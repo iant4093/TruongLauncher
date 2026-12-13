@@ -90,7 +90,6 @@ pub struct AppView {
 #[serde(rename_all = "camelCase")]
 pub struct UpdateAllResult {
     pub updated: Vec<String>,
-    pub skipped_running: Vec<String>,
     pub failed: Vec<String>,
 }
 
@@ -99,6 +98,7 @@ pub struct Launcher {
     net: Net,
     entries: Mutex<HashMap<&'static str, Entry>>,
     sys: Mutex<sysinfo::System>,
+    swap_lock: tokio::sync::Mutex<()>,
     store: Store,
     settings: Mutex<Settings>,
     download_dir: PathBuf,
@@ -155,6 +155,7 @@ impl Launcher {
             net,
             entries: Mutex::new(entries),
             sys: Mutex::new(sysinfo::System::new()),
+            swap_lock: tokio::sync::Mutex::new(()),
             store,
             settings: Mutex::new(settings),
             download_dir,
@@ -451,6 +452,16 @@ impl Launcher {
     /// Installs or updates an app that is closed. Downloads and checks first; nothing on the
     /// computer changes until the download has passed its check.
     pub async fn install(&self, id: &str) -> Result<String, String> {
+        self.update(id, false).await
+    }
+
+    /// Downloads and checks the new version while the app stays open, then quits it the way its
+    /// own Quit does, swaps the new version in and opens it again.
+    pub async fn quit_and_update(&self, id: &str) -> Result<String, String> {
+        self.update(id, true).await
+    }
+
+    async fn update(&self, id: &str, quit_open: bool) -> Result<String, String> {
         let app = find(id)?;
         if !platform::installable_here(app) {
             return Err(format!("{} can't be installed on this computer", app.name));
@@ -462,12 +473,43 @@ impl Launcher {
         } else {
             Action::Installing
         };
-        if !self.pids(app.id).is_empty() {
+        if !quit_open && !self.pids(app.id).is_empty() {
             return Err(format!("{} is open. Quit it first.", app.name));
         }
         let cancel = self.start_task(app.id, action)?;
-        let result = self.install_inner(app, existing, &cancel).await;
+        let result = self.install_inner(app, existing, &cancel, quit_open).await;
         self.finish_task(app.id, result)
+    }
+
+    fn set_action(&self, id: &str, action: Action) {
+        if let Some(task) = self
+            .entries
+            .lock()
+            .get_mut(id)
+            .and_then(|e| e.task.as_mut())
+        {
+            task.action = action;
+        }
+        self.emit(false);
+    }
+
+    /// Quits the app and waits for every one of its processes to end.
+    async fn quit_app(&self, app: &'static CatalogApp, pids: &[u32]) -> Result<(), String> {
+        let installed = self.installed(app.id).ok_or("The app isn't installed")?;
+        platform::request_quit(app, &installed, pids)?;
+        let started = Instant::now();
+        while !self.pids(app.id).is_empty() {
+            if started.elapsed() > QUIT_WAIT {
+                return Err(format!(
+                    "{} didn't quit, so it wasn't changed. Quit it yourself, then update.",
+                    app.name
+                ));
+            }
+            tokio::time::sleep(Duration::from_millis(500)).await;
+        }
+        // Give the app a moment to finish writing its files.
+        tokio::time::sleep(Duration::from_millis(800)).await;
+        Ok(())
     }
 
     async fn install_inner(
@@ -475,6 +517,7 @@ impl Launcher {
         app: &'static CatalogApp,
         existing: Option<Installed>,
         cancel: &AtomicBool,
+        quit_open: bool,
     ) -> Result<String, String> {
         let latest = self.latest_for(app).await?;
         if let Some(installed) = &existing {
@@ -492,12 +535,31 @@ impl Launcher {
             .fetch_verified(app, &latest, &dir, self.progress(app.id), cancel)
             .await
             .map_err(|e| e.to_string())?;
-        // The user may have opened the app while it downloaded.
-        if !self.pids(app.id).is_empty() {
-            return Err(format!(
-                "{} was opened, so it wasn't changed. Quit it and try again.",
-                app.name
-            ));
+        if cancel.load(Ordering::Relaxed) {
+            return Err(Error::Cancelled.to_string());
+        }
+        // One swap at a time, so installers never run side by side.
+        let _swap = self.swap_lock.lock().await;
+        let pids = self.pids(app.id);
+        let reopen = !pids.is_empty();
+        if reopen {
+            if !quit_open {
+                // The user opened the app while it downloaded.
+                return Err(format!(
+                    "{} was opened, so it wasn't changed. Quit it and try again.",
+                    app.name
+                ));
+            }
+            self.set_action(app.id, Action::Quitting);
+            self.quit_app(app, &pids).await?;
+            self.set_action(
+                app.id,
+                if existing.is_some() {
+                    Action::Updating
+                } else {
+                    Action::Installing
+                },
+            );
         }
         let installed =
             tokio::task::spawn_blocking(move || platform::install(app, &file, existing.as_ref()))
@@ -515,70 +577,37 @@ impl Launcher {
             s.failed_auto.remove(app.id);
         });
         let label = version_label(app, &installed.version);
+        if reopen {
+            // It was open before, so open it again on the new version.
+            if let Err(err) = platform::launch(&installed) {
+                tracing::warn!("{}: {err}", app.name);
+            }
+        }
         if let Some(entry) = self.entries.lock().get_mut(app.id) {
             entry.installed = Some(installed);
         }
         Ok(format!("{} {label} is installed", app.name))
     }
 
-    /// Quits an open app the way its own Quit does, waits for it to close, then updates it.
-    pub async fn quit_and_update(&self, id: &str) -> Result<String, String> {
-        let app = find(id)?;
-        self.refresh_local();
-        let installed = self.installed(app.id).ok_or("The app isn't installed")?;
-        let pids = self.pids(app.id);
-        if !pids.is_empty() {
-            self.start_task(app.id, Action::Quitting)?;
-            let quit = async {
-                platform::request_quit(app, &installed, &pids)?;
-                let started = Instant::now();
-                while !self.pids(app.id).is_empty() {
-                    if started.elapsed() > QUIT_WAIT {
-                        return Err(format!(
-                            "{} didn't quit. Quit it yourself, then update.",
-                            app.name
-                        ));
-                    }
-                    tokio::time::sleep(Duration::from_millis(500)).await;
-                }
-                // Give the app a moment to finish writing its files.
-                tokio::time::sleep(Duration::from_millis(800)).await;
-                Ok(())
-            }
-            .await;
-            self.finish_task(app.id, quit)?;
-        }
-        let message = self.install(id).await?;
-        // It was open before, so open it again on the new version.
-        if !pids.is_empty() {
-            if let Some(installed) = self.installed(app.id) {
-                if let Err(err) = platform::launch(&installed) {
-                    tracing::warn!("{}: {err}", app.name);
-                }
-            }
-        }
-        Ok(message)
-    }
-
-    /// Updates every installed app that is closed. Open apps are left alone; they update
-    /// themselves or wait for "Quit and update".
-    pub async fn update_all(&self) -> UpdateAllResult {
+    /// Updates the chosen apps together: downloads run side by side, open apps are quit, updated
+    /// and opened again, and the swaps happen one at a time.
+    pub async fn update_apps(&self, ids: &[String]) -> UpdateAllResult {
         self.check_updates(false).await;
         let mut result = UpdateAllResult::default();
-        for view in self.views() {
-            if !view.update_available || view.task.is_some() {
-                continue;
-            }
-            if view.running {
-                result.skipped_running.push(view.name.to_string());
-                continue;
-            }
-            match self.install(view.id).await {
-                Ok(_) => result.updated.push(view.name.to_string()),
-                Err(err) if err.contains("is open") || err.contains("was opened") => {
-                    result.skipped_running.push(view.name.to_string())
-                }
-                Err(_) => result.failed.push(view.name.to_string()),
+        let views = self.views();
+        let chosen: Vec<_> = views
+            .iter()
+            .filter(|v| ids.iter().any(|id| id == v.id))
+            .filter(|v| v.update_available && v.task.is_none())
+            .collect();
+        let runs = chosen
+            .iter()
+            .map(|v| async move { (v.name, self.update(v.id, true).await) });
+        for (name, outcome) in futures_util::future::join_all(runs).await {
+            match outcome {
+                Ok(_) => result.updated.push(name.to_string()),
+                Err(err) if err == Error::Cancelled.to_string() => {}
+                Err(_) => result.failed.push(name.to_string()),
             }
         }
         result

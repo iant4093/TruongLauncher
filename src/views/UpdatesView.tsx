@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, RefreshCw } from 'lucide-react';
 import { useLauncherStore } from '../store/useLauncherStore';
 import { AppCard } from '../components/AppCard';
@@ -10,11 +10,41 @@ export const UpdatesView: React.FC = () => {
   const apps = useLauncherStore((s) => s.apps);
   const checkedAt = useLauncherStore((s) => s.checkedAt);
   const updatingAll = useLauncherStore((s) => s.updatingAll);
-  const updateAll = useLauncherStore((s) => s.updateAll);
+  const updateSelected = useLauncherStore((s) => s.updateSelected);
 
   const pending = apps.filter((a) => a.updateAvailable);
-  const closed = pending.filter((a) => !a.running && !a.task);
-  const open = pending.filter((a) => a.running);
+  const pendingKey = pending.map((a) => a.id).join(',');
+  // Every app starts ticked; an unticked one stays unticked while it still has an update.
+  const [unticked, setUnticked] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const ids = new Set(pendingKey.split(','));
+    setUnticked((prev) => {
+      const next = new Set([...prev].filter((id) => ids.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [pendingKey]);
+
+  const selectable = pending.filter((a) => !a.task);
+  const selected = selectable.filter((a) => !unticked.has(a.id));
+  const allTicked = selectable.length > 0 && selected.length === selectable.length;
+  const openCount = selected.filter((a) => a.running).length;
+
+  const toggle = (id: string, on: boolean) =>
+    setUnticked((prev) => {
+      const next = new Set(prev);
+      if (on) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const toggleAll = (on: boolean) => setUnticked(on ? new Set() : new Set(selectable.map((a) => a.id)));
+
+  const label = updatingAll
+    ? 'Updating…'
+    : selected.length === 0
+      ? 'Update'
+      : allTicked
+        ? `Update all ${selected.length > 1 ? selected.length : ''}`.trim()
+        : `Update ${selected.length}`;
 
   return (
     <div className="view-content">
@@ -27,21 +57,15 @@ export const UpdatesView: React.FC = () => {
             <button
               type="button"
               className="button button-primary"
-              disabled={closed.length === 0 || updatingAll}
-              onClick={() => void updateAll()}
+              disabled={selected.length === 0 || updatingAll}
+              onClick={() => void updateSelected(selected)}
             >
               <RefreshCw size={14} className={updatingAll ? 'spin' : undefined} />
-              {updatingAll ? 'Updating…' : closed.length > 1 ? `Update all ${closed.length}` : 'Update all'}
+              {label}
             </button>
           </>
         }
       />
-      {open.length > 0 && (
-        <div className="warn-banner">
-          {open.map((a) => a.name).join(', ')} {open.length === 1 ? 'is' : 'are'} open. Update all leaves open
-          apps alone; use Quit and update, or let {open.length === 1 ? 'it' : 'them'} update when closed.
-        </div>
-      )}
       {pending.length === 0 ? (
         <EmptyState
           icon={<CheckCircle2 size={28} strokeWidth={1.5} />}
@@ -49,11 +73,41 @@ export const UpdatesView: React.FC = () => {
           description="New versions show up here. The launcher checks when it opens and every 6 hours."
         />
       ) : (
-        <div className="app-list">
-          {pending.map((app) => (
-            <AppCard key={app.id} app={app} />
-          ))}
-        </div>
+        <>
+          <div className="select-bar">
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={allTicked}
+                disabled={selectable.length === 0 || updatingAll}
+                onChange={(e) => toggleAll(e.target.checked)}
+              />
+              <span>Select all</span>
+            </label>
+            {openCount > 0 && (
+              <span className="select-note">
+                {openCount === 1 ? '1 open app quits' : `${openCount} open apps quit`}, updates and opens again
+              </span>
+            )}
+          </div>
+          <div className="app-list">
+            {pending.map((app) => (
+              <AppCard
+                key={app.id}
+                app={app}
+                select={
+                  app.task
+                    ? undefined
+                    : {
+                        checked: !unticked.has(app.id),
+                        disabled: updatingAll,
+                        onChange: (on) => toggle(app.id, on),
+                      }
+                }
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

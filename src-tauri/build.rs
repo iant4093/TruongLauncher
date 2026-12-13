@@ -4,7 +4,7 @@ const APP_COMMANDS: &[&str] = &[
     "check_apps",
     "install_app",
     "quit_and_update_app",
-    "update_all_apps",
+    "update_apps",
     "uninstall_app",
     "open_app",
     "open_app_page",

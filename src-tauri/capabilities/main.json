@@ -22,7 +22,7 @@
     "allow-check-apps",
     "allow-install-app",
     "allow-quit-and-update-app",
-    "allow-update-all-apps",
+    "allow-update-apps",
     "allow-uninstall-app",
     "allow-open-app",
     "allow-open-app-page",

@@ -149,7 +149,7 @@ pub fn run() {
             commands::check_apps,
             commands::install_app,
             commands::quit_and_update_app,
-            commands::update_all_apps,
+            commands::update_apps,
             commands::uninstall_app,
             commands::open_app,
             commands::open_app_page,
