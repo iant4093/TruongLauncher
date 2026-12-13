@@ -77,8 +77,8 @@ const UninstallDialog: React.FC<{ app: AppView; onClose: () => void }> = ({ app,
           {navigator.platform.startsWith('Win')
             ? `${app.name}'s uninstaller removes it`
             : `${app.name} moves to the Trash`}
-          , with anything it runs in the background or at login. Its settings and library stay unless you
-          tick the box. Your own photos, clips and exports are never deleted.
+          , with anything it runs in the background or at login, its logs and its caches. Its settings
+          and library stay unless you tick the box. Your own photos, clips and exports are never deleted.
         </p>
         <label className="check-row">
           <input type="checkbox" checked={deleteData} onChange={(e) => setDeleteData(e.target.checked)} />

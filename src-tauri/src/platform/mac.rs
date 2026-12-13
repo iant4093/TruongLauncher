@@ -325,6 +325,12 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
         let _ = std::fs::remove_file(&agent);
     }
     trash_item(&installed.location)?;
+    // Caches and logs rebuild by themselves, so they go on every uninstall.
+    if let (Some(id), Some(home)) = (identifier(app), home()) {
+        for dir in ["Caches", "Logs"] {
+            super::trash_if_present(&home.join("Library").join(dir).join(id))?;
+        }
+    }
     if delete_data {
         for path in data_paths(app) {
             super::trash_if_present(&path)?;
