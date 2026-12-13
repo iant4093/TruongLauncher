@@ -1,6 +1,5 @@
-//! Menu bar / system tray icon with a native menu: open the launcher, open an installed app,
-//! see how many updates wait, quit. A native menu shows over full-screen apps on macOS and costs
-//! nothing while closed.
+//! Menu bar / system tray icon. A left click opens the mini view; a right click shows a native
+//! menu: open the launcher, open an installed app, see how many updates wait, quit.
 use crate::apps::Launcher;
 use parking_lot::Mutex;
 use std::sync::Arc;
@@ -130,10 +129,11 @@ pub fn setup_system_tray(app: &AppHandle) -> tauri::Result<()> {
             if let TrayIconEvent::Click {
                 button: MouseButton::Left,
                 button_state: MouseButtonState::Up,
+                rect,
                 ..
             } = event
             {
-                show_main_window(tray.app_handle());
+                crate::tray_popover::toggle_tray_popover(tray.app_handle(), rect);
             }
         });
 

@@ -5,6 +5,7 @@ pub mod commands;
 pub mod platform;
 pub mod settings;
 pub mod tray;
+mod tray_popover;
 pub mod updater;
 
 use std::sync::Arc;
