@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "tray",
+  "description": "Capabilities of the TruongLauncher menu bar / tray mini view",
+  "windows": ["tray-popover"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-hide",
+    "core:window:allow-show",
+    "core:window:allow-set-focus",
+    "allow-list-apps",
+    "allow-check-apps",
+    "allow-update-apps",
+    "allow-open-app",
+    "allow-show-main-window-cmd",
+    "allow-quit-launcher"
+  ]
+}
