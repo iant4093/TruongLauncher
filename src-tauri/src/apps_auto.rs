@@ -11,6 +11,8 @@ const FIRST_CHECK: Duration = Duration::from_secs(3 * 60);
 const CHECK_EVERY: Duration = Duration::from_secs(6 * 60 * 60);
 /// How often a waiting update looks for a quiet moment.
 const TICK: Duration = Duration::from_secs(15 * 60);
+/// How often an app's waiting setting change looks for the app to be closed.
+const PENDING_TICK: Duration = Duration::from_secs(5 * 60);
 
 pub fn start(launcher: Arc<Launcher>) {
     if cfg!(debug_assertions) {
@@ -50,13 +52,16 @@ async fn run(launcher: Arc<Launcher>) {
                 }
             }
         }
-        let wait = if launcher.settings().apps_auto_update
+        let mut wait = if launcher.settings().apps_auto_update
             && !launcher.auto_update_candidates().is_empty()
         {
             TICK
         } else {
             CHECK_EVERY.saturating_sub(launcher.last_check_age().unwrap_or_default())
         };
+        if !launcher.settings().pending_app_settings.is_empty() {
+            wait = wait.min(PENDING_TICK);
+        }
         sleep_or_wake(&launcher, wait.max(Duration::from_secs(60))).await;
     }
 }

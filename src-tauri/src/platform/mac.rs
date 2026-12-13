@@ -52,16 +52,7 @@ fn read_bundle(app: &CatalogApp, bundle: &Path) -> Option<String> {
 /// Finds the app in /Applications, ~/Applications, or wherever macOS knows it to be.
 pub fn find_installed(app: &CatalogApp) -> Option<Installed> {
     let name = bundle_name(app)?;
-    let mut candidates = vec![PathBuf::from("/Applications").join(&name)];
-    if let Some(home) = home() {
-        candidates.push(home.join("Applications").join(&name));
-    }
-    if let Some(found) = identifier(app).and_then(launch_services_path) {
-        if !candidates.contains(&found) {
-            candidates.push(found);
-        }
-    }
-    candidates.into_iter().find_map(|bundle| {
+    let read = |bundle: PathBuf| {
         // Skip copies inside a mounted disk image or the Trash.
         if bundle.starts_with("/Volumes") || bundle.components().any(|c| c.as_os_str() == ".Trash")
         {
@@ -73,6 +64,16 @@ pub fn find_installed(app: &CatalogApp) -> Option<Installed> {
             location: bundle.clone(),
             launch: bundle,
         })
+    };
+    let mut usual = vec![PathBuf::from("/Applications").join(&name)];
+    if let Some(home) = home() {
+        usual.push(home.join("Applications").join(&name));
+    }
+    // The usual places first: asking Launch Services is slower, so only when they are empty.
+    usual.into_iter().find_map(read).or_else(|| {
+        identifier(app)
+            .and_then(launch_services_path)
+            .and_then(read)
     })
 }
 
@@ -364,6 +365,14 @@ pub fn trash_item(path: &Path) -> Result<(), String> {
         .map_err(|e| format!("Could not move {} to the Trash: {e}", path.display()))
 }
 
+/// `open` returns at once; wait for it on a side thread so it doesn't linger as a zombie
+/// process while the launcher keeps running.
+fn reap(mut child: std::process::Child) {
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+}
+
 pub fn launch(installed: &Installed) -> Result<(), String> {
     Command::new("/usr/bin/open")
         .arg(&installed.launch)
@@ -371,7 +380,7 @@ pub fn launch(installed: &Installed) -> Result<(), String> {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .map(|_| ())
+        .map(reap)
         .map_err(|e| format!("Could not open the app: {e}"))
 }
 
@@ -440,6 +449,6 @@ pub fn open_url(url: &str) -> Result<(), String> {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .map(|_| ())
+        .map(reap)
         .map_err(|e| format!("Could not open your browser: {e}"))
 }

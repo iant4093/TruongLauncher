@@ -185,7 +185,7 @@ export const useLauncherStore = create<LauncherState>((set, get) => ({
   downloadIpa: async (app) => {
     try {
       const saved = await api.downloadIpa(app.id);
-      if (saved) notifySuccess(`Saved ${app.name} to ${saved}`);
+      if (saved) notifySuccess(saved);
     } catch (err) {
       reportFailure(app.id, err);
     }

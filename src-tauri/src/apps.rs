@@ -548,7 +548,16 @@ impl Launcher {
             .await;
             self.finish_task(app.id, quit)?;
         }
-        self.install(id).await
+        let message = self.install(id).await?;
+        // It was open before, so open it again on the new version.
+        if !pids.is_empty() {
+            if let Some(installed) = self.installed(app.id) {
+                if let Err(err) = platform::launch(&installed) {
+                    tracing::warn!("{}: {err}", app.name);
+                }
+            }
+        }
+        Ok(message)
     }
 
     /// Updates every installed app that is closed. Open apps are left alone; they update
@@ -653,7 +662,14 @@ impl Launcher {
             self.update_settings(|s| {
                 s.last_downloaded.insert(app.id.to_string(), label);
             });
-            Ok(format!("Saved {} {}", app.name, latest.label))
+            let folder_name = folder
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_else(|| folder.display().to_string());
+            Ok(format!(
+                "Saved {} {} to {folder_name}",
+                app.name, latest.label
+            ))
         }
         .await;
         self.finish_task(app.id, result)
