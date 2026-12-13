@@ -105,8 +105,9 @@ pub fn install(
         .ok_or_else(|| "The installer finished, but the app wasn't found".to_string())
 }
 
-/// Runs the app's own uninstaller silently and waits for it to finish. Its data is moved to the
-/// Recycle Bin only when asked.
+/// Runs the app's own uninstaller silently and waits for it to finish. With `delete_data` it
+/// is the same as ticking "Delete app data" in the uninstaller (`/DELETEAPPDATA`), then what is
+/// left of the app's data goes to the Recycle Bin (older uninstallers ignore the switch).
 pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> Result<(), String> {
     let product = product(app).ok_or("This app can't be removed here")?;
     let key = uninstall_key(product).ok_or("The app's uninstaller wasn't found")?;
@@ -118,8 +119,12 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
     if !uninstaller.starts_with(&installed.location) || !uninstaller.is_file() {
         return Err("The app's uninstaller wasn't found".into());
     }
-    let status = Command::new(&uninstaller)
-        .arg("/S")
+    let mut command = Command::new(&uninstaller);
+    command.arg("/S");
+    if delete_data {
+        command.arg("/DELETEAPPDATA");
+    }
+    let status = command
         .creation_flags(CREATE_NO_WINDOW)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
@@ -144,6 +149,9 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
         for path in data_paths(app) {
             super::trash_if_present(&path)?;
         }
+        for (path, keep) in super::extra_data_paths(app) {
+            super::trash_keeping(&path, keep)?;
+        }
     }
     Ok(())
 }
@@ -152,17 +160,11 @@ pub fn data_paths(app: &CatalogApp) -> Vec<PathBuf> {
     let Kind::Desktop(d) = app.kind else {
         return Vec::new();
     };
-    let mut paths: Vec<PathBuf> = [dirs::data_dir(), dirs::data_local_dir()]
+    [dirs::data_dir(), dirs::data_local_dir()]
         .into_iter()
         .flatten()
         .map(|root| root.join(d.identifier))
-        .collect();
-    paths.extend(
-        d.extra_data
-            .iter()
-            .filter_map(|&dir| super::settings_dir(dir)),
-    );
-    paths
+        .collect()
 }
 
 pub fn trash_item(path: &Path) -> Result<(), String> {
