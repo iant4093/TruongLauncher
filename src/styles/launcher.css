@@ -19,7 +19,6 @@
 .app-error { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
 .app-error .icon-button { width: 22px; height: 22px; color: inherit; flex: none; }
 
-.nav-item .nav-count { margin-left: auto; min-width: 18px; padding: 0 6px; border-radius: 999px; background: var(--n-3a, #3a3a3a); color: var(--text-primary); font-size: 11px; line-height: 18px; text-align: center; }
 
 .check-row { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 13px; color: var(--text-primary); cursor: pointer; }
 .check-row + .confirm-actions { margin-top: 16px; }

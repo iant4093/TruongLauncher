@@ -45,14 +45,17 @@ if (cfgRaw) {
       : {};
 }
 const version = override.version ?? conf.version;
-const endpoint = override.plugins?.updater?.endpoints?.[0] ?? conf.plugins?.updater?.endpoints?.[0] ?? '';
+const endpoint =
+  override.plugins?.updater?.endpoints?.[0] ?? conf.plugins?.updater?.endpoints?.[0] ?? '';
 const targetTriple = extractFlag(args, '--target', '-t', false);
 
 const env = { ...process.env };
 if (!env.TAURI_SIGNING_PRIVATE_KEY && !env.TAURI_SIGNING_PRIVATE_KEY_PATH) {
   const keyFile = join(homedir(), '.tauri', `${APP_SLUG}.key`);
   if (!existsSync(keyFile)) {
-    console.error(`[release] No signing key. Run: npx tauri signer generate -w ~/.tauri/${APP_SLUG}.key`);
+    console.error(
+      `[release] No signing key. Run: npx tauri signer generate -w ~/.tauri/${APP_SLUG}.key`,
+    );
     process.exit(1);
   }
   env.TAURI_SIGNING_PRIVATE_KEY = readFileSync(keyFile, 'utf8');
@@ -61,17 +64,35 @@ env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ??= '';
 
 // The updater's public key lives beside the private key (CI reads it from a repository variable).
 const pubFile = join(homedir(), '.tauri', `${APP_SLUG}.key.pub`);
-if (!conf.plugins?.updater?.pubkey && !override.plugins?.updater?.pubkey && existsSync(pubFile) && !cfgRaw) {
-  args.push('--config', JSON.stringify({ plugins: { updater: { pubkey: readFileSync(pubFile, 'utf8').trim() } } }));
+if (
+  !conf.plugins?.updater?.pubkey &&
+  !override.plugins?.updater?.pubkey &&
+  existsSync(pubFile) &&
+  !cfgRaw
+) {
+  args.push(
+    '--config',
+    JSON.stringify({ plugins: { updater: { pubkey: readFileSync(pubFile, 'utf8').trim() } } }),
+  );
 }
 
 const tauriCli = join(root, 'node_modules', '@tauri-apps', 'cli', 'tauri.js');
-const build = spawnSync(process.execPath, [tauriCli, 'build', ...args], { cwd: root, env, stdio: 'inherit' });
+const build = spawnSync(process.execPath, [tauriCli, 'build', ...args], {
+  cwd: root,
+  env,
+  stdio: 'inherit',
+});
 if (build.status !== 0) process.exit(build.status ?? 1);
 
 const bundleCandidates = targetTriple
-  ? [join(root, 'target', targetTriple, 'release', 'bundle'), join(root, 'src-tauri', 'target', targetTriple, 'release', 'bundle')]
-  : [join(root, 'target', 'release', 'bundle'), join(root, 'src-tauri', 'target', 'release', 'bundle')];
+  ? [
+      join(root, 'target', targetTriple, 'release', 'bundle'),
+      join(root, 'src-tauri', 'target', targetTriple, 'release', 'bundle'),
+    ]
+  : [
+      join(root, 'target', 'release', 'bundle'),
+      join(root, 'src-tauri', 'target', 'release', 'bundle'),
+    ];
 const bundleDir = bundleCandidates.find((dir) => existsSync(dir)) ?? bundleCandidates[0];
 
 const isMac = process.platform === 'darwin';
@@ -83,12 +104,16 @@ const suffix = isMac ? '.app.tar.gz' : '-setup.exe';
 const file = existsSync(artifactDir)
   ? readdirSync(artifactDir)
       .filter((f) => f.endsWith(suffix))
-      .sort((a, b) => statSync(join(artifactDir, b)).mtimeMs - statSync(join(artifactDir, a)).mtimeMs)[0]
+      .sort(
+        (a, b) => statSync(join(artifactDir, b)).mtimeMs - statSync(join(artifactDir, a)).mtimeMs,
+      )[0]
   : null;
 
 if (file && existsSync(join(artifactDir, `${file}.sig`))) {
   const signature = readFileSync(join(artifactDir, `${file}.sig`), 'utf8').trim();
-  const baseUrl = endpoint.replace(/\/latest\.json$/, '').replace(/\/latest\/download$/, `/download/v${version}`);
+  const baseUrl = endpoint
+    .replace(/\/latest\.json$/, '')
+    .replace(/\/latest\/download$/, `/download/v${version}`);
   const manifest = {
     version,
     notes,

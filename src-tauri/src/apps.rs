@@ -246,7 +246,7 @@ impl Launcher {
             *last = Some(Instant::now());
         }
         let _ = self.handle.emit(EVENT, self.views());
-        crate::tray::refresh(&self.handle);
+        crate::tray_menu::refresh(&self.handle);
     }
 
     /// Reads what is installed and running. Cheap: a few small files and one process list.

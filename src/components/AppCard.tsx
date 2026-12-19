@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Download, ExternalLink, Globe, Play, RefreshCw, Trash2, X } from 'lucide-react';
-import { formatBytes } from '../lib/tauri';
+import { formatBytes } from '../lib/format';
 import { isTopEscapeLayer, popEscapeLayer, pushEscapeLayer } from '../lib/escapeStack';
 import { useLauncherStore } from '../store/useLauncherStore';
 import type { AppView, TaskView } from '../types/api';
@@ -16,9 +16,12 @@ const ACTION_TEXT: Record<TaskView['action'], string> = {
 
 /** What the app is doing now, in a few words. */
 export function taskLabel(task: TaskView): string {
-  if (task.action === 'uninstalling' || task.action === 'quitting') return `${ACTION_TEXT[task.action]}…`;
+  if (task.action === 'uninstalling' || task.action === 'quitting')
+    return `${ACTION_TEXT[task.action]}…`;
   if (task.total && task.downloaded >= task.total) {
-    return task.action === 'downloading' ? 'Checking the download…' : `${ACTION_TEXT[task.action]}…`;
+    return task.action === 'downloading'
+      ? 'Checking the download…'
+      : `${ACTION_TEXT[task.action]}…`;
   }
   if (task.downloaded > 0) {
     return task.total
@@ -77,11 +80,16 @@ const UninstallDialog: React.FC<{ app: AppView; onClose: () => void }> = ({ app,
           {navigator.platform.startsWith('Win')
             ? `${app.name}'s uninstaller removes it`
             : `${app.name} moves to the Trash`}
-          , with anything it runs in the background or at login, its logs and its caches. Its settings
-          and library stay unless you tick the box. Your own photos, clips and exports are never deleted.
+          , with anything it runs in the background or at login, its logs and its caches. Its
+          settings and library stay unless you tick the box. Your own photos, clips and exports are
+          never deleted.
         </p>
         <label className="check-row">
-          <input type="checkbox" checked={deleteData} onChange={(e) => setDeleteData(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={deleteData}
+            onChange={(e) => setDeleteData(e.target.checked)}
+          />
           <span>Also delete its settings and data</span>
         </label>
         <div className="confirm-actions">
@@ -156,11 +164,21 @@ const Actions: React.FC<{ app: AppView; onUninstall: () => void }> = ({ app, onU
     <>
       {app.updateAvailable &&
         (app.running ? (
-          <button type="button" className="button" disabled={updatingAll} onClick={() => void quitAndUpdate(app)}>
+          <button
+            type="button"
+            className="button"
+            disabled={updatingAll}
+            onClick={() => void quitAndUpdate(app)}
+          >
             <RefreshCw size={14} /> Quit and update
           </button>
         ) : (
-          <button type="button" className="button" disabled={updatingAll} onClick={() => void install(app)}>
+          <button
+            type="button"
+            className="button"
+            disabled={updatingAll}
+            onClick={() => void install(app)}
+          >
             <RefreshCw size={14} /> Update
           </button>
         ))}
@@ -192,7 +210,9 @@ export const AppCard: React.FC<{ app: AppView; select?: CardSelect }> = ({ app, 
   const clearError = useLauncherStore((s) => s.clearError);
   const [confirmUninstall, setConfirmUninstall] = useState(false);
   const task = app.task;
-  const percent = task?.total ? Math.min(100, Math.round((task.downloaded / task.total) * 100)) : null;
+  const percent = task?.total
+    ? Math.min(100, Math.round((task.downloaded / task.total) * 100))
+    : null;
 
   return (
     <div className="card app-card" data-testid={`app-${app.id}`}>
@@ -234,7 +254,10 @@ export const AppCard: React.FC<{ app: AppView; select?: CardSelect }> = ({ app, 
       </div>
       {task && (
         <div className="progress-bar app-progress" aria-hidden="true">
-          <div className={percent === null ? 'is-indeterminate' : ''} style={{ width: `${percent ?? 35}%` }} />
+          <div
+            className={percent === null ? 'is-indeterminate' : ''}
+            style={{ width: `${percent ?? 35}%` }}
+          />
         </div>
       )}
       {app.error && !task && (

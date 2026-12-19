@@ -3,8 +3,7 @@ import { CheckCircle2, RefreshCw } from 'lucide-react';
 import { useLauncherStore } from '../store/useLauncherStore';
 import { AppCard } from '../components/AppCard';
 import { EmptyState, ViewHeader } from '../components/ui';
-import { CheckButton } from './LibraryView';
-import { formatAgo } from '../lib/tauri';
+import { CheckButton, checkedLine } from './LibraryView';
 
 export const UpdatesView: React.FC = () => {
   const apps = useLauncherStore((s) => s.apps);
@@ -36,7 +35,8 @@ export const UpdatesView: React.FC = () => {
       else next.add(id);
       return next;
     });
-  const toggleAll = (on: boolean) => setUnticked(on ? new Set() : new Set(selectable.map((a) => a.id)));
+  const toggleAll = (on: boolean) =>
+    setUnticked(on ? new Set() : new Set(selectable.map((a) => a.id)));
 
   const label = updatingAll
     ? 'Updating…'
@@ -50,7 +50,7 @@ export const UpdatesView: React.FC = () => {
     <div className="view-content">
       <ViewHeader
         title="Updates"
-        subtitle={checkedAt ? `Checked ${formatAgo(checkedAt)}` : undefined}
+        subtitle={checkedAt ? checkedLine(checkedAt) : undefined}
         actions={
           <>
             <CheckButton />
@@ -86,7 +86,8 @@ export const UpdatesView: React.FC = () => {
             </label>
             {openCount > 0 && (
               <span className="select-note">
-                {openCount === 1 ? '1 open app quits' : `${openCount} open apps quit`}, updates and opens again
+                {openCount === 1 ? '1 open app quits' : `${openCount} open apps quit`}, updates and
+                opens again
               </span>
             )}
           </div>

@@ -2,7 +2,11 @@ mod about;
 pub mod apps;
 pub mod apps_auto;
 pub mod auto_update;
+#[cfg(test)]
+mod command_check;
 pub mod commands;
+#[allow(dead_code)]
+mod main_window;
 // Shared toolkits from TruongTemplate: each app uses only some of their helpers.
 #[allow(dead_code)]
 pub mod data_home;
@@ -12,20 +16,14 @@ pub mod platform;
 mod quit;
 pub mod settings;
 mod settings_file;
+#[allow(dead_code)]
 pub mod tray;
+mod tray_menu;
 mod tray_popover;
 pub mod updater;
 
 use std::sync::Arc;
 use tauri::Manager;
-
-const AUTOSTART_ARG: &str = "--autostart";
-
-/// What the main window keeps between launches: size, position and maximized.
-pub(crate) const WINDOW_STATE: tauri_plugin_window_state::StateFlags =
-    tauri_plugin_window_state::StateFlags::SIZE
-        .union(tauri_plugin_window_state::StateFlags::POSITION)
-        .union(tauri_plugin_window_state::StateFlags::MAXIMIZED);
 
 fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     // Builds before the TruongLauncher folder kept everything in Tauri's identifier folder.
@@ -112,69 +110,17 @@ fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(target_os = "macos")]
     quit::install_mac_menu(app.handle())?;
 
-    // After an update the user started, the window opens even if the old copy was started at
-    // login; after an automatic one it comes back as it was.
-    let autostart_launch = match relaunch {
-        Some(updater::Relaunch::Hidden) => true,
-        Some(_) => false,
-        None => std::env::args().any(|arg| arg == AUTOSTART_ARG),
-    };
+    let window = main_window::build(
+        app.handle(),
+        &main_window::Spec {
+            title: "TruongLauncher",
+            size: (1080.0, 720.0),
+            min_size: (820.0, 560.0),
+        },
+    )?;
+    main_window::open_on_start(&window, relaunch);
 
-    let builder =
-        tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
-            .title("TruongLauncher")
-            .visible(false)
-            .inner_size(1080.0, 720.0)
-            .min_inner_size(820.0, 560.0)
-            .decorations(!cfg!(target_os = "windows"))
-            .transparent(cfg!(target_os = "windows"))
-            .shadow(true)
-            .center()
-            .theme(Some(tauri::Theme::Dark));
-
-    #[cfg(target_os = "macos")]
-    let builder = builder
-        .background_color(tauri::window::Color(0x20, 0x20, 0x20, 0xFF))
-        .title_bar_style(tauri::TitleBarStyle::Overlay)
-        .hidden_title(true)
-        .traffic_light_position(tauri::LogicalPosition::new(20.0, 22.0));
-
-    let window = builder.build()?;
-    let main_win = window.clone();
-    window.on_window_event(move |event| {
-        if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-            api.prevent_close();
-            // Save now as well: an update or a shutdown can end the app without an exit event.
-            if !main_win.is_fullscreen().unwrap_or(false) {
-                let _ = tauri_plugin_window_state::AppHandleExt::save_window_state(
-                    main_win.app_handle(),
-                    WINDOW_STATE,
-                );
-            }
-            #[cfg(target_os = "macos")]
-            if main_win.is_fullscreen().unwrap_or(false) {
-                let _ = main_win.set_fullscreen(false);
-                // Wait for the full-screen Space to close before hiding the window.
-                let win_later = main_win.clone();
-                std::thread::spawn(move || {
-                    std::thread::sleep(std::time::Duration::from_millis(650));
-                    let _ = win_later.hide();
-                });
-                return;
-            }
-            let _ = main_win.hide();
-        }
-    });
-
-    if autostart_launch {
-        let _ = window.hide();
-    } else if relaunch == Some(updater::Relaunch::Background) {
-        let _ = window.show();
-    } else {
-        tray::show_main_window(app.handle());
-    }
-
-    tray::setup_system_tray(app.handle())?;
+    tray_menu::setup(app.handle())?;
     apps_auto::start(launcher);
 
     Ok(())
@@ -182,27 +128,10 @@ fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let context = tauri::generate_context!();
-
-    let app = tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            if !args.iter().any(|a| a == AUTOSTART_ARG) {
-                tray::show_main_window(app);
-            }
-        }))
-        .plugin(tauri_plugin_shell::init())
-        .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            Some(vec![AUTOSTART_ARG]),
-        ))
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(
-            tauri_plugin_window_state::Builder::default()
-                .with_state_flags(WINDOW_STATE)
-                .with_filter(|label| label == "main")
-                .build(),
-        )
+    let builder = main_window::with_standard_plugins(tauri::Builder::default(), |app, _args| {
+        main_window::show(app)
+    });
+    let app = builder
         .setup(setup_app)
         .invoke_handler(tauri::generate_handler![
             settings_file::get_theme,
@@ -231,27 +160,29 @@ pub fn run() {
             commands::set_apps_auto_update,
             commands::show_main_window_cmd,
             commands::quit_launcher,
-            commands::check_update_feed,
+            updater::check_update_feed,
             commands::install_native_update,
             auto_update::get_auto_update,
             auto_update::set_auto_update,
             auto_update::set_auto_update_busy,
         ])
-        .build(context)
+        .build(tauri::generate_context!())
         .expect("error while building TruongLauncher");
 
-    app.run(|app_handle, event| {
-        #[cfg(target_os = "macos")]
-        if let tauri::RunEvent::Reopen {
-            has_visible_windows,
-            ..
-        } = &event
-        {
-            if !has_visible_windows {
-                tray::show_main_window(app_handle);
-            }
-        }
-        #[cfg(not(target_os = "macos"))]
-        let _ = (app_handle, event);
-    });
+    app.run(|app_handle, event| main_window::on_run_event(app_handle, &event));
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn every_command_is_registered_listed_and_allowed() {
+        crate::command_check::check(
+            include_str!("lib.rs"),
+            include_str!("../build.rs"),
+            &[
+                include_str!("../capabilities/main.json"),
+                include_str!("../capabilities/tray.json"),
+            ],
+        );
+    }
 }

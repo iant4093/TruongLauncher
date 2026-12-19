@@ -4,7 +4,6 @@ import { App } from '../src/App';
 import { AppCard, taskLabel, versionLine } from '../src/components/AppCard';
 import { useLauncherStore } from '../src/store/useLauncherStore';
 import type { AppView } from '../src/types/api';
-import { formatAgo } from '../src/lib/tauri';
 
 function app(overrides: Partial<AppView> = {}): AppView {
   return {
@@ -73,7 +72,9 @@ describe('app card', () => {
   it('offers Quit and update for an open app and blocks uninstall', () => {
     render(<AppCard app={app({ running: true })} />);
     expect(screen.getByRole('button', { name: /Quit and update/ })).toBeTruthy();
-    expect((screen.getByRole('button', { name: 'Uninstall TruongPhoto' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByRole('button', { name: 'Uninstall TruongPhoto' }) as HTMLButtonElement).disabled,
+    ).toBe(true);
   });
   it('offers Install when missing', () => {
     render(<AppCard app={app({ installedVersion: null, updateAvailable: false })} />);
@@ -97,21 +98,15 @@ describe('app window', () => {
     act(() => {
       useLauncherStore.setState({
         loaded: true,
-        apps: [app(), app({ id: 'truongcam', name: 'TruongCam', kind: 'iphone', updateAvailable: false })],
+        apps: [
+          app(),
+          app({ id: 'truongcam', name: 'TruongCam', kind: 'iphone', updateAvailable: false }),
+        ],
       });
     });
     expect(screen.getByText('Mac and Windows')).toBeTruthy();
     expect(screen.getByText('iPhone')).toBeTruthy();
     expect(screen.getAllByText('TruongPhoto').length).toBeGreaterThan(0);
-  });
-});
-
-describe('formatAgo', () => {
-  it('reads naturally', () => {
-    const now = 1_000_000_000;
-    expect(formatAgo(now - 10_000, now)).toBe('just now');
-    expect(formatAgo(now - 5 * 60_000, now)).toBe('5 min ago');
-    expect(formatAgo(now - 3 * 3600_000, now)).toBe('3 h ago');
   });
 });
 

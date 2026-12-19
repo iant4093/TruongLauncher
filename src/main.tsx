@@ -16,14 +16,6 @@ import { useLauncherStore } from './store/useLauncherStore';
 installMotion();
 installAppShell({ appName: 'TruongLauncher', main: true });
 
-// Keep the web view's own right-click menu (Reload, Back, Print) out of the app.
-// Text boxes keep theirs for copy and paste.
-document.addEventListener('contextmenu', (event) => {
-  const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest('input, textarea, [contenteditable="true"]')) return;
-  event.preventDefault();
-});
-
 // settings.json is read before the first paint, so the app opens on the page it was left on.
 void loadAppSettings().then(() => {
   useLauncherStore.setState({

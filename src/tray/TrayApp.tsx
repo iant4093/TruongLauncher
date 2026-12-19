@@ -18,11 +18,13 @@ const TASK_LABEL: Record<TaskAction, string> = {
 function appState(app: AppView): string {
   if (app.task) {
     const { action, downloaded, total } = app.task;
-    const pct = total && total > 0 ? ` ${Math.min(100, Math.round((downloaded / total) * 100))}%` : '';
+    const pct =
+      total && total > 0 ? ` ${Math.min(100, Math.round((downloaded / total) * 100))}%` : '';
     return `${TASK_LABEL[action]}${pct}`;
   }
   if (app.error) return "Didn't finish";
-  if (app.updateAvailable) return app.running ? 'Update ready, quit to install' : `Update to ${app.latestVersion}`;
+  if (app.updateAvailable)
+    return app.running ? 'Update ready, quit to install' : `Update to ${app.latestVersion}`;
   if (app.running) return 'Running';
   return app.installedVersion ? `v${app.installedVersion}` : '';
 }
@@ -101,11 +103,16 @@ export const TrayApp: React.FC = () => {
             type="button"
             className="button"
             disabled={busy || ready.length === 0}
-            title={ready.length > 0 ? `Update ${ready.map((a) => a.name).join(', ')}` : 'Nothing to update'}
+            title={
+              ready.length > 0
+                ? `Update ${ready.map((a) => a.name).join(', ')}`
+                : 'Nothing to update'
+            }
             onClick={() =>
               void run(async () => {
                 const result = await api.updateApps(ready.map((a) => a.id));
-                if (result.failed.length > 0) setError(`${result.failed.join(', ')} didn't update.`);
+                if (result.failed.length > 0)
+                  setError(`${result.failed.join(', ')} didn't update.`);
               })
             }
           >

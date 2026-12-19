@@ -1,11 +1,18 @@
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
-import { formatAgo } from '../lib/tauri';
+import { formatRelativeTime } from '../lib/format';
+
 import { useLauncherStore } from '../store/useLauncherStore';
 import type { AppView } from '../types/api';
 import { AppCard } from '../components/AppCard';
 import { SkeletonList } from '../components/Skeleton';
 import { SectionTitle, ViewHeader } from '../components/ui';
+
+/** "Checked 5m ago" under a page title. */
+export function checkedLine(at: number): string {
+  const when = formatRelativeTime(at);
+  return `Checked ${when === 'Just now' ? 'just now' : when}`;
+}
 
 const GROUPS: ReadonlyArray<readonly [AppView['kind'], string]> = [
   ['desktop', 'Mac and Windows'],
@@ -34,7 +41,7 @@ export const LibraryView: React.FC = () => {
     <div className="view-content">
       <ViewHeader
         title="Your apps"
-        subtitle={checkedAt ? `Checked ${formatAgo(checkedAt)}` : undefined}
+        subtitle={checkedAt ? checkedLine(checkedAt) : undefined}
         actions={<CheckButton />}
       />
       {!loaded ? (
@@ -47,9 +54,7 @@ export const LibraryView: React.FC = () => {
             <section key={kind} className="app-group">
               <SectionTitle>{title}</SectionTitle>
               {kind === 'iphone' && (
-                <div className="group-note">
-                  Downloads the newest build to a folder you choose.
-                </div>
+                <div className="group-note">Downloads the newest build to a folder you choose.</div>
               )}
               <div className="app-list">
                 {group.map((app) => (

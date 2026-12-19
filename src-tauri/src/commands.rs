@@ -1,7 +1,7 @@
 //! Commands the window can call. Everything that touches the computer happens in Rust; the
 //! window only ever names an app by its catalog id.
 use crate::apps::{AppView, Launcher, UpdateAllResult};
-use crate::updater::{self, UpdateFeedStatus, UpdateLockGuard, UpdaterAppState};
+use crate::updater::{self, UpdateLockGuard, UpdaterAppState};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -210,18 +210,13 @@ pub fn set_apps_auto_update(launcher: Launch<'_>, enabled: bool) -> LauncherInfo
 
 #[tauri::command]
 pub fn show_main_window_cmd(app: AppHandle) {
-    crate::tray::show_main_window(&app);
+    crate::main_window::show(&app);
 }
 
 #[tauri::command]
 pub fn quit_launcher(app: AppHandle) {
     // The mini view's Quit: asks first while something is running (quit.rs).
     crate::quit::ask_to_quit(&app);
-}
-
-#[tauri::command]
-pub async fn check_update_feed(app: AppHandle) -> Result<UpdateFeedStatus, String> {
-    updater::check_update_feed(app).await
 }
 
 #[tauri::command]
