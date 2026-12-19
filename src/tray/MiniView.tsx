@@ -100,10 +100,10 @@ export function MiniView({ name, icon, status, children, actions, onOpen, onQuit
                 void Promise.resolve(onOpen()).then(hideMiniView, () => {});
               }}
             >
-              Open {name}
+              <span>Open {name}</span>
             </button>
             <button type="button" className="button" onClick={() => void onQuit()}>
-              Quit
+              <span>Quit</span>
             </button>
           </div>
         </div>
