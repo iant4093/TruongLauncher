@@ -1,4 +1,6 @@
 const APP_COMMANDS: &[&str] = &[
+    "get_theme",
+    "set_theme",
     "get_launcher_info",
     "list_apps",
     "check_apps",

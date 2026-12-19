@@ -13,6 +13,7 @@
     "allow-update-apps",
     "allow-open-app",
     "allow-show-main-window-cmd",
-    "allow-quit-launcher"
+    "allow-quit-launcher",
+    "allow-get-theme"
   ]
 }
