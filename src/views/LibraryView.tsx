@@ -33,7 +33,7 @@ export const LibraryView: React.FC = () => {
     <div className="view-content">
       <ViewHeader
         title="Your apps"
-        subtitle={checkedAt ? `Newest versions checked ${formatAgo(checkedAt)}` : 'Install, open and update every app'}
+        subtitle={checkedAt ? `Checked ${formatAgo(checkedAt)}` : undefined}
         actions={<CheckButton />}
       />
       {!loaded ? (
@@ -47,7 +47,7 @@ export const LibraryView: React.FC = () => {
               <SectionTitle>{title}</SectionTitle>
               {kind === 'iphone' && (
                 <div className="group-note">
-                  Download saves the newest build where you choose, ready to install with your own tools.
+                  Downloads the newest build to a folder you choose.
                 </div>
               )}
               <div className="app-list">
