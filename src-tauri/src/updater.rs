@@ -1,5 +1,9 @@
 //! Tauri 2 signed GitHub Releases self-updater commands.
 //!
+//! Register `updater::check_update_feed` as is. The install needs the app's state type, so each
+//! app registers a small `install_native_update` of its own that calls
+//! `updater::install_update::<AppState>(app, false)` (see `starter/src-tauri/src/commands.rs`).
+//!
 //! Security & lifecycle guarantees:
 //! - Frontend never gets raw `updater` or `process` plugin permissions.
 //! - Concurrent installs are blocked via an atomic lock guard.
@@ -57,6 +61,7 @@ impl Drop for UpdateLockGuard {
 }
 
 /// Checks `latest.json` from GitHub Releases and returns availability + release notes.
+#[tauri::command]
 pub async fn check_update_feed(app: AppHandle) -> Result<UpdateFeedStatus, String> {
     let updater = match app.updater() {
         Ok(updater) => updater,

@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Download, ExternalLink, Globe, Play, RefreshCw, Trash2, X } from 'lucide-react';
-import { formatBytes } from '../lib/tauri';
+import { formatBytes } from '../lib/format';
 import { isTopEscapeLayer, popEscapeLayer, pushEscapeLayer } from '../lib/escapeStack';
 import { useLauncherStore } from '../store/useLauncherStore';
 import type { AppView, TaskView } from '../types/api';

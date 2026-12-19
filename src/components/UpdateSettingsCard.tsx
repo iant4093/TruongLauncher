@@ -9,6 +9,7 @@ import {
   describeAutoUpdate,
   useAutoUpdate,
 } from '../lib/autoUpdate';
+import { formatBytes } from '../lib/format';
 
 export interface UpdateFeedStatus {
   available: boolean;
@@ -29,13 +30,6 @@ interface UpdateSettingsCardProps {
   onError?: (err: unknown, context: string) => void;
   /** Show the "Install updates automatically" toggle. Only for apps that wired up `auto_update.rs`. */
   autoUpdate?: boolean;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 ** 2) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
-  return `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 }
 
 /** The optional automatic-update toggle and its status line. */

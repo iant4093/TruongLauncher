@@ -3,8 +3,7 @@ import { CheckCircle2, RefreshCw } from 'lucide-react';
 import { useLauncherStore } from '../store/useLauncherStore';
 import { AppCard } from '../components/AppCard';
 import { EmptyState, ViewHeader } from '../components/ui';
-import { CheckButton } from './LibraryView';
-import { formatAgo } from '../lib/tauri';
+import { CheckButton, checkedLine } from './LibraryView';
 
 export const UpdatesView: React.FC = () => {
   const apps = useLauncherStore((s) => s.apps);
@@ -50,7 +49,7 @@ export const UpdatesView: React.FC = () => {
     <div className="view-content">
       <ViewHeader
         title="Updates"
-        subtitle={checkedAt ? `Checked ${formatAgo(checkedAt)}` : undefined}
+        subtitle={checkedAt ? checkedLine(checkedAt) : undefined}
         actions={
           <>
             <CheckButton />

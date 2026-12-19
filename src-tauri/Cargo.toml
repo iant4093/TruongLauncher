@@ -7,6 +7,9 @@ rust-version.workspace = true
 authors.workspace = true
 description = "TruongLauncher desktop application"
 
+[lints]
+workspace = true
+
 [lib]
 name = "truonglauncher_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]

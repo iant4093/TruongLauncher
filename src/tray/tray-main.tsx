@@ -12,8 +12,6 @@ import { loadAppSettings } from '../lib/appSettings';
 installMotion();
 installAppShell({ appName: 'TruongLauncher' });
 
-// The popover has no use for the web view's Reload / Inspect menu.
-document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 void loadAppSettings().then(() => {
   ReactDOM.createRoot(document.getElementById('tray-root') as HTMLElement).render(

@@ -4,7 +4,6 @@ import { App } from '../src/App';
 import { AppCard, taskLabel, versionLine } from '../src/components/AppCard';
 import { useLauncherStore } from '../src/store/useLauncherStore';
 import type { AppView } from '../src/types/api';
-import { formatAgo } from '../src/lib/tauri';
 
 function app(overrides: Partial<AppView> = {}): AppView {
   return {
@@ -106,14 +105,6 @@ describe('app window', () => {
   });
 });
 
-describe('formatAgo', () => {
-  it('reads naturally', () => {
-    const now = 1_000_000_000;
-    expect(formatAgo(now - 10_000, now)).toBe('just now');
-    expect(formatAgo(now - 5 * 60_000, now)).toBe('5 min ago');
-    expect(formatAgo(now - 3 * 3600_000, now)).toBe('3 h ago');
-  });
-});
 
 describe('updates screen', () => {
   it('ticks every update, open apps too, and updates only what stays ticked', async () => {

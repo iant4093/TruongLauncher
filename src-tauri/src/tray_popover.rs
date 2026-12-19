@@ -10,7 +10,7 @@
 //! Wire up: call `toggle_tray_popover(app, rect)` from `TrayIconBuilder::on_tray_icon_event` on a
 //! left-button `Up` click. Needs `parking_lot`, `tokio` (time) and `tracing`; on macOS also `objc2`
 //! and `objc2-app-kit` (features `NSWindow`, `NSPanel`).
-//! Shared from TruongTemplate desktop-shell/tray_popover.rs.
+//! Replace `TruongLauncher`, `tray.html` and the size to fit the app.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use tauri::{
@@ -19,8 +19,12 @@ use tauri::{
 };
 
 const POPOVER_LABEL: &str = "tray-popover";
+/// The mini view's page and window title.
+const POPOVER_URL: &str = "tray.html";
+const POPOVER_TITLE: &str = "TruongLauncher";
 /// Popover size in logical points.
 const POPOVER_WIDTH: f64 = 360.0;
+// TruongLauncher lists every installed app, so its mini view is taller than the template's.
 const POPOVER_HEIGHT: f64 = 480.0;
 
 /// A hidden popover is closed after this duration so its WebView reclaims memory when unused.
@@ -54,8 +58,8 @@ fn popover_window(app: &AppHandle) -> Option<WebviewWindow> {
     if let Some(window) = app.get_webview_window(POPOVER_LABEL) {
         return Some(window);
     }
-    let window = WebviewWindowBuilder::new(app, POPOVER_LABEL, WebviewUrl::App("tray.html".into()))
-        .title("TruongLauncher")
+    let window = WebviewWindowBuilder::new(app, POPOVER_LABEL, WebviewUrl::App(POPOVER_URL.into()))
+        .title(POPOVER_TITLE)
         .inner_size(POPOVER_WIDTH, POPOVER_HEIGHT)
         .resizable(false)
         .decorations(false)
