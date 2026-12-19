@@ -4,6 +4,7 @@ import { useLauncherStore } from '../store/useLauncherStore';
 import { isTauri } from '../lib/tauri';
 import { UpdateSettingsCard } from '../components/UpdateSettingsCard';
 import { SectionTitle, ToggleRow, ViewHeader } from '../components/ui';
+import { ThemePicker } from '../theme/ThemePicker';
 
 const RELEASES_URL = 'https://github.com/iant4093/TruongLauncher/releases';
 
@@ -69,6 +70,13 @@ export const SettingsView: React.FC = () => {
       <div className="card">
         <div className="card-body">
           <LaunchAtLogin />
+        </div>
+      </div>
+
+      <SectionTitle>Theme</SectionTitle>
+      <div className="card">
+        <div className="card-body">
+          <ThemePicker />
         </div>
       </div>
 
