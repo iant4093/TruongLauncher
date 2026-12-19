@@ -4,6 +4,7 @@ import { App } from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './styles/theme.css';
 import './styles/launcher.css';
+import './blockPrint';
 
 // Keep the web view's own right-click menu (Reload, Back, Print) out of the app.
 // Text boxes keep theirs for copy and paste.
