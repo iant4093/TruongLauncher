@@ -2,7 +2,9 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "tray",
   "description": "Capabilities of the TruongLauncher menu bar / tray mini view",
-  "windows": ["tray-popover"],
+  "windows": [
+    "tray-popover"
+  ],
   "permissions": [
     "core:default",
     "core:window:allow-hide",
@@ -14,6 +16,9 @@
     "allow-open-app",
     "allow-show-main-window-cmd",
     "allow-quit-launcher",
-    "allow-get-theme"
+    "allow-get-theme",
+    "allow-settings-all",
+    "allow-log-error",
+    "allow-request-quit"
   ]
 }

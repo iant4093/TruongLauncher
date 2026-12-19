@@ -138,13 +138,17 @@ fn unix_now() -> u64 {
 }
 
 impl Launcher {
-    pub fn new(handle: AppHandle, data_dir: &Path, cache_dir: &Path) -> Result<Arc<Self>, String> {
+    pub fn new(
+        handle: AppHandle,
+        legacy_dir: &Path,
+        cache_dir: &Path,
+    ) -> Result<Arc<Self>, String> {
         let user_agent = format!("TruongLauncher/{}", env!("CARGO_PKG_VERSION"));
         let net = Net::new(&user_agent).map_err(|e| e.to_string())?;
         let download_dir = cache_dir.join("downloads");
         // Leftovers from a download cut short by a quit or a crash.
         let _ = std::fs::remove_dir_all(&download_dir);
-        let store = Store::new(data_dir);
+        let store = Store::new(handle.clone(), legacy_dir);
         let settings = store.load();
         let entries = catalog::APPS
             .iter()

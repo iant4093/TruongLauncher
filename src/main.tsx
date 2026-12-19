@@ -9,6 +9,9 @@ import { installMotion } from './lib/motion';
 import { installAppShell } from './lib/appShell';
 import './styles/launcher.css';
 import './blockPrint';
+import { loadAppSettings } from './lib/appSettings';
+import { initialPage, rememberPage } from './lib/lastPage';
+import { useLauncherStore } from './store/useLauncherStore';
 
 installMotion();
 installAppShell({ appName: 'TruongLauncher', main: true });
@@ -21,10 +24,19 @@ document.addEventListener('contextmenu', (event) => {
   event.preventDefault();
 });
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  </React.StrictMode>,
-);
+// settings.json is read before the first paint, so the app opens on the page it was left on.
+void loadAppSettings().then(() => {
+  useLauncherStore.setState({
+    activeNav: initialPage(['library', 'updates', 'settings'] as const, 'library'),
+  });
+  useLauncherStore.subscribe((state, prev) => {
+    if (state.activeNav !== prev.activeNav) rememberPage(state.activeNav);
+  });
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </React.StrictMode>,
+  );
+});

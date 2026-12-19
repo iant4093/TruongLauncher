@@ -234,10 +234,28 @@ pub fn clear_rebuildable(identifier: &str) {
 // ---------------------------------------------------------------------------------------------
 // TruongLauncher
 
-/// The uninstall clean-up for TruongLauncher. Its data lives only in the identifier-named
-/// folders, and uninstalling it leaves the apps it installed in place.
-pub fn run(_cleanup: Cleanup) {
+/// The uninstall clean-up for TruongLauncher. Its data is in its TruongLauncher folder
+/// (`data_home.rs`) and the identifier-named folders; uninstalling it leaves the apps it
+/// installed in place.
+pub fn run(cleanup: Cleanup) {
     clear_rebuildable("com.iantruong.truonglauncher");
+    // Same folder as data_home::Home::for_app("TruongLauncher").
+    #[cfg(target_os = "macos")]
+    let home = std::env::var_os("HOME")
+        .map(|h| std::path::PathBuf::from(h).join("Library/Application Support/TruongLauncher"));
+    #[cfg(target_os = "windows")]
+    let home = std::env::var_os("LOCALAPPDATA")
+        .map(|d| std::path::PathBuf::from(d).join("TruongLauncher"));
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    let home: Option<std::path::PathBuf> = None;
+    if let Some(home) = home {
+        if cleanup.delete_data {
+            remove_dir_keeping(&home, &[]);
+        } else {
+            remove_dir_keeping(&home.join("cache"), &[]);
+            remove_dir_keeping(&home.join("logs"), &[]);
+        }
+    }
     // Start at login (tauri-plugin-autostart, named after productName).
     #[cfg(target_os = "windows")]
     remove_run_value("TruongLauncher");

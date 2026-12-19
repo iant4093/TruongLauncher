@@ -114,7 +114,7 @@ pub fn setup_system_tray(app: &AppHandle) -> tauri::Result<()> {
                 show_main_window(app);
                 let _ = app.emit("navigate-tab", "updates");
             }
-            "quit" => app.exit(0),
+            "quit" => crate::quit::ask_to_quit(app),
             other => {
                 if let Some(id) = other.strip_prefix("app:") {
                     if let Some(launcher) = app.try_state::<Arc<Launcher>>() {

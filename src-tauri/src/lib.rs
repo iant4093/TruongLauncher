@@ -3,9 +3,15 @@ pub mod apps;
 pub mod apps_auto;
 pub mod auto_update;
 pub mod commands;
+// Shared toolkits from TruongTemplate: each app uses only some of their helpers.
+#[allow(dead_code)]
+mod data_home;
+mod error_log;
 pub mod platform;
+#[allow(dead_code)]
+mod quit;
 pub mod settings;
-mod theme;
+mod settings_file;
 pub mod tray;
 mod tray_popover;
 pub mod updater;
@@ -22,27 +28,62 @@ pub(crate) const WINDOW_STATE: tauri_plugin_window_state::StateFlags =
         .union(tauri_plugin_window_state::StateFlags::MAXIMIZED);
 
 fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
-    // Messages go to the terminal only; the launcher keeps no log files.
-    let _ = tracing_subscriber::fmt()
-        .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "truonglauncher_desktop_lib=info".into()),
-        )
-        .try_init();
+    // Builds before the TruongLauncher folder kept everything in Tauri's identifier folder.
+    let legacy_dir = app.path().app_data_dir()?;
 
-    let data_dir = app.path().app_data_dir()?;
-    let cache_dir = app.path().app_cache_dir()?;
-    std::fs::create_dir_all(&data_dir)?;
-    let relaunch = updater::take_post_update_marker(&data_dir);
+    // The one data folder (data_home.rs), moved into before anything reads its files.
+    let home = data_home::Home::for_app("TruongLauncher");
+    let outcome = data_home::migrate(
+        &home,
+        &[data_home::Item::copy(
+            "auto_update",
+            legacy_dir.join("auto_update.json"),
+            "auto_update.json",
+        )],
+    );
+    home.ensure_dirs()?;
+    data_home::prune_backups(&home);
 
-    let launcher = apps::Launcher::new(app.handle().clone(), &data_dir, &cache_dir)?;
+    // Errors and crashes go to logs/errors.log; everything else only to the terminal.
+    let log = error_log::ErrorLog::open(home.logs());
+    {
+        use tracing_subscriber::layer::SubscriberExt;
+        use tracing_subscriber::util::SubscriberInitExt;
+        use tracing_subscriber::Layer;
+        let _ = tracing_subscriber::registry()
+            .with(
+                tracing_subscriber::fmt::layer().with_filter(
+                    tracing_subscriber::EnvFilter::try_from_default_env()
+                        .unwrap_or_else(|_| "truonglauncher_desktop_lib=info".into()),
+                ),
+            )
+            .with(error_log::layer(Arc::clone(&log)))
+            .try_init();
+    }
+    error_log::install_panic_hook(Arc::clone(&log));
+    if let Some(err) = &outcome.error {
+        log.write("data_home", err);
+    }
+
+    let settings = settings_file::Settings::load(home.settings_file());
+    settings_file::import_theme_txt(&settings, app.handle());
+    app.manage(settings);
+    app.manage(Arc::clone(&log));
+    app.manage(data_home::DataFolder(home.root.clone()));
+
+    // The relaunch marker: an update started by the build before this one left it in the old
+    // folder.
+    let relaunch = updater::take_post_update_marker(&home.root)
+        .or_else(|| updater::take_post_update_marker(&legacy_dir));
+
+    let launcher = apps::Launcher::new(app.handle().clone(), &legacy_dir, &home.cache())?;
     app.manage(Arc::clone(&launcher));
     app.manage(commands::AppState::new(
         Arc::clone(&launcher),
-        data_dir.clone(),
+        home.root.clone(),
     ));
 
-    let auto_updater = auto_update::AutoUpdater::load(&data_dir);
+    let auto_updater = auto_update::AutoUpdater::load(&home.root);
     app.manage(Arc::clone(&auto_updater));
     auto_update::start(
         app.handle(),
@@ -53,6 +94,23 @@ fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         }),
         auto_update::installer(|app| commands::install_update(app, true)),
     );
+
+    // Quit asks first while an app is being installed, updated or removed, or the launcher is
+    // updating itself.
+    app.manage(Arc::new(
+        quit::QuitGuard::new(|app| app.exit(0))
+            .busy_when(|app| async move {
+                app.try_state::<Arc<apps::Launcher>>()
+                    .and_then(|launcher| launcher.busy_reason())
+            })
+            .busy_when(|app| async move {
+                app.try_state::<commands::AppState>()
+                    .is_some_and(|state| state.self_updating())
+                    .then(|| "TruongLauncher is installing its update".to_string())
+            }),
+    ));
+    #[cfg(target_os = "macos")]
+    quit::install_mac_menu(app.handle())?;
 
     // After an update the user started, the window opens even if the old copy was started at
     // login; after an automatic one it comes back as it was.
@@ -147,8 +205,13 @@ pub fn run() {
         )
         .setup(setup_app)
         .invoke_handler(tauri::generate_handler![
-            theme::get_theme,
-            theme::set_theme,
+            settings_file::get_theme,
+            settings_file::set_theme,
+            settings_file::settings_all,
+            settings_file::settings_set,
+            error_log::log_error,
+            error_log::recent_errors,
+            quit::request_quit,
             about::about_info,
             about::open_data_folder,
             about::open_release_notes,

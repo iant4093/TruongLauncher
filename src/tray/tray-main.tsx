@@ -7,6 +7,7 @@ import '../styles/motion.css';
 import { installMotion } from '../lib/motion';
 import { installAppShell } from '../lib/appShell';
 import '../blockPrint';
+import { loadAppSettings } from '../lib/appSettings';
 
 installMotion();
 installAppShell({ appName: 'TruongLauncher' });
@@ -14,8 +15,10 @@ installAppShell({ appName: 'TruongLauncher' });
 // The popover has no use for the web view's Reload / Inspect menu.
 document.addEventListener('contextmenu', (event) => event.preventDefault());
 
-ReactDOM.createRoot(document.getElementById('tray-root') as HTMLElement).render(
-  <React.StrictMode>
-    <TrayApp />
-  </React.StrictMode>,
-);
+void loadAppSettings().then(() => {
+  ReactDOM.createRoot(document.getElementById('tray-root') as HTMLElement).render(
+    <React.StrictMode>
+      <TrayApp />
+    </React.StrictMode>,
+  );
+});
