@@ -4,7 +4,8 @@ import { formatAgo } from '../lib/tauri';
 import { useLauncherStore } from '../store/useLauncherStore';
 import type { AppView } from '../types/api';
 import { AppCard } from '../components/AppCard';
-import { EmptyState, SectionTitle, ViewHeader } from '../components/ui';
+import { SkeletonList } from '../components/Skeleton';
+import { SectionTitle, ViewHeader } from '../components/ui';
 
 const GROUPS: ReadonlyArray<readonly [AppView['kind'], string]> = [
   ['desktop', 'Mac and Windows'],
@@ -37,7 +38,7 @@ export const LibraryView: React.FC = () => {
         actions={<CheckButton />}
       />
       {!loaded ? (
-        <EmptyState title="Loading your apps…" />
+        <SkeletonList rows={5} label="Loading your apps" cards />
       ) : (
         GROUPS.map(([kind, title]) => {
           const group = apps.filter((a) => a.kind === kind);
