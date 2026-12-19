@@ -1,0 +1,10 @@
+name: "TruongLauncher: template copy check"
+description: "Lists shared files edited here or changed in TruongTemplate since (warnings), run by the shared CI workflow (ci-prepare)."
+runs:
+  using: composite
+  steps:
+    - name: Template copies
+      # Once per run is enough: the copies are the same on both systems.
+      if: runner.os == 'macOS'
+      shell: bash
+      run: node scripts/template-sync.mjs check --ci
