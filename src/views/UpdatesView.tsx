@@ -35,7 +35,8 @@ export const UpdatesView: React.FC = () => {
       else next.add(id);
       return next;
     });
-  const toggleAll = (on: boolean) => setUnticked(on ? new Set() : new Set(selectable.map((a) => a.id)));
+  const toggleAll = (on: boolean) =>
+    setUnticked(on ? new Set() : new Set(selectable.map((a) => a.id)));
 
   const label = updatingAll
     ? 'Updating…'
@@ -85,7 +86,8 @@ export const UpdatesView: React.FC = () => {
             </label>
             {openCount > 0 && (
               <span className="select-note">
-                {openCount === 1 ? '1 open app quits' : `${openCount} open apps quit`}, updates and opens again
+                {openCount === 1 ? '1 open app quits' : `${openCount} open apps quit`}, updates and
+                opens again
               </span>
             )}
           </div>

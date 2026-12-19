@@ -24,11 +24,13 @@ export const api = {
   install: (id: string) => invoke<string>('install_app', { id }),
   quitAndUpdate: (id: string) => invoke<string>('quit_and_update_app', { id }),
   updateApps: (ids: string[]) => invoke<UpdateAllResult>('update_apps', { ids }),
-  uninstall: (id: string, deleteData: boolean) => invoke<string>('uninstall_app', { id, deleteData }),
+  uninstall: (id: string, deleteData: boolean) =>
+    invoke<string>('uninstall_app', { id, deleteData }),
   open: (id: string) => invoke<void>('open_app', { id }),
   openPage: (id: string) => invoke<void>('open_app_page', { id }),
   cancel: (id: string) => invoke<void>('cancel_app_task', { id }),
   clearError: (id: string) => invoke<void>('clear_app_error', { id }),
   downloadIpa: (id: string) => invoke<string | null>('download_ipa', { id }),
-  setAppsAutoUpdate: (enabled: boolean) => invoke<LauncherInfo>('set_apps_auto_update', { enabled }),
+  setAppsAutoUpdate: (enabled: boolean) =>
+    invoke<LauncherInfo>('set_apps_auto_update', { enabled }),
 };

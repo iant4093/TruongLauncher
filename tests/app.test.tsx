@@ -72,7 +72,9 @@ describe('app card', () => {
   it('offers Quit and update for an open app and blocks uninstall', () => {
     render(<AppCard app={app({ running: true })} />);
     expect(screen.getByRole('button', { name: /Quit and update/ })).toBeTruthy();
-    expect((screen.getByRole('button', { name: 'Uninstall TruongPhoto' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByRole('button', { name: 'Uninstall TruongPhoto' }) as HTMLButtonElement).disabled,
+    ).toBe(true);
   });
   it('offers Install when missing', () => {
     render(<AppCard app={app({ installedVersion: null, updateAvailable: false })} />);
@@ -96,7 +98,10 @@ describe('app window', () => {
     act(() => {
       useLauncherStore.setState({
         loaded: true,
-        apps: [app(), app({ id: 'truongcam', name: 'TruongCam', kind: 'iphone', updateAvailable: false })],
+        apps: [
+          app(),
+          app({ id: 'truongcam', name: 'TruongCam', kind: 'iphone', updateAvailable: false }),
+        ],
       });
     });
     expect(screen.getByText('Mac and Windows')).toBeTruthy();
@@ -104,7 +109,6 @@ describe('app window', () => {
     expect(screen.getAllByText('TruongPhoto').length).toBeGreaterThan(0);
   });
 });
-
 
 describe('updates screen', () => {
   it('ticks every update, open apps too, and updates only what stays ticked', async () => {

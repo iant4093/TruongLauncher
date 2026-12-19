@@ -85,7 +85,9 @@ export const useLauncherStore = create<LauncherState>((set, get) => ({
       if (force) {
         const failed = apps.filter((a) => a.checkError);
         if (failed.length > 0) {
-          notifyError(`Couldn't check ${failed.map((a) => a.name).join(', ')}. Check the connection.`);
+          notifyError(
+            `Couldn't check ${failed.map((a) => a.name).join(', ')}. Check the connection.`,
+          );
         }
       }
     } catch (err) {

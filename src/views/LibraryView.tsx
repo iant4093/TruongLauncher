@@ -54,9 +54,7 @@ export const LibraryView: React.FC = () => {
             <section key={kind} className="app-group">
               <SectionTitle>{title}</SectionTitle>
               {kind === 'iphone' && (
-                <div className="group-note">
-                  Downloads the newest build to a folder you choose.
-                </div>
+                <div className="group-note">Downloads the newest build to a folder you choose.</div>
               )}
               <div className="app-list">
                 {group.map((app) => (

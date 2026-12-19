@@ -12,7 +12,6 @@ import { loadAppSettings } from '../lib/appSettings';
 installMotion();
 installAppShell({ appName: 'TruongLauncher' });
 
-
 void loadAppSettings().then(() => {
   ReactDOM.createRoot(document.getElementById('tray-root') as HTMLElement).render(
     <React.StrictMode>

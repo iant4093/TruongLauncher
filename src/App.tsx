@@ -7,7 +7,11 @@ import { FeedbackHost } from './components/Feedback';
 import { UpdateNotice } from './components/UpdateNotice';
 import { LauncherSidebar } from './components/LauncherSidebar';
 import { Badge } from './components/ui';
-import { WindowsCaptionButtons, ensureWindowStateWatcher, isWindowsPlatform } from './components/WindowControls';
+import {
+  WindowsCaptionButtons,
+  ensureWindowStateWatcher,
+  isWindowsPlatform,
+} from './components/WindowControls';
 import { LibraryView } from './views/LibraryView';
 import { UpdatesView } from './views/UpdatesView';
 import { SettingsView } from './views/SettingsView';
@@ -179,7 +183,8 @@ export const App: React.FC = () => {
 async function checkUpdateInBackground(): Promise<string | null> {
   if (!isTauri()) return null;
   const core = await import('@tauri-apps/api/core');
-  const status = await core.invoke<{ available: boolean; version: string | null }>('check_update_feed');
+  const status = await core.invoke<{ available: boolean; version: string | null }>(
+    'check_update_feed',
+  );
   return status.available && status.version ? status.version : null;
 }
-

@@ -16,7 +16,6 @@ import { useLauncherStore } from './store/useLauncherStore';
 installMotion();
 installAppShell({ appName: 'TruongLauncher', main: true });
 
-
 // settings.json is read before the first paint, so the app opens on the page it was left on.
 void loadAppSettings().then(() => {
   useLauncherStore.setState({
