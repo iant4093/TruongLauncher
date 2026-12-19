@@ -4,6 +4,7 @@ pub mod auto_update;
 pub mod commands;
 pub mod platform;
 pub mod settings;
+mod theme;
 pub mod tray;
 mod tray_popover;
 pub mod updater;
@@ -145,6 +146,8 @@ pub fn run() {
         )
         .setup(setup_app)
         .invoke_handler(tauri::generate_handler![
+            theme::get_theme,
+            theme::set_theme,
             commands::get_launcher_info,
             commands::list_apps,
             commands::check_apps,
