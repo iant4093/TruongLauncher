@@ -70,7 +70,7 @@ export const UpdatesView: React.FC = () => {
         <EmptyState
           icon={<CheckCircle2 size={28} strokeWidth={1.5} />}
           title="Everything is up to date"
-          description="New versions show up here. The launcher checks when it opens and every 6 hours."
+          description="Checked every 6 hours."
         />
       ) : (
         <>

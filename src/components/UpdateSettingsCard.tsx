@@ -127,9 +127,6 @@ export const UpdateSettingsCard: React.FC<UpdateSettingsCardProps> = ({
             <div style={{ fontWeight: 500, fontSize: 13 }}>
               {appName} v{currentVersion}
             </div>
-            <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-              Checks signed releases from GitHub Releases and verifies signatures before installing.
-            </div>
           </div>
           <div className="row" style={{ gap: 8 }}>
             <button

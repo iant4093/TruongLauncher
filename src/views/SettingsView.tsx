@@ -33,7 +33,6 @@ const LaunchAtLogin: React.FC = () => {
   return (
     <ToggleRow
       label="Open at login"
-      description="Starts hidden in the menu bar or system tray, so automatic updates can run."
       checked={enabled ?? false}
       disabled={enabled === null || busy}
       onChange={(next) => void change(next)}
@@ -55,7 +54,7 @@ export const SettingsView: React.FC = () => {
         <div className="card-body">
           <ToggleRow
             label="Update apps automatically"
-            description="Turns on each app's own automatic updates. Apps that are closed are updated by the launcher when you've been away for 10 minutes. An open app is never replaced; it updates itself when it's quiet."
+            description="Updates closed apps while you're away. Open apps update themselves."
             checked={info?.appsAutoUpdate ?? false}
             disabled={!info || saving}
             onChange={(next) => {
