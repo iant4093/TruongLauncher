@@ -26,8 +26,13 @@ pub struct Desktop {
     pub identifier: &'static str,
     /// `plugins.updater.pubkey` from the app's `tauri.conf.json` (base64 minisign key).
     pub pubkey: &'static str,
-    /// Where the app keeps `auto_update.json`, or `None` when it has no automatic updates.
+    /// Where the app kept `auto_update.json` before it moved to its own `TruongX` folder, or
+    /// `None` when it has no automatic updates. Once moved, the file is in [`Desktop::home`].
     pub auto_update: Option<SettingsDir>,
+    /// The app's own data folder, the same name on both systems: `~/Library/Application
+    /// Support/<home>` on Mac, `%LOCALAPPDATA%\<home>` on Windows. It holds `settings.json`,
+    /// `data`, `cache` and `logs` once the app has moved there.
+    pub home: &'static str,
     /// Extra data folders to move to the Trash on "Also delete data", besides the
     /// identifier-named ones.
     pub extra_data: &'static [ExtraData],
@@ -37,8 +42,8 @@ pub struct Desktop {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ExtraData {
     pub dir: SettingsDir,
-    /// Entries directly inside `dir` that hold the user's own files (photos sent from the
-    /// phone, for example) and are never deleted.
+    /// Entries inside `dir` that hold the user's own files (photos sent from the phone, for
+    /// example) and are never deleted. `a/b` keeps `b` inside `a`.
     pub keep: &'static [&'static str],
 }
 
@@ -187,6 +192,7 @@ const fn desktop(
         blurb,
         kind: Kind::Desktop(Desktop {
             product: name,
+            home: name,
             identifier,
             pubkey,
             auto_update,
@@ -204,10 +210,11 @@ pub const APPS: &[CatalogApp] = &[
         "com.iantruong.truongphoto",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU5N0Y3OEMzM0FBNkM0NUMKUldSY3hLWTZ3M2gvV1ZMVnBOUUgrY05zR1ZDMnlrbTBDUmFvRzFOVjVaR0p1K1V0RXFtQlhBRjgK",
         Some(SettingsDir::LocalData("com.iantruong.truongphoto")),
-        // Library, thumbnails, caches and models; `uploads` holds photos sent from the phone.
+        // Library, thumbnails, caches and models; `uploads` (`data/uploads` once moved) holds
+        // photos sent from the phone.
         &[ExtraData {
             dir: SettingsDir::LocalData("TruongPhoto"),
-            keep: &["uploads"],
+            keep: &["uploads", "data/uploads"],
         }],
     ),
     desktop(
