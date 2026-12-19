@@ -5,6 +5,7 @@ import { isTauri } from '../lib/tauri';
 import { UpdateSettingsCard } from '../components/UpdateSettingsCard';
 import { SectionTitle, ToggleRow, ViewHeader } from '../components/ui';
 import { ThemePicker } from '../theme/ThemePicker';
+import { AboutCard } from '../components/AboutCard';
 
 const RELEASES_URL = 'https://github.com/iant4093/TruongLauncher/releases';
 
@@ -90,6 +91,9 @@ export const SettingsView: React.FC = () => {
           autoUpdate
         />
       )}
+
+      <SectionTitle>About</SectionTitle>
+      <AboutCard onError={(err, context) => notifyError(err, context)} />
     </div>
   );
 };

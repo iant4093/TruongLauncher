@@ -11,6 +11,7 @@ import { LibraryView } from './views/LibraryView';
 import { UpdatesView } from './views/UpdatesView';
 import { SettingsView } from './views/SettingsView';
 import { taskLabel } from './components/AppCard';
+import { WhatsNewNotice } from './components/WhatsNewNotice';
 
 const nativeMacTitlebar = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
 const windowsCaption = !nativeMacTitlebar && isWindowsPlatform();
@@ -144,6 +145,7 @@ export const App: React.FC = () => {
         </div>
       </main>
       <FeedbackHost floatingToasts={false} />
+      <WhatsNewNotice appName="TruongLauncher" />
       <UpdateNotice
         appName="TruongLauncher"
         enabled={isTauri()}
