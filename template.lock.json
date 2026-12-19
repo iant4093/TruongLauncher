@@ -1,6 +1,6 @@
 {
   "template": "iant4093/TruongTemplate",
-  "commit": "840970f8b2bbd691c7b372400752523025a9e6cd",
+  "commit": "250527c7735f65509c6861f87825d3aa09357ba1",
   "values": {
     "APP_NAME": "TruongLauncher",
     "PRODUCT_NAME": "TruongLauncher",
@@ -67,7 +67,7 @@
     },
     "src/components/ContextMenu.tsx": {
       "from": "desktop-shell/ContextMenu.tsx",
-      "sha256": "e159e7d02243bba08d22f5622d3588ca86e5f22cfc437c4789a24e0f5c28192a"
+      "sha256": "5aae45856b1a41d0e38a800286a4ecc7dfbc1490a3435d0d4d99aa505ddc8808"
     },
     "src/components/Dropdown.tsx": {
       "from": "desktop-shell/Dropdown.tsx",
@@ -91,7 +91,7 @@
     },
     "src/components/WindowControls.tsx": {
       "from": "desktop-shell/WindowControls.tsx",
-      "sha256": "c5ec19f44136367ea6a2a638a0c2f159ea42108187da8ae9f04412677015e5b6"
+      "sha256": "3890bfdfbfa0b76006a0eb039073483d1dd6040218d333562d065ac356879f78"
     },
     "src/components/ui.tsx": {
       "from": "desktop-shell/ui.tsx",
