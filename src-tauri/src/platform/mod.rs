@@ -171,11 +171,20 @@ pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static st
         .iter()
         .filter_map(|e| settings_dir(e.dir).map(|p| (p, e.keep)))
         .collect();
-    // The app's own TruongX folder, before or after it moved there. When the catalog already
-    // lists it (with the user's files to keep), that entry stands.
+    // The app's own TruongX folder. Only the entries the shared layout creates go, never the
+    // folder as a whole: on Windows it is also where the app is installed. Files the catalog
+    // keeps (Photo's phone uploads) stay inside `data`. An app still on its old layout that
+    // already kept its files in this folder (Photo) is cleared as the catalog says.
     if let Some(home) = app_home(app) {
-        if !paths.iter().any(|(p, _)| *p == home) {
-            paths.push((home, &[]));
+        let listed = paths.iter().position(|(p, _)| *p == home);
+        if has_moved(&home) || listed.is_none() {
+            let keep: &'static [&'static str] = listed.map_or(&[], |i| paths[i].1);
+            if let Some(i) = listed {
+                paths.remove(i);
+            }
+            for name in crate::data_home::APP_DATA_ENTRIES {
+                paths.push((home.join(name), if name == "data" { keep } else { &[] }));
+            }
         }
     }
     paths

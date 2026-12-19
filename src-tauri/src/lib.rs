@@ -5,7 +5,7 @@ pub mod auto_update;
 pub mod commands;
 // Shared toolkits from TruongTemplate: each app uses only some of their helpers.
 #[allow(dead_code)]
-mod data_home;
+pub mod data_home;
 mod error_log;
 pub mod platform;
 #[allow(dead_code)]
