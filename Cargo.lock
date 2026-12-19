@@ -2059,7 +2059,7 @@ dependencies = [
 
 [[package]]
 name = "launcher-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "base64 0.23.1",
  "ed25519-compact",
@@ -4699,7 +4699,7 @@ dependencies = [
 
 [[package]]
 name = "truonglauncher-desktop"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dirs 6.0.0",
  "futures-util",
