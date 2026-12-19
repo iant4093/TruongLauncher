@@ -58,13 +58,40 @@ pub fn settings_dir(dir: SettingsDir) -> Option<PathBuf> {
     }
 }
 
+/// The app's own `TruongX` data folder on this computer (it may not exist yet).
+pub fn app_home(app: &CatalogApp) -> Option<PathBuf> {
+    match app.kind {
+        Kind::Desktop(d) => settings_dir(SettingsDir::LocalData(d.home)),
+        _ => None,
+    }
+}
+
+/// True once the app has moved its files into its own `TruongX` folder: the move writes
+/// `settings.json` there last.
+fn has_moved(home: &Path) -> bool {
+    home.join("settings.json").is_file()
+}
+
+/// Where the app keeps `auto_update.json` right now: its `TruongX` folder once it has moved
+/// there, otherwise the folder it used before.
+pub fn auto_update_dir(app: &CatalogApp) -> Option<PathBuf> {
+    let Kind::Desktop(desktop) = app.kind else {
+        return None;
+    };
+    let old = desktop.auto_update.and_then(settings_dir)?;
+    match app_home(app) {
+        Some(home) if has_moved(&home) => Some(home),
+        _ => Some(old),
+    }
+}
+
 /// Turns an app's own "Install updates automatically" setting on or off. Only call this while
 /// the app is closed: a running app keeps the setting in memory and would write its own value
 /// back. Other fields in the file (such as a remembered failed update) are kept.
 pub fn write_app_auto_update(app: &CatalogApp, enabled: bool) -> Result<(), String> {
     match app.kind {
-        Kind::Desktop(desktop) => {
-            let Some(dir) = desktop.auto_update.and_then(settings_dir) else {
+        Kind::Desktop(_) => {
+            let Some(dir) = auto_update_dir(app) else {
                 return Ok(());
             };
             write_auto_update_json(&dir, enabled)
@@ -122,38 +149,75 @@ pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static st
         Kind::MacNative(n) => n.extra_data,
         Kind::Ios(_) | Kind::Web(_) => &[],
     };
-    extra
+    let mut paths: Vec<(PathBuf, &'static [&'static str])> = extra
         .iter()
         .filter_map(|e| settings_dir(e.dir).map(|p| (p, e.keep)))
-        .collect()
+        .collect();
+    // The app's own TruongX folder, before or after it moved there. When the catalog already
+    // lists it (with the user's files to keep), that entry stands.
+    if let Some(home) = app_home(app) {
+        if !paths.iter().any(|(p, _)| *p == home) {
+            paths.push((home, &[]));
+        }
+    }
+    paths
 }
 
-/// Moves `path` to the Trash or Recycle Bin, except the entries directly inside it named in
-/// `keep` (the user's own files). The folder itself goes when nothing in it is kept.
+/// Moves `path` to the Trash or Recycle Bin, except the entries inside it named in `keep` (the
+/// user's own files; `a/b` keeps `b` inside `a`). A folder goes when nothing in it is kept.
 pub fn trash_keeping(path: &Path, keep: &[&str]) -> Result<(), String> {
+    trash_keeping_with(path, keep, &mut |p| trash_item(p))
+}
+
+fn trash_keeping_with(
+    path: &Path,
+    keep: &[&str],
+    trash: &mut dyn FnMut(&Path) -> Result<(), String>,
+) -> Result<(), String> {
     let Ok(meta) = std::fs::symlink_metadata(path) else {
         return Ok(());
     };
     if keep.is_empty() || !meta.is_dir() {
-        return trash_item(path);
+        return trash(path);
     }
     let entries = std::fs::read_dir(path).map_err(|e| e.to_string())?;
     let mut kept = false;
     for entry in entries.flatten() {
-        let name = entry.file_name();
-        let keep_it = name
-            .to_str()
-            .is_some_and(|n| keep.iter().any(|k| n.eq_ignore_ascii_case(k)));
-        let empty_dir = entry.file_type().is_ok_and(|t| t.is_dir())
-            && std::fs::read_dir(entry.path()).is_ok_and(|mut e| e.next().is_none());
-        if keep_it && !empty_dir {
-            kept = true;
+        let entry_path = entry.path();
+        let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
+            trash(&entry_path)?;
+            continue;
+        };
+        let is_dir = entry.file_type().is_ok_and(|t| t.is_dir());
+        let empty_dir =
+            is_dir && std::fs::read_dir(&entry_path).is_ok_and(|mut e| e.next().is_none());
+        if keep.iter().any(|k| name.eq_ignore_ascii_case(k)) {
+            if empty_dir {
+                trash(&entry_path)?;
+            } else {
+                kept = true;
+            }
             continue;
         }
-        trash_item(&entry.path())?;
+        // Keep entries deeper inside this one (`data/uploads` keeps `uploads` in `data`).
+        let inner: Vec<&str> = keep
+            .iter()
+            .filter_map(|k| {
+                let (head, rest) = k.split_once('/')?;
+                head.eq_ignore_ascii_case(&name).then_some(rest)
+            })
+            .collect();
+        if is_dir && !inner.is_empty() {
+            trash_keeping_with(&entry_path, &inner, trash)?;
+            if std::fs::symlink_metadata(&entry_path).is_ok() {
+                kept = true;
+            }
+            continue;
+        }
+        trash(&entry_path)?;
     }
     if !kept {
-        trash_item(path)?;
+        trash(path)?;
     }
     Ok(())
 }
@@ -161,6 +225,46 @@ pub fn trash_keeping(path: &Path, keep: &[&str]) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn trash_keeps_nested_user_files() {
+        let dir = std::env::temp_dir().join(format!("launcher-keep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("data/uploads")).unwrap();
+        std::fs::create_dir_all(dir.join("cache")).unwrap();
+        std::fs::write(dir.join("data/uploads/IMG_1.heic"), b"x").unwrap();
+        std::fs::write(dir.join("data/library.db"), b"x").unwrap();
+        std::fs::write(dir.join("settings.json"), b"{}").unwrap();
+        // Delete for real in the test instead of moving to the Trash.
+        let mut remove = |p: &Path| {
+            if p.is_dir() {
+                std::fs::remove_dir_all(p)
+            } else {
+                std::fs::remove_file(p)
+            }
+            .map_err(|e| e.to_string())
+        };
+        trash_keeping_with(&dir, &["uploads", "data/uploads"], &mut remove).unwrap();
+        assert!(dir.join("data/uploads/IMG_1.heic").is_file());
+        assert!(!dir.join("data/library.db").exists());
+        assert!(!dir.join("cache").exists());
+        assert!(!dir.join("settings.json").exists());
+        // With nothing left to keep, the folder itself goes.
+        std::fs::remove_file(dir.join("data/uploads/IMG_1.heic")).unwrap();
+        trash_keeping_with(&dir, &["uploads", "data/uploads"], &mut remove).unwrap();
+        assert!(!dir.exists());
+    }
+
+    #[test]
+    fn has_moved_needs_settings_json() {
+        let dir = std::env::temp_dir().join(format!("launcher-moved-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("data")).unwrap();
+        assert!(!has_moved(&dir));
+        std::fs::write(dir.join("settings.json"), b"{}").unwrap();
+        assert!(has_moved(&dir));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn auto_update_json_keeps_other_fields() {
