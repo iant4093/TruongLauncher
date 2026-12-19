@@ -25,6 +25,11 @@ const APP_COMMANDS: &[&str] = &[
     "get_auto_update",
     "set_auto_update",
     "set_auto_update_busy",
+    "settings_all",
+    "settings_set",
+    "log_error",
+    "recent_errors",
+    "request_quit",
 ];
 
 fn main() {

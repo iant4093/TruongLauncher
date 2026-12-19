@@ -30,6 +30,13 @@ impl AppState {
     }
 }
 
+impl AppState {
+    /// True while the launcher is downloading or installing its own update.
+    pub fn self_updating(&self) -> bool {
+        self.update_flag.load(Ordering::SeqCst)
+    }
+}
+
 impl UpdaterAppState for AppState {
     fn try_lock_update(&self) -> Option<UpdateLockGuard> {
         UpdateLockGuard::try_acquire(&self.update_flag)
@@ -208,7 +215,8 @@ pub fn show_main_window_cmd(app: AppHandle) {
 
 #[tauri::command]
 pub fn quit_launcher(app: AppHandle) {
-    app.exit(0);
+    // The mini view's Quit: asks first while something is running (quit.rs).
+    crate::quit::ask_to_quit(&app);
 }
 
 #[tauri::command]

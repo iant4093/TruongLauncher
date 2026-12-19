@@ -67,20 +67,38 @@ pub fn app_home(app: &CatalogApp) -> Option<PathBuf> {
 }
 
 /// True once the app has moved its files into its own `TruongX` folder: the move writes
-/// `settings.json` there last.
+/// `layout.json` there last (TruongTemplate `data_home.rs`).
 fn has_moved(home: &Path) -> bool {
-    home.join("settings.json").is_file()
+    #[derive(serde::Deserialize)]
+    struct Layout {
+        version: u32,
+    }
+    std::fs::read(home.join("layout.json"))
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<Layout>(&bytes).ok())
+        .is_some_and(|layout| layout.version >= 1)
 }
 
-/// Where the app keeps `auto_update.json` right now: its `TruongX` folder once it has moved
-/// there, otherwise the folder it used before.
+/// Where the app keeps `auto_update.json` right now. Before the move: the folder it used
+/// before. After: the `TruongX` folder, or its `data` folder if the app keeps the file there.
 pub fn auto_update_dir(app: &CatalogApp) -> Option<PathBuf> {
     let Kind::Desktop(desktop) = app.kind else {
         return None;
     };
     let old = desktop.auto_update.and_then(settings_dir)?;
     match app_home(app) {
-        Some(home) if has_moved(&home) => Some(home),
+        Some(home) if has_moved(&home) => {
+            let data = home.join("data");
+            Some(
+                if data.join("auto_update.json").is_file()
+                    && !home.join("auto_update.json").is_file()
+                {
+                    data
+                } else {
+                    home
+                },
+            )
+        }
         _ => Some(old),
     }
 }
@@ -153,11 +171,20 @@ pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static st
         .iter()
         .filter_map(|e| settings_dir(e.dir).map(|p| (p, e.keep)))
         .collect();
-    // The app's own TruongX folder, before or after it moved there. When the catalog already
-    // lists it (with the user's files to keep), that entry stands.
+    // The app's own TruongX folder. Only the entries the shared layout creates go, never the
+    // folder as a whole: on Windows it is also where the app is installed. Files the catalog
+    // keeps (Photo's phone uploads) stay inside `data`. An app still on its old layout that
+    // already kept its files in this folder (Photo) is cleared as the catalog says.
     if let Some(home) = app_home(app) {
-        if !paths.iter().any(|(p, _)| *p == home) {
-            paths.push((home, &[]));
+        let listed = paths.iter().position(|(p, _)| *p == home);
+        if has_moved(&home) || listed.is_none() {
+            let keep: &'static [&'static str] = listed.map_or(&[], |i| paths[i].1);
+            if let Some(i) = listed {
+                paths.remove(i);
+            }
+            for name in crate::data_home::APP_DATA_ENTRIES {
+                paths.push((home.join(name), if name == "data" { keep } else { &[] }));
+            }
         }
     }
     paths
@@ -256,12 +283,15 @@ mod tests {
     }
 
     #[test]
-    fn has_moved_needs_settings_json() {
+    fn has_moved_needs_the_layout_file() {
         let dir = std::env::temp_dir().join(format!("launcher-moved-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("data")).unwrap();
-        assert!(!has_moved(&dir));
         std::fs::write(dir.join("settings.json"), b"{}").unwrap();
+        assert!(!has_moved(&dir));
+        std::fs::write(dir.join("layout.json"), br#"{"version":0}"#).unwrap();
+        assert!(!has_moved(&dir));
+        std::fs::write(dir.join("layout.json"), br#"{"version":1,"movedAt":5}"#).unwrap();
         assert!(has_moved(&dir));
         let _ = std::fs::remove_dir_all(&dir);
     }

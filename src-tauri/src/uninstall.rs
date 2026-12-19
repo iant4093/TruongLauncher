@@ -234,10 +234,19 @@ pub fn clear_rebuildable(identifier: &str) {
 // ---------------------------------------------------------------------------------------------
 // TruongLauncher
 
-/// The uninstall clean-up for TruongLauncher. Its data lives only in the identifier-named
-/// folders, and uninstalling it leaves the apps it installed in place.
-pub fn run(_cleanup: Cleanup) {
+/// The uninstall clean-up for TruongLauncher. Its data is in its TruongLauncher folder
+/// (`data_home.rs`) and the identifier-named folders; uninstalling it leaves the apps it
+/// installed in place.
+pub fn run(cleanup: Cleanup) {
     clear_rebuildable("com.iantruong.truonglauncher");
+    // Only the entries data_home.rs creates: on Windows the folder also holds the installed app.
+    let home = truonglauncher_desktop_lib::data_home::Home::for_app("TruongLauncher");
+    if cleanup.delete_data {
+        home.remove_app_data(&[]);
+    } else {
+        remove_dir_keeping(&home.cache(), &[]);
+        remove_dir_keeping(&home.logs(), &[]);
+    }
     // Start at login (tauri-plugin-autostart, named after productName).
     #[cfg(target_os = "windows")]
     remove_run_value("TruongLauncher");
