@@ -1,10 +1,10 @@
-mod theme;
 pub mod apps;
 pub mod apps_auto;
 pub mod auto_update;
 pub mod commands;
 pub mod platform;
 pub mod settings;
+mod theme;
 pub mod tray;
 mod tray_popover;
 pub mod updater;
