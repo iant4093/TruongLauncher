@@ -73,9 +73,7 @@ impl Net {
                 Ok(Some(tagged(tag, style)?))
             }
             Kind::Ios(_) => {
-                let style = TagStyle::Build {
-                    bundle_version_offset: 0,
-                };
+                let style = TagStyle::Semver;
                 let tag = self.latest_tag(app, style).await?;
                 Ok(Some(tagged(tag, style)?))
             }

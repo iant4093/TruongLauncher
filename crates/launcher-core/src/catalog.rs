@@ -268,9 +268,7 @@ pub const APPS: &[CatalogApp] = &[
             bundle: "TruongCleaner.app",
             identifier: "com.iant4093.TruongCleaner",
             asset: MacAsset::Zip("TruongCleaner.zip"),
-            tags: TagStyle::Build {
-                bundle_version_offset: 1000,
-            },
+            tags: TagStyle::Semver,
             sums_keys: &["pXOVZv2innD/hYJWcZzApiY/QbiqiHYfsRI5f4JGf5k="],
             auto_update_default: Some("installUpdatesAutomatically"),
             extra_data: &[ExtraData::all(SettingsDir::RoamingData("TruongCleaner"))],
