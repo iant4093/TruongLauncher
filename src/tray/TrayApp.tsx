@@ -101,6 +101,7 @@ export const TrayApp: React.FC = () => {
             type="button"
             className="button"
             disabled={busy || ready.length === 0}
+            title={ready.length > 0 ? `Update ${ready.map((a) => a.name).join(', ')}` : 'Nothing to update'}
             onClick={() =>
               void run(async () => {
                 const result = await api.updateApps(ready.map((a) => a.id));
@@ -109,7 +110,7 @@ export const TrayApp: React.FC = () => {
             }
           >
             <Download size={13} />
-            <span>{ready.length > 0 ? `Update ${ready.length === 1 ? ready[0].name : `${ready.length} Apps`}` : 'Update'}</span>
+            <span>Update All</span>
           </button>
           <button
             type="button"
