@@ -164,7 +164,10 @@ pub fn trash_if_present(path: &Path) -> Result<(), String> {
 // Only clean known application entries in that directory. The installed app's
 // cleanup handles migrated data, credentials and registrations.
 fn identifier_entries(app: &CatalogApp, path: &Path) -> Vec<PathBuf> {
-    if app.id != "truongflix" || !path.ends_with("com.iantruong.truongflix") {
+    let webview = path.parent().is_some_and(|dir| {
+        dir.ends_with("WebKit") || dir.ends_with("HTTPStorages") || dir.ends_with("Caches")
+    });
+    if app.id != "truongflix" || !path.ends_with("com.iantruong.truongflix") || webview {
         return vec![path.to_owned()];
     }
     if !std::fs::symlink_metadata(path).is_ok_and(|m| m.is_dir()) {
@@ -180,6 +183,15 @@ fn identifier_entries(app: &CatalogApp, path: &Path) -> Vec<PathBuf> {
         "torrent-download-folders",
         "torrent-file-deletes",
         "file-move-receipts",
+        "soulseek-dropped.json",
+        "router-off.json",
+        "subtitle-fonts",
+        "subtitles",
+        "stream-cache",
+        "restore-pending.db",
+        "restore-in-progress.db",
+        "restore-next-recovery.db",
+        "Before restore.truongflix-backup",
         "tailscale-serve-port",
         "EBWebView",
         ".window-state.json",
@@ -219,6 +231,11 @@ pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static st
                 paths.remove(i);
             }
             for name in crate::data_home::APP_DATA_ENTRIES {
+                // TruongFlix removes its database and migration snapshots itself. Leave
+                // personal files and exported backups in these directories alone.
+                if app.id == "truongflix" && matches!(name, "data" | "backups") {
+                    continue;
+                }
                 paths.push((home.join(name), if name == "data" { keep } else { &[] }));
             }
         }
@@ -344,6 +361,11 @@ mod tests {
             Some(SettingsDir::LocalData("TruongFlix"))
         ));
         assert_eq!(flix.home, "TruongFlix");
+        assert!(!extra_data_paths(app).iter().any(|(path, _)| {
+            path.ends_with("TruongFlix/data") || path.ends_with("TruongFlix/backups")
+        }));
+        let web = Path::new("Library/WebKit/com.iantruong.truongflix");
+        assert_eq!(identifier_entries(app, web), vec![web.to_owned()]);
         let dir = std::env::temp_dir()
             .join(format!("launcher-flix-{}", std::process::id()))
             .join(flix.identifier);

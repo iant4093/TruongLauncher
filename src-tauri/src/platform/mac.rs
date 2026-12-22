@@ -328,7 +328,13 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
     // Caches and logs rebuild by themselves, so they go on every uninstall.
     if let (Some(id), Some(home)) = (identifier(app), home()) {
         for dir in ["Caches", "Logs"] {
-            super::trash_if_present(&home.join("Library").join(dir).join(id))?;
+            let path = home.join("Library").join(dir).join(id);
+            if app.id == "truongflix" && dir == "Caches" && !delete_data {
+                // Legacy builds kept custom playlist covers and offline copies here.
+                super::trash_keeping(&path, &["music-art", "optimized"])?;
+            } else {
+                super::trash_if_present(&path)?;
+            }
         }
     }
     if delete_data {
