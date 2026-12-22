@@ -160,6 +160,42 @@ pub fn trash_if_present(path: &Path) -> Result<(), String> {
     trash_item(path)
 }
 
+// Older TruongFlix installations save completed downloads alongside the database.
+// Only clean known application entries in that directory. The installed app's
+// cleanup handles migrated data, credentials and registrations.
+fn identifier_entries(app: &CatalogApp, path: &Path) -> Vec<PathBuf> {
+    if app.id != "truongflix" || !path.ends_with("com.iantruong.truongflix") {
+        return vec![path.to_owned()];
+    }
+    if !std::fs::symlink_metadata(path).is_ok_and(|m| m.is_dir()) {
+        return vec![];
+    }
+    [
+        "truongflix.db",
+        "truongflix.db-wal",
+        "truongflix.db-shm",
+        "truongflix.db-journal",
+        "torrent-session",
+        "torrent-dht",
+        "torrent-download-folders",
+        "torrent-file-deletes",
+        "file-move-receipts",
+        "tailscale-serve-port",
+        "EBWebView",
+        ".window-state.json",
+    ]
+    .iter()
+    .map(|s| path.join(s))
+    .collect()
+}
+
+pub fn trash_identifier_data(app: &CatalogApp, path: &Path) -> Result<(), String> {
+    for item in identifier_entries(app, path) {
+        trash_if_present(&item)?;
+    }
+    Ok(())
+}
+
 /// The extra data folders an app lists in the catalog, each with the entries to keep.
 pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static str])> {
     let extra: &[ExtraData] = match app.kind {
@@ -294,6 +330,36 @@ mod tests {
         std::fs::write(dir.join("layout.json"), br#"{"version":1,"movedAt":5}"#).unwrap();
         assert!(has_moved(&dir));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn flix_shares_update_preferences_and_keeps_legacy_downloads() {
+        let app = launcher_core::catalog::find("truongflix").unwrap();
+        assert!(has_own_auto_update(app));
+        let Kind::Desktop(flix) = app.kind else {
+            panic!()
+        };
+        assert!(matches!(
+            flix.auto_update,
+            Some(SettingsDir::LocalData("TruongFlix"))
+        ));
+        assert_eq!(flix.home, "TruongFlix");
+        let dir = std::env::temp_dir()
+            .join(format!("launcher-flix-{}", std::process::id()))
+            .join(flix.identifier);
+        std::fs::create_dir_all(dir.join("downloads")).unwrap();
+        std::fs::write(dir.join("downloads/movie.mp4"), b"video").unwrap();
+        std::fs::write(dir.join("other.txt"), b"keep").unwrap();
+        std::fs::write(dir.join("truongflix.db"), b"database").unwrap();
+        for file in identifier_entries(app, &dir) {
+            if file.is_file() {
+                std::fs::remove_file(file).unwrap();
+            }
+        }
+        assert!(!dir.join("truongflix.db").exists());
+        assert!(dir.join("downloads/movie.mp4").is_file());
+        assert!(dir.join("other.txt").is_file());
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
     }
 
     #[test]

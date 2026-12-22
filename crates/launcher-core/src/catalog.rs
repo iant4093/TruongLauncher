@@ -263,7 +263,7 @@ pub const APPS: &[CatalogApp] = &[
         "Media library and player for your own movies and shows.",
         "com.iantruong.truongflix",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI3OEU3OUFFQzM4NzQ3N0MKUldSOFI0ZkRybm1PdHloTEcwMFAzMTZJVGJuN3phMk10TG5HS085WFRJQ3pxN3hPcjFJMHN3VHMK",
-        None,
+        Some(SettingsDir::LocalData("TruongFlix")),
         &[],
     ),
     CatalogApp {

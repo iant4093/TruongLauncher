@@ -333,7 +333,7 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
     }
     if delete_data {
         for path in data_paths(app) {
-            super::trash_if_present(&path)?;
+            super::trash_identifier_data(app, &path)?;
         }
         for (path, keep) in super::extra_data_paths(app) {
             super::trash_keeping(&path, keep)?;
