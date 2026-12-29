@@ -3,7 +3,7 @@ on:
   push:
     branches: [readme-shots]
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: readme-shots
@@ -15,11 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [TruongLauncher, TruongFiles]
+        app: [TruongLauncher, TruongChat, TruongFiles, TruongClips, TruongSync, TruongPaper, TruongPhoto, TruongStream, TruongCode]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Install the app
         shell: pwsh
         env:
@@ -56,9 +56,14 @@ jobs:
           $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
           New-Item -ItemType Directory out -Force | Out-Null
           $bmp.Save("$pwd/out/screen.png")
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - name: Keep the pictures on this branch
         if: always()
-        with:
-          name: shots-${{ matrix.app }}
-          path: out
-          retention-days: 3
+        shell: bash
+        run: |
+          [ -d out ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf "_out/${{ matrix.app }}"; mkdir -p _out; cp -r out "_out/${{ matrix.app }}"
+          git add -A "_out/${{ matrix.app }}"
+          git commit -qm "Pictures: ${{ matrix.app }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin readme-shots && git push -q origin HEAD:readme-shots && exit 0; sleep $((RANDOM % 6 + 2)); done; exit 1
