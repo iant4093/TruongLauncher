@@ -29,11 +29,9 @@ Preview
 241 GPX pts
 ·
 30 matched
-·
-18 out of range
-All (48)
+All (30)
 Matched (30)
-Out of Range (18)
+Out of Range (0)
 Videos (0)
 Save GPS to 30 Photos
 File	Type	Status	Coordinates	Elevation
@@ -67,24 +65,6 @@ IMG_4827.JPG	JPEG	Matched	42.92917, -122.15897	2081 m
 IMG_4828.JPG	JPEG	Matched	42.92913, -122.15864	2067 m
 IMG_4829.JPG	JPEG	Matched	42.92864, -122.15865	2055 m
 IMG_4830.JPG	JPEG	Matched	42.92804, -122.15911	2045 m
-IMG_4831.JPG	JPEG	Outside track	—	—
-IMG_4832.JPG	JPEG	Outside track	—	—
-IMG_4833.JPG	JPEG	Outside track	—	—
-IMG_4834.JPG	JPEG	Outside track	—	—
-IMG_4835.JPG	JPEG	Outside track	—	—
-IMG_4836.JPG	JPEG	Outside track	—	—
-IMG_4837.JPG	JPEG	Outside track	—	—
-IMG_4838.JPG	JPEG	Outside track	—	—
-IMG_4839.JPG	JPEG	Outside track	—	—
-IMG_4840.JPG	JPEG	Outside track	—	—
-IMG_4841.JPG	JPEG	Outside track	—	—
-IMG_4842.JPG	JPEG	Outside track	—	—
-IMG_4843.JPG	JPEG	Outside track	—	—
-IMG_4844.JPG	JPEG	Outside track	—	—
-IMG_4845.JPG	JPEG	Outside track	—	—
-IMG_4846.JPG	JPEG	Outside track	—	—
-IMG_4847.JPG	JPEG	Outside track	—	—
-IMG_4848.JPG	JPEG	Outside track	—	—
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item is-active
@@ -106,8 +86,8 @@ INPUT |  |  | text-input
 INPUT |  |  | toggle-switch
 INPUT |  |  | toggle-switch
 BUTTON | Preview on Map |  | button button-primary
-BUTTON | All (48) |  | button
+BUTTON | All (30) |  | button
 BUTTON | Matched (30) |  | button
-BUTTON | Out of Range (18) |  | button
+BUTTON | Out of Range (0) |  | button
 BUTTON | Videos (0) |  | button
 BUTTON | Save GPS to 30 Photos |  | button button-primary
