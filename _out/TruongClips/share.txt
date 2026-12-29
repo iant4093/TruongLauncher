@@ -8,25 +8,30 @@ Exports
 Recorder
 Filling
 Replay
-0:26 / 2:00
+1:06 / 2:00
 Mic
 On
 Settings
 Save Replay
-Recently Deleted
-Kept for 30 days, then deleted for good
-Nothing here
-Deleted clips wait here so you can restore them.
+Clips
+0 clips · Press Alt+F10 to save the last 2 min
+Add Folder
+Filters
+No clips yet
+Press Alt+F10 to save the last 2 min.
 -----
-BUTTON | Clips |  | nav-item 
+BUTTON | Clips |  | nav-item is-active
 BUTTON | Favorites |  | nav-item nav-sub 
 BUTTON | New Collection |  | nav-item nav-sub nav-quiet
-BUTTON | Recently Deleted |  | nav-item nav-sub is-active
+BUTTON | Recently Deleted |  | nav-item nav-sub 
 BUTTON | Recorder |  | nav-item 
 BUTTON | Exports |  | nav-item 
-BUTTON | Recorder / Filling / Replay / 0:26 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Recorder / Filling / Replay / 1:06 / 2:00 / Mic / On |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
 BUTTON |  | Close window | caption-button caption-close
+BUTTON | Add Folder |  | button
+INPUT |  | Search clips, bookmarks, and captions | text-input
+BUTTON | Filters |  | button 

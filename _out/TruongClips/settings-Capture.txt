@@ -8,7 +8,7 @@ Exports
 Recorder
 Filling
 Replay
-0:36 / 2:00
+1:20 / 2:00
 Mic
 On
 Settings
@@ -40,7 +40,7 @@ BUTTON | New Collection |  | nav-item nav-sub nav-quiet
 BUTTON | Recently Deleted |  | nav-item nav-sub 
 BUTTON | Recorder |  | nav-item 
 BUTTON | Exports |  | nav-item 
-BUTTON | Recorder / Filling / Replay / 0:36 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Recorder / Filling / Replay / 1:20 / 2:00 / Mic / On |  | sidebar-resources 
 BUTTON | Settings |  | nav-item is-active
 BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
 BUTTON |  | Minimize window | caption-button

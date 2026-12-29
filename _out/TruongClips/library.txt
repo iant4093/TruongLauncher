@@ -8,25 +8,25 @@ Exports
 Recorder
 Filling
 Replay
-0:18 / 2:00
+0:30 / 2:00
 Mic
 On
 Settings
 Save Replay
-Favorites
-0 clips
+Clips
+0 clips · Press Alt+F10 to save the last 2 min
 Add Folder
 Filters
 No clips yet
 Press Alt+F10 to save the last 2 min.
 -----
-BUTTON | Clips |  | nav-item 
-BUTTON | Favorites |  | nav-item nav-sub is-active
+BUTTON | Clips |  | nav-item is-active
+BUTTON | Favorites |  | nav-item nav-sub 
 BUTTON | New Collection |  | nav-item nav-sub nav-quiet
 BUTTON | Recently Deleted |  | nav-item nav-sub 
 BUTTON | Recorder |  | nav-item 
 BUTTON | Exports |  | nav-item 
-BUTTON | Recorder / Filling / Replay / 0:18 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Recorder / Filling / Replay / 0:30 / 2:00 / Mic / On |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
 BUTTON |  | Minimize window | caption-button

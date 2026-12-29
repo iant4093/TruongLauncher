@@ -1,0 +1,95 @@
+TruongClips
+Clips
+Favorites
+New Collection
+Recently Deleted
+Recorder
+Exports
+Recorder
+Filling
+Replay
+1:16 / 2:00
+Mic
+On
+Settings
+Save Replay
+Settings
+Capture
+Audio & camera
+Commands
+Storage
+App
+Commands
+Voice activation
+Listens locally while the recorder is running and your mic is on.
+Default replay phrase
+Extra time after the command
+Right after phrase
+Voice model required (75 MB)
+Download
+Custom commands
+Add command
+Shortcuts work even when voice activation is off.
+Clip last 30 seconds
+Clip 30 seconds ago
+Undo
+Save the clutch
+Undo window
+5 seconds
+10 seconds
+15 seconds
+20 seconds
+30 seconds
+60 seconds
+Test a command
+Check phrase
+Test microphone
+Enable voice activation to test the microphone.
+Keyboard shortcuts
+Test shortcuts
+Reset defaults
+Save replay
+Alt+F10
+Start or stop recording
+Alt+F9
+Bookmark this moment
+Alt+F8
+Mute or unmute mic
+Alt+Shift+M
+-----
+BUTTON | Clips |  | nav-item 
+BUTTON | Favorites |  | nav-item nav-sub 
+BUTTON | New Collection |  | nav-item nav-sub nav-quiet
+BUTTON | Recently Deleted |  | nav-item nav-sub 
+BUTTON | Recorder |  | nav-item 
+BUTTON | Exports |  | nav-item 
+BUTTON | Recorder / Filling / Replay / 1:16 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Settings |  | nav-item is-active
+BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Capture |  | 
+BUTTON | Audio & camera |  | 
+BUTTON | Commands |  | 
+BUTTON | Storage |  | 
+BUTTON | App |  | 
+INPUT |  |  | toggle-switch
+INPUT |  | Clip that | text-input
+INPUT |  | Extra time after the command | 
+BUTTON | Download |  | button
+BUTTON | Add command |  | button
+BUTTON | Clip last 30 seconds |  | button button-quiet
+BUTTON | Clip 30 seconds ago |  | button button-quiet
+BUTTON | Undo |  | button button-quiet
+BUTTON | Save the clutch |  | button button-quiet
+SELECT | 5 seconds / 10 seconds / 15 seconds / 20 seconds / 30 seconds / 60 sec |  | text-input
+INPUT |  | Test phrase | text-input
+BUTTON | Check phrase |  | button
+BUTTON | Test microphone |  | button
+BUTTON | Test shortcuts | Press a saved shortcut without running its action | button
+BUTTON | Reset defaults |  | button button-quiet timeline-mini-btn
+BUTTON | Alt+F10 | Click and press your desired shortcut (Esc to cancel) | hotkey-capture-btn mono 
+BUTTON | Alt+F9 | Click and press your desired shortcut (Esc to cancel) | hotkey-capture-btn mono 
+BUTTON | Alt+F8 | Click and press your desired shortcut (Esc to cancel) | hotkey-capture-btn mono 
+BUTTON | Alt+Shift+M | Click and press your desired shortcut (Esc to cancel) | hotkey-capture-btn mono 
