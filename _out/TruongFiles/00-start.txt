@@ -1,0 +1,102 @@
+TruongFiles
+Home
+Favorites
+Desktop
+Downloads
+Documents
+Pictures
+Music
+Videos
+Locations
+This PC
+Windows (C:)
+Temp (D:)
+Network
+Cloud
+WSL
+Workspaces
+Save current tabs
+Settings
+Home
+Home
+Search files
+Ctrl+K
+Quick access
+Desktop
+Downloads
+Documents
+Pictures
+Music
+Videos
+Devices and drives
+Windows (C:)
+24.4 GB free of 150 GB
+Temp (D:)
+220 GB free of 220 GB
+Find files with instant search
+Choose which folders to index on this device.
+Choose folders
+Recent locations
+No recent locations
+Folders you visit will appear here.
+Home
+1 tab
+Transfers
+Terminal
+-----
+BUTTON |  | Hide sidebar | icon-button tw:ml-auto
+BUTTON | Home | Home | nav-item is-active
+BUTTON | Favorites |  | fold-button
+BUTTON | Desktop | C:\Users\runneradmin\Desktop | nav-item
+BUTTON | Downloads | C:\Users\runneradmin\Downloads | nav-item
+BUTTON | Documents | C:\Users\runneradmin\Documents | nav-item
+BUTTON | Pictures | C:\Users\runneradmin\Pictures | nav-item
+BUTTON | Music | C:\Users\runneradmin\Music | nav-item
+BUTTON | Videos | C:\Users\runneradmin\Videos | nav-item
+BUTTON | Locations |  | fold-button
+BUTTON | This PC | This PC | nav-item
+BUTTON |  | Expand Windows (C:) | icon-button
+BUTTON | Windows (C:) | C:\ | nav-item
+BUTTON |  | Expand Temp (D:) | icon-button
+BUTTON | Temp (D:) | D:\ | nav-item
+BUTTON | Network | Network | nav-item
+BUTTON | Cloud | Cloud | nav-item
+BUTTON | WSL | WSL | nav-item
+BUTTON | Workspaces |  | fold-button
+BUTTON |  | Save workspace | icon-button
+BUTTON | Save current tabs |  | button button-quiet save-empty
+BUTTON | Settings | Settings (Ctrl+,) | nav-item
+BUTTON |  | Keyboard shortcuts | icon-button
+BUTTON | Home | Home | tab-main
+BUTTON |  | Close Home tab | tab-x icon-button
+BUTTON |  | New tab | icon-button tab-add
+BUTTON |  | New scratch editor | icon-button tab-add
+BUTTON |  | New window | icon-button new-window
+BUTTON |  | Split view | icon-button split-toggle
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON |  | Back | icon-button
+BUTTON |  | Forward | icon-button
+BUTTON |  | Up | icon-button
+BUTTON | Home | Edit address (Ctrl+L) | 
+BUTTON |  | Edit address | address-space
+BUTTON | Search files / Ctrl+K | Find location | location-search
+BUTTON | Quick access |  | fold-button
+BUTTON |  | Grid view | icon-button
+BUTTON |  | List view | icon-button
+BUTTON | Desktop | C:\Users\runneradmin\Desktop | quick-link
+BUTTON | Downloads | C:\Users\runneradmin\Downloads | quick-link
+BUTTON | Documents | C:\Users\runneradmin\Documents | quick-link
+BUTTON | Pictures | C:\Users\runneradmin\Pictures | quick-link
+BUTTON | Music | C:\Users\runneradmin\Music | quick-link
+BUTTON | Videos | C:\Users\runneradmin\Videos | quick-link
+BUTTON |  | Refresh drives | icon-button
+BUTTON | Windows (C:) / 24.4 GB free of 150 GB | C:\ | drive
+BUTTON | Temp (D:) / 220 GB free of 220 GB | D:\ | drive
+BUTTON | Choose folders |  | button
+BUTTON |  | Dismiss | icon-button
+BUTTON | Recent locations |  | fold-button
+BUTTON | Transfers | Transfers (Ctrl+J) | button button-quiet
+BUTTON | Terminal | Terminal (Ctrl+`) | button button-quiet
+BUTTON |  | Toggle panel | icon-button

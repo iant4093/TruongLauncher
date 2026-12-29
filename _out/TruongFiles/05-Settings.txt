@@ -1,0 +1,82 @@
+TruongFiles
+Home
+Favorites
+Locations
+Workspaces
+Settings
+Back to files
+Settings
+Keyboard shortcuts
+Browsing
+Default folder view
+Applies when you open a folder without a saved view.
+Details
+Show thumbnails
+Preview local pictures and videos in icon and gallery views.
+Remember folder views
+Save layout, sorting and hidden items for up to 40 folders you customize. Turning this off clears saved views.
+File search
+Indexed folders
+0 entries · 0 scanning
+Search folders
+Window behavior
+When the last window closes
+Quit when idle. Keep running during transfers and updates.
+Automatic
+Theme
+Default
+Graphite
+Nord
+Midnight
+Ocean
+Forest
+Mocha
+Plum
+Rosé
+Solar
+Updates
+TruongFiles v0.1.6
+GitHub Releases
+Check for Updates
+Install updates automatically
+Installs while you're away and TruongFiles is idle.
+About
+About TruongFiles
+v0.1.6 · Windows (x86_64)
+Open data folder
+Copy details
+C:\Users\runneradmin\AppData\Local\TruongFiles
+-----
+BUTTON |  | Hide sidebar | icon-button tw:ml-auto
+BUTTON | Home | Home | nav-item
+BUTTON | Favorites |  | fold-button
+BUTTON | Locations |  | fold-button
+BUTTON | Workspaces |  | fold-button
+BUTTON |  | Save workspace | icon-button
+BUTTON | Settings | Settings (Ctrl+,) | nav-item is-active
+BUTTON |  | Keyboard shortcuts | icon-button
+BUTTON | Back to files |  | button button-quiet
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Keyboard shortcuts |  | button
+BUTTON | Details | Default folder view | button dropdown-trigger
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+BUTTON | Search folders |  | button
+BUTTON | Automatic | When the last window closes | button dropdown-trigger
+BUTTON | Default |  | theme-swatch is-selected
+BUTTON | Graphite |  | theme-swatch
+BUTTON | Nord |  | theme-swatch
+BUTTON | Midnight |  | theme-swatch
+BUTTON | Ocean |  | theme-swatch
+BUTTON | Forest |  | theme-swatch
+BUTTON | Mocha |  | theme-swatch
+BUTTON | Plum |  | theme-swatch
+BUTTON | Rosé |  | theme-swatch
+BUTTON | Solar |  | theme-swatch
+BUTTON | GitHub Releases |  | button
+BUTTON | Check for Updates |  | button button-primary
+INPUT |  |  | toggle-switch
+BUTTON | Open data folder |  | button
+BUTTON | Copy details |  | button
