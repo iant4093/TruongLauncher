@@ -7,7 +7,7 @@ Activity
 SD Cards
 None
 Drive
-Not linked
+Ready
 Queue
 Idle
 Settings
@@ -16,19 +16,30 @@ External Drive Backup
 Refresh Drives
 Add Backup Drive
 Saved Backup Drives
-No backup drives yet
-Add Backup Drive
+Photo SSD
+Disconnected
+Never synced
+Two-Way Sync
+D:\Photos ↔ [Photo SSD]/Photo Backups
+Check Differences
+Restore…
+Sync Now
+Edit
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item 
 BUTTON | Cloud Sync |  | nav-item 
 BUTTON | Drive Backup |  | nav-item is-active
 BUTTON | Activity |  | nav-item 
-BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources 
+BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
 BUTTON |  | Close window | caption-button caption-close
 BUTTON | Refresh Drives |  | button
 BUTTON | Add Backup Drive |  | button button-primary
-BUTTON | Add Backup Drive |  | button button-primary
+BUTTON | Check Differences |  | button
+BUTTON | Restore… |  | button
+BUTTON | Sync Now |  | button button-primary
+BUTTON | Edit |  | button button-quiet
+BUTTON |  | Remove profile | icon-button button-danger-quiet

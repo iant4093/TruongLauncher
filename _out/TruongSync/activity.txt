@@ -7,7 +7,7 @@ Activity
 SD Cards
 None
 Drive
-Not linked
+Ready
 Queue
 Idle
 Settings
@@ -19,15 +19,19 @@ Imports
 Geotag
 Cloud Sync
 External Backup
-0 run(s)
-No activity yet
+1 run(s)
+Cloud Sync: Photo library
+Completed
+Google Drive
+Just now · 0 done
+Details →
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item 
 BUTTON | Cloud Sync |  | nav-item 
 BUTTON | Drive Backup |  | nav-item 
 BUTTON | Activity |  | nav-item is-active
-BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources is-active
+BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources is-active
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
@@ -38,3 +42,4 @@ BUTTON | Imports |  | button
 BUTTON | Geotag |  | button
 BUTTON | Cloud Sync |  | button
 BUTTON | External Backup |  | button
+DIV | Cloud Sync: Photo library / Completed / Google Drive / Just now ·  |  | folder-row

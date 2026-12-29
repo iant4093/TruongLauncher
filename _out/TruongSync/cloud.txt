@@ -7,7 +7,7 @@ Activity
 SD Cards
 None
 Drive
-Not linked
+Ready
 Queue
 Idle
 Settings
@@ -16,18 +16,22 @@ Cloud Backup
 Import rclone.conf
 Connect Account
 Add Folder
-No cloud account connected
-Recheck
 Folders
-No folders yet
-Add Folder
+Photo library
+Up to date · Just now
+On open
+D:\Photos ↔ home-server:Photo Backups
+Check
+Restore…
+Sync Now
+Edit
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item 
 BUTTON | Cloud Sync |  | nav-item is-active
 BUTTON | Drive Backup |  | nav-item 
 BUTTON | Activity |  | nav-item 
-BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources 
+BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
@@ -35,5 +39,8 @@ BUTTON |  | Close window | caption-button caption-close
 BUTTON | Import rclone.conf |  | button
 BUTTON | Connect Account |  | button
 BUTTON | Add Folder |  | button button-primary
-BUTTON | Recheck |  | button button-quiet
-BUTTON | Add Folder |  | button button-primary
+BUTTON | Check |  | button
+BUTTON | Restore… |  | button
+BUTTON | Sync Now |  | button button-primary
+BUTTON | Edit |  | button button-quiet
+BUTTON |  | Remove profile | icon-button button-danger-quiet

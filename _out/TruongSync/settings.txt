@@ -7,7 +7,7 @@ Activity
 SD Cards
 None
 Drive
-Not linked
+Ready
 Queue
 Idle
 Settings
@@ -78,7 +78,7 @@ BUTTON | Geotag |  | nav-item
 BUTTON | Cloud Sync |  | nav-item 
 BUTTON | Drive Backup |  | nav-item 
 BUTTON | Activity |  | nav-item 
-BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources 
+BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
 BUTTON | Settings |  | nav-item is-active
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
