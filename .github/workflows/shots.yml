@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [TruongLauncher, TruongChat, TruongFiles, TruongClips, TruongSync, TruongPaper, TruongPhoto, TruongStream, TruongCode]
+        app: [TruongChat, TruongChatGuest, TruongClips, TruongSync, TruongPaper]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,7 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $app = "${{ matrix.app }}"
+          $app = "${{ matrix.app }}" -replace "Guest$", ""
           New-Item -ItemType Directory dl | Out-Null
           if ($app -eq 'TruongFiles') { gh run download 52205833188 -R iant4093/TruongFiles -n installers-Windows -D dl }
           else { gh release download -R iant4093/$app -p "$app-Windows-Setup.exe" -D dl }
@@ -43,7 +43,9 @@ jobs:
         env:
           SHOTS_OUT: out
         run: |
-          if (Test-Path "shots/${{ matrix.app }}.mjs") { node "shots/${{ matrix.app }}.mjs" } else { node shots/explore.mjs ${{ matrix.app }} }
+          $app = "${{ matrix.app }}" -replace "Guest$", ""
+          if ("${{ matrix.app }}" -like "*Guest") { $env:ROLE = "guest" }
+          if (Test-Path "shots/$app.mjs") { node "shots/$app.mjs" } else { node shots/explore.mjs $app }
       - name: Look around on failure
         if: failure()
         shell: pwsh
