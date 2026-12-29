@@ -1,0 +1,93 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+1 ready
+Drive
+Ready
+Queue
+Idle
+Settings
+EXIF GPS Geotagging
+GPS Tagging
+Shoot Folder
+Browse
+GPS Tracks (.gpx)
+1 track
+Clear
+Rim walk.gpx
+×
+Camera Clock Offset (seconds)
+Max Gap From Track (minutes)
+Update backed-up copies too
+Replace existing GPS
+Preview on Map
+Preview
+241 GPX pts
+·
+30 matched
+All (30)
+Matched (30)
+Out of Range (0)
+Videos (0)
+Save GPS to 30 Photos
+File	Type	Status	Coordinates	Elevation
+IMG_4801.JPG	JPEG	Matched	42.91155, -122.14302	2161 m
+IMG_4802.JPG	JPEG	Matched	42.91330, -122.14382	2179 m
+IMG_4803.JPG	JPEG	Matched	42.91470, -122.14505	2198 m
+IMG_4804.JPG	JPEG	Matched	42.91550, -122.14657	2216 m
+IMG_4805.JPG	JPEG	Matched	42.91564, -122.14821	2232 m
+IMG_4806.JPG	JPEG	Matched	42.91527, -122.14976	2247 m
+IMG_4807.JPG	JPEG	Matched	42.91467, -122.15103	2260 m
+IMG_4808.JPG	JPEG	Matched	42.91420, -122.15189	2271 m
+IMG_4809.JPG	JPEG	Matched	42.91418, -122.15228	2280 m
+IMG_4810.JPG	JPEG	Matched	42.91479, -122.15223	2286 m
+IMG_4811.JPG	JPEG	Matched	42.91604, -122.15185	2289 m
+IMG_4812.JPG	JPEG	Matched	42.91772, -122.15133	2290 m
+IMG_4813.JPG	JPEG	Matched	42.91951, -122.15086	2288 m
+IMG_4814.JPG	JPEG	Matched	42.92106, -122.15063	2283 m
+IMG_4815.JPG	JPEG	Matched	42.92208, -122.15080	2276 m
+IMG_4816.JPG	JPEG	Matched	42.92244, -122.15143	2266 m
+IMG_4817.JPG	JPEG	Matched	42.92222, -122.15252	2254 m
+IMG_4818.JPG	JPEG	Matched	42.92166, -122.15395	2240 m
+IMG_4819.JPG	JPEG	Matched	42.92110, -122.15557	2224 m
+IMG_4820.JPG	JPEG	Matched	42.92090, -122.15718	2207 m
+IMG_4821.JPG	JPEG	Matched	42.92129, -122.15857	2188 m
+IMG_4822.JPG	JPEG	Matched	42.92233, -122.15959	2170 m
+IMG_4823.JPG	JPEG	Matched	42.92390, -122.16015	2151 m
+IMG_4824.JPG	JPEG	Matched	42.92570, -122.16025	2132 m
+IMG_4825.JPG	JPEG	Matched	42.92737, -122.15998	2114 m
+IMG_4826.JPG	JPEG	Matched	42.92859, -122.15948	2097 m
+IMG_4827.JPG	JPEG	Matched	42.92917, -122.15897	2081 m
+IMG_4828.JPG	JPEG	Matched	42.92913, -122.15864	2067 m
+IMG_4829.JPG	JPEG	Matched	42.92864, -122.15865	2055 m
+IMG_4830.JPG	JPEG	Matched	42.92804, -122.15911	2045 m
+-----
+BUTTON | Import |  | nav-item 
+BUTTON | Geotag |  | nav-item is-active
+BUTTON | Cloud Sync |  | nav-item 
+BUTTON | Drive Backup |  | nav-item 
+BUTTON | Activity |  | nav-item 
+BUTTON | SD Cards / 1 ready / Drive / Ready / Queue / Idle |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+INPUT |  | Choose any shoot folder… | text-input mono
+BUTTON | Browse |  | button
+BUTTON | 1 track |  | button
+BUTTON | Clear |  | button button-quiet
+BUTTON | × | Remove Rim walk.gpx | 
+INPUT |  |  | text-input
+INPUT |  |  | text-input
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+BUTTON | Preview on Map |  | button button-primary
+BUTTON | All (30) |  | button
+BUTTON | Matched (30) |  | button
+BUTTON | Out of Range (0) |  | button
+BUTTON | Videos (0) |  | button
+BUTTON | Save GPS to 30 Photos |  | button button-primary
