@@ -90,7 +90,11 @@ const UninstallDialog: React.FC<{ app: AppView; onClose: () => void }> = ({ app,
             checked={deleteData}
             onChange={(e) => setDeleteData(e.target.checked)}
           />
-          <span>Also delete its settings and data</span>
+          <span>
+            {app.id === 'truongcode'
+              ? 'Also delete its window settings (sessions and sign-ins stay for the terminal app)'
+              : 'Also delete its settings and data'}
+          </span>
         </label>
         <div className="confirm-actions">
           <button type="button" ref={cancelRef} className="button" onClick={onClose}>
