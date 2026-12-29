@@ -1,4 +1,8 @@
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { launch, attach, targets, sleep } from './cdp.mjs';
+// Two apps one release behind, so Updates has something to show.
+for (const [n, v] of JSON.parse(readFileSync('shots/older.json'))) { execSync(`curl -fsSL -o ${n}.exe https://github.com/iant4093/${n}/releases/download/${v}/${n}-Windows-Setup.exe`); execSync(`start /wait ${n}.exe /S`, { shell: 'cmd.exe' }); console.log('older', n, v); }
 launch('TruongLauncher');
 const p = await attach();
 await p.waitText('Not installed', 60000); await sleep(3000);
