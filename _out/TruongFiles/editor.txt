@@ -10,55 +10,81 @@ Videos
 Locations
 This PC
 Windows (C:)
-Temporary Storage (D:)
+Temp (D:)
 Network
 Cloud
 WSL
 Workspaces
 Save current tabs
 Settings
-Trail Guide
-This PC
-D:\
-Trail Guide
-Search files
-Ctrl+K
-Details
-Name
-Date modified
-Type
-Size
-Archive
-Dec 29, 2026, 7:37 PM
-Folder
-Data
-Dec 29, 2026, 7:37 PM
-Folder
-Exports
-Dec 29, 2026, 7:37 PM
-Folder
-Maps
-Dec 29, 2026, 7:37 PM
-Folder
 Notes
-Dec 29, 2026, 7:37 PM
-Folder
-Photos
-Dec 29, 2026, 7:37 PM
-Folder
-Video
-Dec 29, 2026, 7:37 PM
-Folder
-Readme.txt
-Dec 14, 2026, 4:54 PM
-TXT file
-26 B
-8 items
-Trail Guide
-1 tab
+Ridge loop.md
+Compare
+Plain text
+JavaScript
+TypeScript
+JSON
+Markdown
+HTML
+CSS
+XML
+SQL
+YAML
+Python
+Rust
+C++
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+⌄
+⌄
+⌄
+⌄
+# Ridge loop
+
+
+Distance: 11.2 km
+Climb: 640 m
+Best months: June to October
+
+
+## Water
+
+
+The last reliable water is at the footbridge, 3 km in.
+
+
+## Notes
+
+
+- Start before 8, the lot fills early.
+- The ridge is exposed after noon.
+
+
+Ln 1, Col 1
+UTF-8
+UTF-8 BOM
+UTF-16 LE
+UTF-16 BE
+LF
+CRLF
+CR
+Ridge loop.md
+2 tabs
 Transfers
 Terminal
-Copy
 -----
 BUTTON |  | Hide sidebar | icon-button tw:ml-auto
 BUTTON | Home | Home | nav-item
@@ -73,8 +99,8 @@ BUTTON | Locations |  | fold-button
 BUTTON | This PC | This PC | nav-item
 BUTTON |  | Expand Windows (C:) | icon-button
 BUTTON | Windows (C:) | C:\ | nav-item
-BUTTON |  | Expand Temporary Storage (D:) | icon-button
-BUTTON | Temporary Storage (D:) | D:\ | nav-item
+BUTTON |  | Expand Temp (D:) | icon-button
+BUTTON | Temp (D:) | D:\ | nav-item
 BUTTON | Network | Network | nav-item
 BUTTON | Cloud | Cloud | nav-item
 BUTTON | WSL | WSL | nav-item
@@ -83,8 +109,10 @@ BUTTON |  | Save workspace | icon-button
 BUTTON | Save current tabs |  | button button-quiet save-empty
 BUTTON | Settings | Settings (Ctrl+,) | nav-item
 BUTTON |  | Keyboard shortcuts | icon-button
-BUTTON | Trail Guide | D:\Trail Guide | tab-main
-BUTTON |  | Close Trail Guide tab | tab-x icon-button
+BUTTON | Notes | D:\Trail Guide\Notes | tab-main
+BUTTON |  | Close Notes tab | tab-x icon-button
+BUTTON | Ridge loop.md | D:\Trail Guide\Notes\Ridge loop.md | tab-main
+BUTTON |  | Close Ridge loop.md tab | tab-x icon-button
 BUTTON |  | New tab | icon-button tab-add
 BUTTON |  | New scratch editor | icon-button tab-add
 BUTTON |  | New window | icon-button new-window
@@ -92,29 +120,18 @@ BUTTON |  | Split view | icon-button split-toggle
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
 BUTTON |  | Close window | caption-button caption-close
-BUTTON |  | Back | icon-button
-BUTTON |  | Forward | icon-button
-BUTTON |  | Up | icon-button
-BUTTON | This PC | This PC | 
-BUTTON | D:\ | D:\ | 
-BUTTON | Trail Guide | Edit address (Ctrl+L) | 
-BUTTON |  | Edit address | address-space
-BUTTON | Search files / Ctrl+K | Find location | location-search
-BUTTON |  | New folder | icon-button
-BUTTON |  | Cut | icon-button file-action
-BUTTON |  | Copy | icon-button file-action
-BUTTON |  | Paste | icon-button file-action
-BUTTON |  | Move to Trash | icon-button file-action
-BUTTON |  | Refresh | icon-button
-BUTTON |  | Filter folder | icon-button
-BUTTON |  | Show hidden items | icon-button
-BUTTON |  | Folder tools | icon-button
-BUTTON |  | Toggle preview pane | icon-button
-BUTTON | Details | View | button dropdown-trigger
-BUTTON | Name |  | 
-BUTTON | Date modified |  | 
-BUTTON | Type |  | 
-BUTTON | Size |  | 
+BUTTON |  | Open text file | icon-button
+BUTTON |  | Save | icon-button
+BUTTON |  | Save as | icon-button
+BUTTON |  | Reload file | icon-button
+BUTTON |  | Find and replace | icon-button
+BUTTON |  | Word wrap | icon-button
+BUTTON |  | Format JSON | icon-button
+BUTTON | Compare | Compare with file | button button-quiet
+SELECT | Plain text / JavaScript / TypeScript / JSON / Markdown / HTML / CSS / XML /  | Language mode | 
+DIV | # Ridge loop /  /  / Distance: 11.2 km / Climb: 640 m / Best months: J | Scratch editor | cm-content
+SELECT | UTF-8 / UTF-8 BOM / UTF-16 LE / UTF-16 BE | Encoding | 
+SELECT | LF / CRLF / CR | Line endings | 
 BUTTON | Transfers | Transfers (Ctrl+J) | button button-quiet
 BUTTON | Terminal | Terminal (Ctrl+`) | button button-quiet
 BUTTON |  | Toggle panel | icon-button

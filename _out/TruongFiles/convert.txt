@@ -10,7 +10,7 @@ Videos
 Locations
 This PC
 Windows (C:)
-Temporary Storage (D:)
+Temp (D:)
 Network
 Cloud
 WSL
@@ -26,21 +26,21 @@ Name
 Date modified
 Size
 Archive
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Data
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Exports
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Maps
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Notes
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Photos
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Video
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Readme.txt
-Dec 14, 2026, 4:54 PM
+Dec 14, 2026, 4:59 PM
 26 B
 8 items
 Photos
@@ -53,13 +53,13 @@ Name
 Date modified
 Size
 Evening valley.jpg
-Dec 25, 2026, 7:37 PM
+Dec 25, 2026, 7:42 PM
 407 KB
 Snow line.jpg
-Dec 20, 2026, 7:37 PM
+Dec 20, 2026, 7:42 PM
 628 KB
 Wildflowers.jpg
-Dec 23, 2026, 7:37 PM
+Dec 23, 2026, 7:42 PM
 378 KB
 3 items
 1 selected · 378 KB
@@ -104,8 +104,8 @@ BUTTON | Locations |  | fold-button
 BUTTON | This PC | This PC | nav-item
 BUTTON |  | Expand Windows (C:) | icon-button
 BUTTON | Windows (C:) | C:\ | nav-item
-BUTTON |  | Expand Temporary Storage (D:) | icon-button
-BUTTON | Temporary Storage (D:) | D:\ | nav-item
+BUTTON |  | Expand Temp (D:) | icon-button
+BUTTON | Temp (D:) | D:\ | nav-item
 BUTTON | Network | Network | nav-item
 BUTTON | Cloud | Cloud | nav-item
 BUTTON | WSL | WSL | nav-item

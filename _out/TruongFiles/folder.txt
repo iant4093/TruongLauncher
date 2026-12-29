@@ -10,7 +10,7 @@ Videos
 Locations
 This PC
 Windows (C:)
-Temporary Storage (D:)
+Temp (D:)
 Network
 Cloud
 WSL
@@ -29,28 +29,28 @@ Date modified
 Type
 Size
 Archive
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Data
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Exports
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Maps
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Notes
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Photos
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Video
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Readme.txt
-Dec 14, 2026, 4:54 PM
+Dec 14, 2026, 4:59 PM
 TXT file
 26 B
 8 items
@@ -72,8 +72,8 @@ BUTTON | Locations |  | fold-button
 BUTTON | This PC | This PC | nav-item
 BUTTON |  | Expand Windows (C:) | icon-button
 BUTTON | Windows (C:) | C:\ | nav-item
-BUTTON |  | Expand Temporary Storage (D:) | icon-button
-BUTTON | Temporary Storage (D:) | D:\ | nav-item
+BUTTON |  | Expand Temp (D:) | icon-button
+BUTTON | Temp (D:) | D:\ | nav-item
 BUTTON | Network | Network | nav-item
 BUTTON | Cloud | Cloud | nav-item
 BUTTON | WSL | WSL | nav-item

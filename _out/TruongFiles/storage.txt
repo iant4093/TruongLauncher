@@ -10,7 +10,7 @@ Videos
 Locations
 This PC
 Windows (C:)
-Temporary Storage (D:)
+Temp (D:)
 Network
 Cloud
 WSL
@@ -29,28 +29,28 @@ Date modified
 Type
 Size
 Archive
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Data
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Exports
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Maps
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Notes
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Photos
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Video
-Dec 29, 2026, 7:37 PM
+Dec 29, 2026, 7:42 PM
 Folder
 Readme.txt
-Dec 14, 2026, 4:54 PM
+Dec 14, 2026, 4:59 PM
 TXT file
 26 B
 8 items
@@ -58,7 +58,50 @@ Trail Guide
 1 tab
 Transfers
 Terminal
-Copy
+Storage usage
+Trail Guide
+587 MB
+24 files · 8 folders
+795 MB of 220 GB used · 219 GB free
+Name
+Share of folder
+Items
+Size ↓
+Maps
+54.4%
+4
+319 MB
+Video
+34.9%
+2
+205 MB
+Archive
+10.2%
+7
+60.1 MB
+Photos
+0.2%
+3
+1.4 MB
+Exports
+0.1%
+2
+785 KB
+Data
+<0.1%
+2
+40.0 KB
+Notes
+<0.1%
+4
+377 B
+Readme.txt
+<0.1%
+—
+26 B
+Scan · Logical file sizes
+Open folder
+Done
 -----
 BUTTON |  | Hide sidebar | icon-button tw:ml-auto
 BUTTON | Home | Home | nav-item
@@ -73,8 +116,8 @@ BUTTON | Locations |  | fold-button
 BUTTON | This PC | This PC | nav-item
 BUTTON |  | Expand Windows (C:) | icon-button
 BUTTON | Windows (C:) | C:\ | nav-item
-BUTTON |  | Expand Temporary Storage (D:) | icon-button
-BUTTON | Temporary Storage (D:) | D:\ | nav-item
+BUTTON |  | Expand Temp (D:) | icon-button
+BUTTON | Temp (D:) | D:\ | nav-item
 BUTTON | Network | Network | nav-item
 BUTTON | Cloud | Cloud | nav-item
 BUTTON | WSL | WSL | nav-item
@@ -118,3 +161,19 @@ BUTTON | Size |  |
 BUTTON | Transfers | Transfers (Ctrl+J) | button button-quiet
 BUTTON | Terminal | Terminal (Ctrl+`) | button button-quiet
 BUTTON |  | Toggle panel | icon-button
+BUTTON |  | Close dialog | icon-button
+BUTTON |  | Up a level | icon-button
+BUTTON | Trail Guide | D:\Trail Guide | 
+BUTTON |  | Scan now | icon-button
+BUTTON |  | Size list | icon-button
+BUTTON |  | Treemap | icon-button
+BUTTON | Maps / 54.4% / 4 / 319 MB | Maps | usage-columns
+BUTTON | Video / 34.9% / 2 / 205 MB | Video | usage-columns
+BUTTON | Archive / 10.2% / 7 / 60.1 MB | Archive | usage-columns
+BUTTON | Photos / 0.2% / 3 / 1.4 MB | Photos | usage-columns
+BUTTON | Exports / 0.1% / 2 / 785 KB | Exports | usage-columns
+BUTTON | Data / <0.1% / 2 / 40.0 KB | Data | usage-columns
+BUTTON | Notes / <0.1% / 4 / 377 B | Notes | usage-columns
+BUTTON | Readme.txt / <0.1% / — / 26 B | Readme.txt | usage-columns
+BUTTON | Open folder |  | button
+BUTTON | Done |  | button
