@@ -30,6 +30,7 @@ const inv = (c, a = {}) => p.eval(`window.__TAURI_INTERNALS__.invoke(${JSON.stri
 const s = JSON.parse(await inv('get_settings')); s.default_import_root = 'C:\\Photos'; s.transfer_mode = 'copy'; s.watched_gpx_folder = 'C:\\GPS Tracks'; console.log('settings', await inv('save_settings', { settings: s }));
 console.log('conf', await inv('import_rclone_conf', { sourcePath: 'C:\\rclone.conf' }));
 const vols = JSON.parse(await inv('list_volumes')); console.log(JSON.stringify(vols));
+if (!vols.some((v) => v.mount_path.startsWith('D'))) { console.log('this runner has no removable disk'); execSync('git checkout -- .'); process.exit(process.env.LAST ? 1 : 0); }
 const ssd = vols.find((v) => v.mount_path.startsWith('D')) || {};
 const base = { id: '', local_root: 'C:\\Photos', direction: 'two_way_additive', enabled: true, last_sync_at: null, last_verify_at: null, last_status: 'never', last_error: null, pending_bytes: 0 };
 console.log('cloud', await inv('save_cloud_profile', { profile: { ...base, name: 'Photo library', remote_name: 'home-server', remote_path: 'Photo Backups', schedule_mode: 'startup', schedule_value: '6', schedule_action: 'sync', pending_upload_count: 0, pending_download_count: 0, stale_after_days: 7 } }));

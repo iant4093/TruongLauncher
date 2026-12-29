@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $app = "${{ matrix.app }}" -replace "Guest$", ""
+          $app = "${{ matrix.app }}" -replace "(Guest|\d)$", ""
           New-Item -ItemType Directory dl | Out-Null
           if ($app -eq 'TruongFiles') { gh run download 52205833188 -R iant4093/TruongFiles -n installers-Windows -D dl }
           else { gh release download -R iant4093/$app -p "$app-Windows-Setup.exe" -D dl }
@@ -52,7 +52,7 @@ jobs:
         env:
           SHOTS_OUT: out
         run: |
-          $app = "${{ matrix.app }}" -replace "Guest$", ""
+          $app = "${{ matrix.app }}" -replace "(Guest|\d)$", ""
           if ("${{ matrix.app }}" -like "*Guest") { $env:ROLE = "guest" }
           if (Test-Path "shots/$app.mjs") { node "shots/$app.mjs" } else { node shots/explore.mjs $app }
       - name: Look around on failure
