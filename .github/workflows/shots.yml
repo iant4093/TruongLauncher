@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [TruongLauncher, TruongChat, TruongFiles, TruongClips, TruongSync, TruongPaper]
+        app: [TruongLauncher, TruongFiles]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,12 +32,30 @@ jobs:
           $exe = Get-ChildItem dl -Recurse -Filter *Setup.exe | Select-Object -First 1
           $exe.FullName
           Start-Process $exe.FullName -ArgumentList '/S' -Wait
+      - name: Allow the debugging port
+        shell: pwsh
+        run: |
+          foreach ($h in 'HKLM','HKCU') {
+            reg add "$h\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v "*" /t REG_SZ /d "--remote-debugging-port=9222 --remote-allow-origins=*" /f
+          }
       - name: Take pictures
         shell: pwsh
         env:
           SHOTS_OUT: out
         run: |
           if (Test-Path "shots/${{ matrix.app }}.mjs") { node "shots/${{ matrix.app }}.mjs" } else { node shots/explore.mjs ${{ matrix.app }} }
+      - name: Look around on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -ExpandProperty CommandLine | ForEach-Object { $_.Substring(0, [Math]::Min(900, $_.Length)) }
+          netstat -ano | Select-String LISTENING | Select-String 127.0.0.1
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+          New-Item -ItemType Directory out -Force | Out-Null
+          $bmp.Save("$pwd/out/screen.png")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

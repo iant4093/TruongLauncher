@@ -29,7 +29,7 @@ export async function targets(port = 9222) {
   try { return (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).filter((t) => t.type === 'page'); } catch { return []; }
 }
 
-export async function attach(match = (t) => !/tray/i.test(t.url), port = 9222, timeout = 90000) {
+export async function attach(match = (t) => !/tray/i.test(t.url), port = 9222, timeout = 40000) {
   const end = Date.now() + timeout;
   let t;
   while (!(t = (await targets(port)).find(match))) {
