@@ -260,10 +260,30 @@ pub const APPS: &[CatalogApp] = &[
     desktop(
         "truongflix",
         "TruongFlix",
-        "Media library and player for your own movies and shows.",
+        "Media server and player for your movies, shows and music.",
         "com.iantruong.truongflix",
         "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI3OEU3OUFFQzM4NzQ3N0MKUldSOFI0ZkRybm1PdHloTEcwMFAzMTZJVGJuN3phMk10TG5HS085WFRJQ3pxN3hPcjFJMHN3VHMK",
         Some(SettingsDir::LocalData("TruongFlix")),
+        &[],
+    ),
+    desktop(
+        "truongcode",
+        "TruongCode",
+        "AI coding workbench for the desktop and the terminal.",
+        "com.iantruong.truongcode",
+        "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFFMEM5Mzk1Rjc1RUJCOEYKUldTUHUxNzNsWk1NSHUxUUhoT2VYSFF4WkRUSDhGbGtjd1V5V3pxV1pZN3pYdXhnSTh3TSthNWwK",
+        None,
+        // Sessions and sign-ins are in the `opencode-rs` folders, which its terminal app shares,
+        // so they stay.
+        &[],
+    ),
+    desktop(
+        "truongchat",
+        "TruongChat",
+        "Private voice, text and screen sharing for small groups.",
+        "com.iantruong.truongchat",
+        "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDAyMTYwNDc1QUY0QzIxQUQKUldTdElVeXZkUVFXQXY1eFJTZ0x2TzRvQ2lRTzJxQklKMzMxT21ad3FtQm9DQTVXbmI5bjZEUDEK",
+        Some(SettingsDir::LocalData("TruongChat")),
         &[],
     ),
     CatalogApp {
