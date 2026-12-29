@@ -49,9 +49,9 @@ console.log('copy', await p.eval(`(()=>{const b=[...document.querySelectorAll('b
 await sleep(1500); await p.shot('importing'); await sleep(25000); await p.shot('imported'); await p.outline('imported');
 console.log(execSync('dir /s /b C:\\Photos').toString().slice(0, 1500));
 await p.click('Geotag', { css: '.nav-item' }); await sleep(1500);
-const shoot = execSync('dir /s /b /ad C:\\Photos').toString().split(/\r?\n/).find((x) => /Rim walk$/i.test(x)) || 'C:\\Photos'; console.log('shoot', shoot);
+const shoot = execSync('dir /s /b /ad C:\\Photos').toString().split(/\r?\n/).find((x) => /Rim walk [^\\]*$/i.test(x)) || 'C:\\Photos'; console.log('shoot', shoot);
 await fill('Choose any shoot folder…', [shoot]); await sleep(4000); await p.shot('geotag-1'); await p.outline('geotag-1');
-if (!/track/.test(await p.eval(`document.body.innerText.match(/\\d+ tracks?/)?.[0] ?? ''`))) { await p.click('Choose…', { css: 'button', optional: true }); await sleep(3000); writeFileSync('k.ps1', `$w = New-Object -ComObject WScript.Shell; $w.SendKeys('C:\\GPS Tracks\\Rim walk.gpx'); Start-Sleep 1; $w.SendKeys('{ENTER}')`); execSync('powershell -ExecutionPolicy Bypass -File k.ps1'); await sleep(2500); await p.shot('geotag-2'); }
+if (!/track/.test(await p.eval(`document.body.innerText.match(/\\d+ tracks?/)?.[0] ?? ''`))) { await p.click('Choose…', { css: 'button', optional: true }); await sleep(3000); writeFileSync('k.ps1', `Set-Clipboard 'C:\\GPS Tracks\\Rim walk.gpx'; $w = New-Object -ComObject WScript.Shell; $w.SendKeys('^a'); $w.SendKeys('^v'); Start-Sleep 1; $w.SendKeys('{ENTER}')`); execSync('powershell -ExecutionPolicy Bypass -File k.ps1'); await sleep(2500); await p.shot('geotag-2'); }
 await p.click('Preview on Map', { css: 'button', optional: true }); await sleep(12000); await p.shot('geotag'); await p.outline('geotag');
 await p.eval(`document.querySelectorAll('.view-content, .content, main').forEach(e=>e.scrollTo(0, 420))`); await sleep(1500); await p.shot('geotag-lower');
 await p.click('Cloud Sync', { css: '.nav-item' }); await sleep(1500); await p.click('Sync Now', { css: 'button', optional: true }); await sleep(1500); await p.shot('cloud-running'); await sleep(20000); await p.shot('cloud'); await p.outline('cloud');
