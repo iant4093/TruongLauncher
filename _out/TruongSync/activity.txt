@@ -19,11 +19,21 @@ Imports
 Geotag
 Cloud Sync
 External Backup
-1 run(s)
+3 run(s)
+External Drive Sync: Photo SSD
+Completed
+External Drive
+Just now · 48 done · 22.1 MB
+Details →
 Cloud Sync: Photo library
 Completed
 Google Drive
 Just now · 0 done
+Details →
+Import: Rim walk, Lake morning
+Completed
+SD Import
+1m ago · 48 done · 22.1 MB
 Details →
 -----
 BUTTON | Import |  | nav-item 
@@ -42,4 +52,6 @@ BUTTON | Imports |  | button
 BUTTON | Geotag |  | button
 BUTTON | Cloud Sync |  | button
 BUTTON | External Backup |  | button
+DIV | External Drive Sync: Photo SSD / Completed / External Drive / Just |  | folder-row
 DIV | Cloud Sync: Photo library / Completed / Google Drive / Just now ·  |  | folder-row
+DIV | Import: Rim walk, Lake morning / Completed / SD Import / 1m ago ·  |  | folder-row

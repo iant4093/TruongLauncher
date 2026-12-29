@@ -5,7 +5,7 @@ Cloud Sync
 Drive Backup
 Activity
 SD Cards
-None
+1 ready
 Drive
 Ready
 Queue
@@ -31,7 +31,7 @@ BUTTON | Geotag |  | nav-item
 BUTTON | Cloud Sync |  | nav-item is-active
 BUTTON | Drive Backup |  | nav-item 
 BUTTON | Activity |  | nav-item 
-BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
+BUTTON | SD Cards / 1 ready / Drive / Ready / Queue / Idle |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button

@@ -17,14 +17,20 @@ Refresh Drives
 Add Backup Drive
 Saved Backup Drives
 Photo SSD
-Disconnected
-Never synced
+Connected · 220 GB free
+Up to date · Just now
 Two-Way Sync
 C:\Photos ↔ [Photo SSD]/Photo Backups
 Check Differences
 Restore…
 Sync Now
+Eject
 Edit
+48 up to date
+↑ 0 to drive
+↓ 0 from drive
+0 B pending
+Deep Check (Full Scan)
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item 
@@ -41,5 +47,7 @@ BUTTON | Add Backup Drive |  | button button-primary
 BUTTON | Check Differences |  | button
 BUTTON | Restore… |  | button
 BUTTON | Sync Now |  | button button-primary
+BUTTON | Eject | Safely eject Photo SSD | button
 BUTTON | Edit |  | button button-quiet
 BUTTON |  | Remove profile | icon-button button-danger-quiet
+BUTTON | Deep Check (Full Scan) |  | button button-quiet

@@ -5,7 +5,7 @@ Cloud Sync
 Drive Backup
 Activity
 SD Cards
-None
+1 ready
 Drive
 Ready
 Queue
@@ -18,30 +18,21 @@ Browse
 GPS Tracks (.gpx)
 1 track
 Clear
-Rim walk.gpx
+Rim walk..gpx
 ×
 Camera Clock Offset (seconds)
 Max Gap From Track (minutes)
 Update backed-up copies too
 Replace existing GPS
 Preview on Map
-Preview
-241 GPX pts
-·
-0 matched
-All (0)
-Matched (0)
-Out of Range (0)
-Videos (0)
-Save GPS to 0 Photos
-File	Type	Status	Coordinates	Elevation
+Choose a folder and a .gpx track
 -----
 BUTTON | Import |  | nav-item 
 BUTTON | Geotag |  | nav-item is-active
 BUTTON | Cloud Sync |  | nav-item 
 BUTTON | Drive Backup |  | nav-item 
 BUTTON | Activity |  | nav-item 
-BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
+BUTTON | SD Cards / 1 ready / Drive / Ready / Queue / Idle |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
@@ -50,14 +41,9 @@ INPUT |  | Choose any shoot folder… | text-input mono
 BUTTON | Browse |  | button
 BUTTON | 1 track |  | button
 BUTTON | Clear |  | button button-quiet
-BUTTON | × | Remove Rim walk.gpx | 
+BUTTON | × | Remove Rim walk..gpx | 
 INPUT |  |  | text-input
 INPUT |  |  | text-input
 INPUT |  |  | toggle-switch
 INPUT |  |  | toggle-switch
 BUTTON | Preview on Map |  | button button-primary
-BUTTON | All (0) |  | button
-BUTTON | Matched (0) |  | button
-BUTTON | Out of Range (0) |  | button
-BUTTON | Videos (0) |  | button
-BUTTON | Save GPS to 0 Photos |  | button button-primary
