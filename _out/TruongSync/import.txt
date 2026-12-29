@@ -16,11 +16,9 @@ SD Card Import
 Refresh Drives
 Browse Folder…
 Cards & Drives
-Temp
-Eject
-D:\
-Thunderbolt / USB4
-220 GB free
+No SD card found
+Plug one in or browse to a folder.
+Browse Folder…
 -----
 BUTTON | Import |  | nav-item is-active
 BUTTON | Geotag |  | nav-item 
@@ -34,5 +32,4 @@ BUTTON |  | Maximize window | caption-button
 BUTTON |  | Close window | caption-button caption-close
 BUTTON | Refresh Drives |  | button
 BUTTON | Browse Folder… |  | button
-DIV | Temp / Eject / D:\ / Thunderbolt / USB4 / 220 GB free |  | volume-card  
-BUTTON | Eject | Eject Temp | volume-eject-btn
+BUTTON | Browse Folder… |  | button button-primary

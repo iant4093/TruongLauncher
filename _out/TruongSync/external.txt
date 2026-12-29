@@ -20,7 +20,7 @@ Photo SSD
 Disconnected
 Never synced
 Two-Way Sync
-D:\Photos ↔ [Photo SSD]/Photo Backups
+C:\Photos ↔ [Photo SSD]/Photo Backups
 Check Differences
 Restore…
 Sync Now

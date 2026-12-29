@@ -20,7 +20,7 @@ Folders
 Photo library
 Up to date · Just now
 On open
-D:\Photos ↔ home-server:Photo Backups
+C:\Photos ↔ home-server:Photo Backups
 Check
 Restore…
 Sync Now
