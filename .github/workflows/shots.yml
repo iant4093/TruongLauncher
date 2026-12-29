@@ -6,16 +6,24 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: readme-shots
-  cancel-in-progress: true
+  group: readme-shots-${{ github.run_id }}
 jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.a.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: a
+        run: echo "apps=$(cat shots/apps.json)" >> "$GITHUB_OUTPUT"
   windows:
+    needs: pick
     runs-on: windows-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        app: [TruongChat, TruongChatGuest, TruongClips, TruongSync, TruongPaper]
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
