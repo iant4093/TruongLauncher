@@ -1,0 +1,46 @@
+name: README pictures
+on:
+  push:
+    branches: [readme-shots]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: readme-shots
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [TruongLauncher, TruongChat, TruongFiles, TruongClips, TruongSync, TruongPaper]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the app
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $app = "${{ matrix.app }}"
+          New-Item -ItemType Directory dl | Out-Null
+          if ($app -eq 'TruongFiles') { gh run download 52205833188 -R iant4093/TruongFiles -n installers-Windows -D dl }
+          else { gh release download -R iant4093/$app -p "$app-Windows-Setup.exe" -D dl }
+          $exe = Get-ChildItem dl -Recurse -Filter *Setup.exe | Select-Object -First 1
+          $exe.FullName
+          Start-Process $exe.FullName -ArgumentList '/S' -Wait
+      - name: Take pictures
+        shell: pwsh
+        env:
+          SHOTS_OUT: out
+        run: |
+          if (Test-Path "shots/${{ matrix.app }}.mjs") { node "shots/${{ matrix.app }}.mjs" } else { node shots/explore.mjs ${{ matrix.app }} }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: shots-${{ matrix.app }}
+          path: out
+          retention-days: 3
