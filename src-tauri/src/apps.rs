@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 
 pub const EVENT: &str = "apps-changed";
 /// A check within this long of the last one reuses its answer, unless asked for fresh.
@@ -138,12 +138,17 @@ fn unix_now() -> u64 {
 }
 
 impl Launcher {
+    /// The released version, which the build sets in the app bundle and not in the crate.
+    pub fn version(&self) -> String {
+        self.handle.package_info().version.to_string()
+    }
+
     pub fn new(
         handle: AppHandle,
         legacy_dir: &Path,
         cache_dir: &Path,
     ) -> Result<Arc<Self>, String> {
-        let user_agent = format!("TruongLauncher/{}", env!("CARGO_PKG_VERSION"));
+        let user_agent = format!("TruongLauncher/{}", handle.package_info().version);
         let net = Net::new(&user_agent).map_err(|e| e.to_string())?;
         let download_dir = cache_dir.join("downloads");
         // Leftovers from a download cut short by a quit or a crash.
