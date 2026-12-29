@@ -10,30 +10,32 @@ Text
 Shape
 Particles
 Layers
-8
-Rain
-Near ridge
-Drifting fog
-Forest
-Mountain
-Moon
-Clouds
+10
+Mist
+Shore
+Reflection
+Lake
+Foothills
+Far hills
+Sun
+Embers
+Sunset haze
 Sky
 Canvas settings
 1920 × 1080
 Fit
 s
-/ 10.00s
+/ 16.00s
 Add keyframe
 Smooth
 Add a key to animate
 1×
 0s
-2s
-4s
-6s
-8s
-10s
+3.2s
+6.4s
+9.6s
+12.8s
+16s
 Canvas
 Dimensions
 Size
@@ -72,27 +74,33 @@ BUTTON | Shape | Add shape |
 BUTTON | Particles | Add particles | 
 BUTTON |  | Group selected layers | cr-icon
 INPUT |  | Find layers | 
-BUTTON | Rain | Rain | 
-BUTTON |  | Lock Rain | cr-icon
-BUTTON |  | Hide Rain | cr-icon
-BUTTON | Near ridge | Near ridge | 
-BUTTON |  | Lock Near ridge | cr-icon
-BUTTON |  | Hide Near ridge | cr-icon
-BUTTON | Drifting fog | Drifting fog | 
-BUTTON |  | Lock Drifting fog | cr-icon
-BUTTON |  | Hide Drifting fog | cr-icon
-BUTTON | Forest | Forest | 
-BUTTON |  | Lock Forest | cr-icon
-BUTTON |  | Hide Forest | cr-icon
-BUTTON | Mountain | Mountain | 
-BUTTON |  | Lock Mountain | cr-icon
-BUTTON |  | Hide Mountain | cr-icon
-BUTTON | Moon | Moon | 
-BUTTON |  | Lock Moon | cr-icon
-BUTTON |  | Hide Moon | cr-icon
-BUTTON | Clouds | Clouds | 
-BUTTON |  | Lock Clouds | cr-icon
-BUTTON |  | Hide Clouds | cr-icon
+BUTTON | Mist | Mist | 
+BUTTON |  | Lock Mist | cr-icon
+BUTTON |  | Hide Mist | cr-icon
+BUTTON | Shore | Shore | 
+BUTTON |  | Lock Shore | cr-icon
+BUTTON |  | Hide Shore | cr-icon
+BUTTON | Reflection | Reflection | 
+BUTTON |  | Lock Reflection | cr-icon
+BUTTON |  | Hide Reflection | cr-icon
+BUTTON | Lake | Lake | 
+BUTTON |  | Unlock Lake | cr-icon
+BUTTON |  | Hide Lake | cr-icon
+BUTTON | Foothills | Foothills | 
+BUTTON |  | Lock Foothills | cr-icon
+BUTTON |  | Hide Foothills | cr-icon
+BUTTON | Far hills | Far hills | 
+BUTTON |  | Lock Far hills | cr-icon
+BUTTON |  | Hide Far hills | cr-icon
+BUTTON | Sun | Sun | 
+BUTTON |  | Lock Sun | cr-icon
+BUTTON |  | Hide Sun | cr-icon
+BUTTON | Embers | Embers | 
+BUTTON |  | Lock Embers | cr-icon
+BUTTON |  | Hide Embers | cr-icon
+BUTTON | Sunset haze | Sunset haze | 
+BUTTON |  | Unlock Sunset haze | cr-icon
+BUTTON |  | Hide Sunset haze | cr-icon
 BUTTON | Sky | Sky | 
 BUTTON |  | Unlock Sky | cr-icon
 BUTTON |  | Hide Sky | cr-icon

@@ -1,0 +1,429 @@
+TruongPaper
+Library
+Photography
+Workshop
+Creator
+Playlists
+Displays
+Photo storage
+11.4 MB
+RAM
+531 MB
+Settings
+Display:
+HyperVMonitor
+Current wallpaper
+Ian Truong Photography
+Photo wallpapers from iantruongphotography.com
+Favorites
+Close catalog
+Current wallpaper
+redmond adventures 5 10
+Featured
+2560 × 1707 · 1.6 MB
+Next photo
+Add to favorites
+Hide
+View album
+Photo source
+All public photos
+Featured photos only
+Selected saved albums
+Change photo every
+30 min
+Transition
+Liquid morph
+Effect length
+1 s
+Photo fit
+Fill screen (crop)
+Cover the screen and crop what does not fit.
+Match display orientation
+On the wallpaper
+Time and date
+Album name
+Camera settings
+Camera, lens, aperture, shutter and ISO from the photo's EXIF.
+Windows color
+Don’t change
+The accent color Windows uses while the main display shows photos.
+Storage & history
+Photo storage
+11.4 MB / 2.00 GB
+Storage limit
+2.00 GB
+New photos
+48 a day
+12 of 48 today. Saved photos keep rotating after the limit. Each photo filter and display orientation can download up to 3 matching photos to get started, even over the limit.
+Repeat photos after all are shown
+New downloads can include photos you have seen.
+12 of 492 featured photos saved on this computer
+7 photos shown, 0 photos hidden
+Get new photos
+Clear cache
+Show all photos again
+Album catalog
+Misty
+7 photos
+Misty 12-28
+Add album
+Hikes
+14 photos
+Boundary West 12-06
+Add album
+Hikes
+1 photos
+Cape Horn 11-7
+Add album
+Hikes
+8 photos
+Bald Mountain 11-1
+Add album
+Hikes
+11 photos
+Multnomah Falls 10-18
+Add album
+Hikes
+12 photos
+Neahkahnie Mountain 10-4
+Add album
+Hikes
+16 photos
+Stagman Ridge 10-3
+Add album
+Hikes
+20 photos
+TDH Mountain 9-27
+Add album
+Prague 2026
+23 photos
+Day 7 - Last Day
+Add album
+Prague 2026
+94 photos
+Day 6 - Dresden
+Add album
+Prague 2026
+34 photos
+Day 5 - Lost
+Add album
+Prague 2026
+47 photos
+Day 4 - Vysehrad
+Add album
+Prague 2026
+115 photos
+Day 3 - Vienna
+Add album
+Prague 2026
+221 photos
+Day 2 - Prague Castle, Walkaround, & Sunset
+Add album
+Prague 2026
+34 photos
+Day 1 - Arrival
+Add album
+Mountaineering
+33 photos
+Mt. Saint Helens 9-6
+Add album
+Hikes
+49 photos
+Norway Pass & Tatoosh Peak 8-30
+Add album
+Portraits
+54 photos
+Portland 8-27
+Add album
+Hikes
+42 photos
+Ape Canyon 8-22
+Add album
+Mountaineering
+19 photos
+South Sister
+Add album
+Misty
+7 photos
+Misty 8-12
+Add album
+Misty
+15 photos
+Misty 8-7
+Add album
+Sidequests
+96 photos
+End of July Adventures 7-26
+Add album
+Portraits
+46 photos
+Washougal 7-22
+Add album
+Hikes
+25 photos
+Boundary West Sunrise 7-19
+Add album
+Sidequests
+18 photos
+Night Out 7-11
+Add album
+Mountaineering
+58 photos
+Mt. Saint Helens 7-5
+Add album
+Hikes
+35 photos
+Boundary West 7-3
+Add album
+Sidequests
+94 photos
+Seattle 6-28
+Add album
+Birding
+146 photos
+Portland Zoo 6-21
+Add album
+Sidequests
+17 photos
+Portland 6-21
+Add album
+Hikes
+65 photos
+Paradise Park 6-20
+Add album
+Sidequests
+42 photos
+Canon Beach 6-14
+Add album
+Portraits
+87 photos
+Grad Pics and Graduation Events 6-13
+Add album
+Sidequests
+68 photos
+Newport Sunrise 6-7
+Add album
+Sports
+47 photos
+Pickleball 6-3
+Add album
+Portraits
+236 photos
+CS Grad Pics 2026
+Add album
+Events
+80 photos
+Bug House 5-28
+Add album
+Hikes
+34 photos
+Smith Rock and Black Butte 5-30
+Add album
+Hikes
+65 photos
+Green Lakes, Tumalo Mountain, and Grad Pics 5-26
+Add album
+Hikes
+40 photos
+Silver Falls 5-24
+Add album
+Hikes
+86 photos
+Black Butte Group Trip and Grad Photos 5-23
+Add album
+Birding
+10 photos
+Finley Wildlife Refuge 5-21
+Add album
+Hikes
+34 photos
+Fuji Mountain and Salt Creek Falls 5-17
+Add album
+Misty
+14 photos
+Back Home Forever
+Add album
+Hikes
+164 photos
+Redmond Adventures 5-10
+Add album
+Misty
+3 photos
+0.5x
+Add album
+Hikes
+24 photos
+Crescent Mountain & Clear Lake 5-9
+Add album
+Hikes
+24 photos
+Iron Mountain Sunset 5-7
+Add album
+Hikes
+34 photos
+Silver Star Mountain 5-3
+Add album
+Hikes
+41 photos
+Grizzly Peak 5-2
+Add album
+Astro
+34 photos
+Mary's Peak Astro 4-29
+Add album
+Astro
+19 photos
+Mary's Peak Meteor Shower 4-25
+Add album
+Hikes
+23 photos
+Marion Mountain 4-25
+Add album
+Astro
+10 phot
+-----
+BUTTON | Library |  | nav-item 
+BUTTON | Photography |  | nav-item is-active
+BUTTON | Workshop |  | nav-item 
+BUTTON | Creator |  | nav-item 
+BUTTON | Playlists |  | nav-item 
+BUTTON | Displays |  | nav-item 
+BUTTON | Photo storage / 11.4 MB / RAM / 531 MB |  | sidebar-resources is-active
+BUTTON | Settings |  | nav-item 
+BUTTON | HyperVMonitor | Active display | button dropdown-trigger
+BUTTON | Current wallpaper |  | button
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Favorites |  | button
+BUTTON | Close catalog |  | button
+BUTTON | Next photo |  | button
+BUTTON | Add to favorites |  | button
+BUTTON | Hide |  | button
+BUTTON | View album |  | button
+BUTTON | All public photos |  | button
+BUTTON | Featured photos only |  | button
+BUTTON | Selected saved albums |  | button
+BUTTON | 30 min | Change photo every | button dropdown-trigger
+BUTTON | Liquid morph | Photo transition | button dropdown-trigger
+BUTTON | 1 s | Photo effect length | button dropdown-trigger
+BUTTON | Fill screen (crop) | Photo fit | button dropdown-trigger
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+BUTTON | Don’t change | Windows color for photos | button dropdown-trigger
+INPUT |  | Storage limit | slider
+BUTTON | 48 a day | New photos | button dropdown-trigger
+INPUT |  |  | toggle-switch
+BUTTON | Get new photos |  | button button-primary
+BUTTON | Clear cache |  | button
+BUTTON | Show all photos again |  | button
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+BUTTON | Add album |  | button button-primary
+INPUT |  | Ian Truong Photography album link or slug | button
+BUTTON | Add |  | button
+BUTTON | Show next |  | button button-primary
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | Hide |  | button
+BUTTON | No wallpaper | Stop TruongPaper on this display and show the system wallpaper | button playback-control
+BUTTON | Pause | Pause playback on this display | button playback-control
+BUTTON | Next photo |  | button playback-control
