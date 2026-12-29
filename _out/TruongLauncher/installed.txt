@@ -2,7 +2,6 @@ TruongLauncher
 Apps
 Updates
 2
-TruongCode 0.1.279 is installed
 Installed
 5
 Open
@@ -80,7 +79,6 @@ Open
 -----
 BUTTON | Apps |  | nav-item is-active
 BUTTON | Updates / 2 |  | nav-item 
-BUTTON |  | Dismiss message | status-banner-close
 BUTTON | Installed / 5 / Open / 0 / Updates / 2 ready |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
