@@ -18,6 +18,7 @@ jobs:
         run: echo "apps=$(cat shots/apps.json)" >> "$GITHUB_OUTPUT"
   windows:
     needs: pick
+    if: needs.pick.outputs.apps != '["Website"]'
     runs-on: windows-latest
     timeout-minutes: 30
     strategy:
@@ -77,3 +78,23 @@ jobs:
           git add -A "_out/${{ matrix.app }}"
           git commit -qm "Pictures: ${{ matrix.app }}" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin readme-shots && git push -q origin HEAD:readme-shots && exit 0; sleep $((RANDOM % 6 + 2)); done; exit 1
+  site:
+    needs: pick
+    if: needs.pick.outputs.apps == '["Website"]'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - run: node shots/Website.mjs
+        env:
+          SHOTS_OUT: out
+      - if: always()
+        run: |
+          [ -d out ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf _out/Website; mkdir -p _out; cp -r out _out/Website; git add -A _out/Website
+          git commit -qm "Pictures: Website" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin readme-shots && git push -q origin HEAD:readme-shots && exit 0; sleep 4; done; exit 1
