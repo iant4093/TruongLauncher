@@ -1,0 +1,162 @@
+TruongFiles
+Home
+Favorites
+Desktop
+Downloads
+Documents
+Pictures
+Music
+Videos
+Locations
+This PC
+Windows (C:)
+Temporary Storage (D:)
+Network
+Cloud
+WSL
+Workspaces
+Save current tabs
+Settings
+Trail Guide
+This PC
+D:\
+Trail Guide
+Details
+Name
+Date modified
+Size
+Archive
+Dec 29, 2026, 7:37 PM
+Data
+Dec 29, 2026, 7:37 PM
+Exports
+Dec 29, 2026, 7:37 PM
+Maps
+Dec 29, 2026, 7:37 PM
+Notes
+Dec 29, 2026, 7:37 PM
+Photos
+Dec 29, 2026, 7:37 PM
+Video
+Dec 29, 2026, 7:37 PM
+Readme.txt
+Dec 14, 2026, 4:54 PM
+26 B
+8 items
+Photos
+This PC
+D:\
+Trail Guide
+Photos
+Details
+Name
+Date modified
+Size
+Evening valley.jpg
+Dec 25, 2026, 7:37 PM
+407 KB
+Snow line.jpg
+Dec 20, 2026, 7:37 PM
+628 KB
+Wildflowers.jpg
+Dec 23, 2026, 7:37 PM
+378 KB
+3 items
+1 selected · 378 KB
+Photos
+1 tab
+Transfers
+Terminal
+Back
+WebP…
+JPEG…
+PNG…
+AVIF…
+TIFF…
+ICO…
+PDF…
+-----
+BUTTON |  | Hide sidebar | icon-button tw:ml-auto
+BUTTON | Home | Home | nav-item
+BUTTON | Favorites |  | fold-button
+BUTTON | Desktop | C:\Users\runneradmin\Desktop | nav-item
+BUTTON | Downloads | C:\Users\runneradmin\Downloads | nav-item
+BUTTON | Documents | C:\Users\runneradmin\Documents | nav-item
+BUTTON | Pictures | C:\Users\runneradmin\Pictures | nav-item
+BUTTON | Music | C:\Users\runneradmin\Music | nav-item
+BUTTON | Videos | C:\Users\runneradmin\Videos | nav-item
+BUTTON | Locations |  | fold-button
+BUTTON | This PC | This PC | nav-item
+BUTTON |  | Expand Windows (C:) | icon-button
+BUTTON | Windows (C:) | C:\ | nav-item
+BUTTON |  | Expand Temporary Storage (D:) | icon-button
+BUTTON | Temporary Storage (D:) | D:\ | nav-item
+BUTTON | Network | Network | nav-item
+BUTTON | Cloud | Cloud | nav-item
+BUTTON | WSL | WSL | nav-item
+BUTTON | Workspaces |  | fold-button
+BUTTON |  | Save workspace | icon-button
+BUTTON | Save current tabs |  | button button-quiet save-empty
+BUTTON | Settings | Settings (Ctrl+,) | nav-item
+BUTTON |  | Keyboard shortcuts | icon-button
+BUTTON | Trail Guide | D:\Trail Guide | tab-main
+BUTTON |  | Close Trail Guide tab | tab-x icon-button
+BUTTON |  | New tab | icon-button tab-add
+BUTTON |  | New scratch editor | icon-button tab-add
+BUTTON |  | Back | icon-button
+BUTTON |  | Forward | icon-button
+BUTTON |  | Up | icon-button
+BUTTON | This PC | This PC | 
+BUTTON | D:\ | D:\ | 
+BUTTON | Trail Guide | Edit address (Ctrl+L) | 
+BUTTON |  | Edit address | address-space
+BUTTON |  | Find location | location-search
+BUTTON |  | New folder | icon-button
+BUTTON |  | Cut | icon-button file-action
+BUTTON |  | Copy | icon-button file-action
+BUTTON |  | Paste | icon-button file-action
+BUTTON |  | Move to Trash | icon-button file-action
+BUTTON |  | Refresh | icon-button
+BUTTON |  | Filter folder | icon-button
+BUTTON |  | Show hidden items | icon-button
+BUTTON |  | Folder tools | icon-button
+BUTTON |  | Toggle preview pane | icon-button
+BUTTON | Details | View | button dropdown-trigger
+BUTTON | Name |  | 
+BUTTON | Date modified |  | 
+BUTTON | Size |  | 
+BUTTON | Photos | D:\Trail Guide\Photos | tab-main
+BUTTON |  | Close Photos tab | tab-x icon-button
+BUTTON |  | New tab | icon-button tab-add
+BUTTON |  | New scratch editor | icon-button tab-add
+BUTTON |  | Split view | icon-button split-toggle
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON |  | Back | icon-button
+BUTTON |  | Forward | icon-button
+BUTTON |  | Up | icon-button
+BUTTON | This PC | This PC | 
+BUTTON | D:\ | D:\ | 
+BUTTON | Trail Guide | D:\Trail Guide | 
+BUTTON | Photos | Edit address (Ctrl+L) | 
+BUTTON |  | Edit address | address-space
+BUTTON |  | Find location | location-search
+BUTTON |  | New folder | icon-button
+BUTTON |  | Cut | icon-button file-action
+BUTTON |  | Copy | icon-button file-action
+BUTTON |  | Paste | icon-button file-action
+BUTTON |  | Move to Trash | icon-button file-action
+BUTTON |  | Refresh | icon-button
+BUTTON |  | Filter folder | icon-button
+BUTTON |  | Show hidden items | icon-button
+BUTTON |  | Folder tools | icon-button
+BUTTON |  | Toggle preview pane | icon-button
+BUTTON | Details | View | button dropdown-trigger
+BUTTON | Name |  | 
+BUTTON | Date modified |  | 
+BUTTON | Size |  | 
+BUTTON | 1 selected · 378 KB | Show selection properties | selection-details
+BUTTON | Transfers | Transfers (Ctrl+J) | button button-quiet
+BUTTON | Terminal | Terminal (Ctrl+`) | button button-quiet
+BUTTON |  | Toggle panel | icon-button
