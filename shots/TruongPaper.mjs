@@ -6,10 +6,10 @@ await p.click('Creator', { css: '.nav-item' }); await sleep(2000); await p.shot(
 for (const [i, name] of ['Blue hour', 'Orbit', 'Afterglow'].entries()) {
   await p.click(name, { css: 'button,a' }); await sleep(5000); await p.shot('editor-' + i); await p.outline('editor-' + i);
   await p.key('s', 'KeyS', 83, 2); await sleep(2500);
-  if (i < 2) { await p.click('Library', { css: '.nav-item', optional: true }); await sleep(1500); await p.outline('after-' + i); await p.shot('after-' + i); await p.click('Creator', { css: '.nav-item', optional: true }); await sleep(2000); }
+  if (i < 2) { await p.click('Back to projects', { css: 'button' }); await sleep(2500); }
 }
 await p.click('Effects', { css: 'button,[role=tab]', optional: true, timeout: 2000 }); await sleep(800); await p.shot('editor-effects');
-await p.click('Library', { css: '.nav-item', optional: true }); await sleep(2500); await p.shot('library'); await p.outline('library');
+await p.click('Back to projects', { css: 'button', optional: true }); await sleep(2500); await p.shot('creator-projects'); await p.click('Library', { css: '.nav-item', optional: true }); await sleep(3000); await p.shot('library'); await p.outline('library');
 await p.click('css=.wallpaper-card .icon-button, .card .icon-button', { optional: true, nth: 1, timeout: 2000 }); await sleep(1500); await p.shot('details');
 await p.key('Escape', 'Escape', 27); await sleep(500);
 await p.click('Photography', { css: '.nav-item' }); await sleep(2000);
