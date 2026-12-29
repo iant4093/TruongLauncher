@@ -1,0 +1,139 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+1 ready
+Drive
+Ready
+Queue
+Idle
+Settings
+SD Card Import
+SD Card Import
+Refresh Drives
+Browse Folder…
+Cards & Drives
+EOS_DIGITAL
+Eject
+D:\
+Thunderbolt / USB4
+220 GB free
+On This Card
+0 RAW
+48 JPEG
+0 Videos
+22.1 MB
+2 dates
+D:\
+24.5 GB free at destination
+Where to Save
+Destination Photos Folder
+Browse
+Folder Naming Pattern
+One folder per shoot date
+2 dates on this card
+Name each date's folder
+New Category
+2026-10-17
+0 RAW
+30 JPG
+0 VID
+13.8 MB
+Personal
+2026-10-18
+0 RAW
+18 JPG
+0 VID
+8.3 MB
+Personal
+C:\Photos/2026/Personal/Rim walk 10-17/{RAW, JPEG, VID}
+C:\Photos/2026/Personal/Lake morning 10-18/{RAW, JPEG, VID}
+Options
+Move or Copy
+Move
+Copy
+Add GPS from a .gpx track
+Each selected profile syncs its entire folder, including earlier imports.
+Back up to cloud
+Photo library (home-server:Photo Backups)
+Back up to drive
+Photo SSD (Photo SSD)
+Eject card when done
+Preview (48)
+Copy 48 Files (22.1 MB)
+Import Preview (48 files)
+Type	Date	Destination Path	Size
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4801.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4802.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4803.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4804.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4805.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4806.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4807.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4808.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4809.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4810.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4811.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4812.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4813.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4814.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4815.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4816.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4817.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4818.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4819.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4820.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4821.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4822.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4823.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4824.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4825.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4826.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4827.JPG	628 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4828.JPG	407 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4829.JPG	379 KB
+JPEG	2026-10-17	C:\Photos\2026\Personal\Rim walk 10-17\JPEG\IMG_4830.JPG	628 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4831.JPG	407 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4832.JPG	379 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4833.JPG	628 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4834.JPG	407 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4835.JPG	379 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_4836.JPG	628 KB
+JPEG	2026-10-18	C:\Photos\2026\Personal\Lake morning 10-18\JPEG\IMG_48
+-----
+BUTTON | Import |  | nav-item is-active
+BUTTON | Geotag |  | nav-item 
+BUTTON | Cloud Sync |  | nav-item 
+BUTTON | Drive Backup |  | nav-item 
+BUTTON | Activity |  | nav-item 
+BUTTON | SD Cards / 1 ready / Drive / Ready / Queue / Idle |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Refresh Drives |  | button
+BUTTON | Browse Folder… |  | button
+DIV | EOS_DIGITAL / Eject / D:\ / Thunderbolt / USB4 / 220 GB free |  | volume-card is-selected 
+BUTTON | Eject | Eject EOS_DIGITAL | volume-eject-btn
+INPUT |  | ~/Pictures/Photos  or  D:\Photos | text-input mono
+BUTTON | Browse |  | button
+INPUT |  |  | text-input mono
+INPUT |  |  | toggle-switch
+BUTTON | New Category |  | button button-quiet
+INPUT |  |  | 
+INPUT |  | Shoot name for this date | text-input
+BUTTON | Personal | Category for 2026-10-17 | button dropdown-trigger
+INPUT |  |  | 
+INPUT |  | Shoot name for this date | text-input
+BUTTON | Personal | Category for 2026-10-18 | button dropdown-trigger
+BUTTON | Move |  | button
+BUTTON | Copy |  | button
+INPUT |  |  | toggle-switch
+BUTTON | Photo library (home-server:Photo Backups) | C:\Photos | chip-button is-selected
+BUTTON | Photo SSD (Photo SSD) | C:\Photos | chip-button 
+INPUT |  |  | toggle-switch
+BUTTON | Preview (48) |  | button
+BUTTON | Copy 48 Files (22.1 MB) |  | button button-primary
