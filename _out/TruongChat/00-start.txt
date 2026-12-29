@@ -1,0 +1,30 @@
+TruongChat
+Welcome to TruongChat
+
+Private voice, chat, and 4K screen sharing directly with your friends — no servers needed.
+
+1
+YOUR NAME
+Save
+2
+JUMP RIGHT IN
+Create a Group
+
+Start a space for up to 10 friends with text chat and a voice room ready to go.
+
+Create Group
+Join a Friend's Group
+
+Already have an invite code? Paste it below to join right away.
+
+Join Group
+-----
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+INPUT |  | What should friends call you? | text-input
+BUTTON | Save |  | button
+INPUT |  | Group name | text-input
+BUTTON | Create Group |  | button button-primary chat-welcome-cta
+INPUT |  | Invite code | text-input mono
+BUTTON | Join Group |  | button chat-welcome-cta
