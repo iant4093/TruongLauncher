@@ -1,0 +1,65 @@
+TruongLauncher
+Apps
+Updates
+Installed
+0
+Open
+0
+Updates
+Up to date
+Settings
+Settings
+Settings
+Your apps
+Update apps automatically
+Updates closed apps while you're away. Open apps update themselves.
+General
+Open at login
+Theme
+Default
+Graphite
+Nord
+Midnight
+Ocean
+Forest
+Mocha
+Plum
+Rosé
+Solar
+TruongLauncher updates
+TruongLauncher v1.0.0
+GitHub Releases
+Check for Updates
+Install updates automatically
+Installs while you're away and TruongLauncher is idle.
+About
+About TruongLauncher
+v1.0.84 · Windows (x86_64)
+Open data folder
+Copy details
+C:\Users\runneradmin\AppData\Local\TruongLauncher
+-----
+BUTTON | Apps |  | nav-item 
+BUTTON | Updates |  | nav-item 
+BUTTON | Installed / 0 / Open / 0 / Updates / Up to date |  | sidebar-resources 
+BUTTON | Settings |  | nav-item is-active
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+BUTTON | Default |  | theme-swatch is-selected
+BUTTON | Graphite |  | theme-swatch
+BUTTON | Nord |  | theme-swatch
+BUTTON | Midnight |  | theme-swatch
+BUTTON | Ocean |  | theme-swatch
+BUTTON | Forest |  | theme-swatch
+BUTTON | Mocha |  | theme-swatch
+BUTTON | Plum |  | theme-swatch
+BUTTON | Rosé |  | theme-swatch
+BUTTON | Solar |  | theme-swatch
+BUTTON | GitHub Releases |  | button
+BUTTON | Check for Updates |  | button button-primary
+INPUT |  |  | toggle-switch
+BUTTON | Open data folder |  | button
+BUTTON | Copy details |  | button
