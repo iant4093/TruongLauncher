@@ -16,6 +16,23 @@ One place to install, open and update every Truong app.
 
 TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongPaper, TruongFlix, TruongCode, TruongChat, TruongCleaner and TruongRoom, the iPhone apps TruongCam, TruongNoiser and TruongScaler, and the Ian Truong Photography website, with your version and the newest one for each. Every download is checked before anything changes, and an app that is open is never replaced.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/1-apps.webp" alt="All apps with installed and newest versions"><p align="center"><sub><b>Apps</b></sub></p></td>
+    <td width="50%"><img src="docs/screenshots/2-updates.webp" alt="Two selected apps ready to update"><p align="center"><sub><b>Updates</b></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/3-installing.webp" alt="An app installing from its card"><p align="center"><sub><b>Installing</b></sub></p></td>
+    <td width="50%"><img src="docs/screenshots/4-iphone-website.webp" alt="Mac apps, iPhone downloads and the website"><p align="center"><sub><b>iPhone and Website</b></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/5-uninstall.webp" alt="Uninstall question that keeps settings unless ticked"><p align="center"><sub><b>Uninstall</b></sub></p></td>
+    <td width="50%"><img src="docs/screenshots/6-themes.webp" alt="The app list in the Ocean theme"><p align="center"><sub><b>Themes</b></sub></p></td>
+  </tr>
+</table>
+
 ## Features
 
 - **One list:** installed and newest versions and whether each app is open, grouped into Mac and Windows, Mac only, iPhone and Website.
@@ -35,7 +52,7 @@ TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongP
 | Area | Stack |
 |---|---|
 | App | Tauri 2 (Rust), React 19, TypeScript, Vite, Zustand |
-| Data | One small JSON settings file, no database or log files |
+| Data | One small JSON settings file and a size-limited error log, no database |
 | Delivery | GitHub Actions, `.dmg` and NSIS installers, signed updater (`latest.json`), `SHA256SUMS` |
 
 ## Build and test
