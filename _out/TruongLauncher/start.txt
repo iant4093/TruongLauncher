@@ -1,12 +1,13 @@
 TruongLauncher
 Apps
 Updates
+2
 Installed
-0
+2
 Open
 0
 Updates
-Up to date
+2 ready
 Settings
 Apps
 Your apps
@@ -18,24 +19,36 @@ Self-hosted photo library with on-device search.
 Not installed · Newest 1.0.309
 Install
 TruongSync
+Update
 SD card import, Google Drive sync and geotagging.
-Not installed · Newest 1.0.192
-Install
+Version 1.0.189 · Newest 1.0.192
+Update
+Open
 TruongClips
 Instant replay recorder with a clip library and editor.
 Not installed · Newest 2.1.321
 Install
 TruongStream
+Update
 Turns Canon, Sony, Nikon and Fujifilm cameras into webcams.
-Not installed · Newest 1.0.136
-Install
+Version 1.0.131 · Newest 1.0.136
+Update
+Open
 TruongPaper
 Wallpapers from your photos and Wallpaper Engine.
 Not installed · Newest 2.1.323
 Install
 TruongFlix
-Media library and player for your own movies and shows.
+Media server and player for your movies, shows and music.
 Not installed · Newest 4.0.8
+Install
+TruongCode
+AI coding workbench for the desktop and the terminal.
+Not installed · Newest 0.1.279
+Install
+TruongChat
+Private voice, text and screen sharing for small groups.
+Not installed · Newest 1.0.30
 Install
 Mac only
 TruongCleaner
@@ -65,8 +78,8 @@ Opens in your browser
 Open
 -----
 BUTTON | Apps |  | nav-item is-active
-BUTTON | Updates |  | nav-item 
-BUTTON | Installed / 0 / Open / 0 / Updates / Up to date |  | sidebar-resources 
+BUTTON | Updates / 2 |  | nav-item 
+BUTTON | Installed / 2 / Open / 0 / Updates / 2 ready |  | sidebar-resources 
 BUTTON | Settings |  | nav-item 
 BUTTON |  | Minimize window | caption-button
 BUTTON |  | Maximize window | caption-button
@@ -74,16 +87,24 @@ BUTTON |  | Close window | caption-button caption-close
 BUTTON | Check now |  | button
 BUTTON | Install |  | button button-primary
 BUTTON |  | See TruongPhoto on GitHub | icon-button
-BUTTON | Install |  | button button-primary
+BUTTON | Update |  | button
+BUTTON | Open |  | button button-primary
+BUTTON |  | Uninstall TruongSync | icon-button
 BUTTON |  | See TruongSync on GitHub | icon-button
 BUTTON | Install |  | button button-primary
 BUTTON |  | See TruongClips on GitHub | icon-button
-BUTTON | Install |  | button button-primary
+BUTTON | Update |  | button
+BUTTON | Open |  | button button-primary
+BUTTON |  | Uninstall TruongStream | icon-button
 BUTTON |  | See TruongStream on GitHub | icon-button
 BUTTON | Install |  | button button-primary
 BUTTON |  | See TruongPaper on GitHub | icon-button
 BUTTON | Install |  | button button-primary
 BUTTON |  | See TruongFlix on GitHub | icon-button
+BUTTON | Install |  | button button-primary
+BUTTON |  | See TruongCode on GitHub | icon-button
+BUTTON | Install |  | button button-primary
+BUTTON |  | See TruongChat on GitHub | icon-button
 BUTTON |  | See TruongCleaner on GitHub | icon-button
 BUTTON |  | See TruongRoom on GitHub | icon-button
 BUTTON | Download |  | button button-primary

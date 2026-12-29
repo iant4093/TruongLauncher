@@ -1,0 +1,50 @@
+TruongLauncher
+Apps
+Updates
+2
+Installed
+5
+Open
+0
+Updates
+2 ready
+Settings
+Updates
+Updates
+Checked just now
+Check now
+Update all 2
+Select all
+TruongSync
+Update
+SD card import, Google Drive sync and geotagging.
+Version 1.0.189 · Newest 1.0.192
+Update
+Open
+TruongStream
+Update
+Turns Canon, Sony, Nikon and Fujifilm cameras into webcams.
+Version 1.0.131 · Newest 1.0.136
+Update
+Open
+-----
+BUTTON | Apps |  | nav-item 
+BUTTON | Updates / 2 |  | nav-item is-active
+BUTTON | Installed / 5 / Open / 0 / Updates / 2 ready |  | sidebar-resources is-active
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Check now |  | button
+BUTTON | Update all 2 |  | button button-primary
+INPUT |  |  | 
+INPUT |  | Update TruongSync | app-select
+BUTTON | Update |  | button
+BUTTON | Open |  | button button-primary
+BUTTON |  | Uninstall TruongSync | icon-button
+BUTTON |  | See TruongSync on GitHub | icon-button
+INPUT |  | Update TruongStream | app-select
+BUTTON | Update |  | button
+BUTTON | Open |  | button button-primary
+BUTTON |  | Uninstall TruongStream | icon-button
+BUTTON |  | See TruongStream on GitHub | icon-button
