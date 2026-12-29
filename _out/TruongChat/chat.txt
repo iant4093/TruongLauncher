@@ -1,0 +1,136 @@
+general
+General chat
+WH
+Weekend Hikes
+TEXT CHANNELS
+general
+VOICE CHANNELS
+Lounge
+IA
+Ian
+Online
+Welcome to #general!
+
+General chat
+
+Beginning of channel history
+Today
+IA
+Ian
+Owner
+Just now
+
+Trail report for Saturday: clear until 3 PM, then wind on the ridge.
+
+👍
+❤️
+😂
+7:37 PM
+
+I can drive. Meeting at the trailhead at 7:30?
+
+👍
+❤️
+😂
+MA
+Maya
+Just now
+
+Yes please! I’ll bring coffee.
+
+👍
+❤️
+😂
+7:37 PM
+
+Last time the parking lot was full by 8, so 7:30 is smart.
+
+👍
+❤️
+😂
+IA
+Ian
+Owner
+Just now
+
+Perfect. I pinned the packing list:
+
+layers
+headlamp
+lunch
+👍
+❤️
+😂
+Members
+2 / 10
+ONLINE — 2
+IA
+Ian
+Owner
+MA
+Maya
+Invite Friends
+-----
+BUTTON |  | Pinned messages | icon-button
+INPUT |  | Search messages | chat-search-input
+BUTTON |  | Hide members list | icon-button is-active
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | WH | Weekend Hikes | chat-group-button is-active
+BUTTON |  | Add a Group | chat-group-button chat-group-add
+BUTTON | Weekend Hikes |  | chat-sidebar-group-btn
+BUTTON |  | Invite People | icon-button chat-sidebar-invite-btn
+BUTTON | TEXT CHANNELS |  | chat-channel-section-toggle
+BUTTON |  | Create text channel | chat-channel-add-btn
+BUTTON | general |  | chat-channel-item is-active
+BUTTON | VOICE CHANNELS |  | chat-channel-section-toggle
+BUTTON |  | Create voice channel | chat-channel-add-btn
+BUTTON | Lounge |  | chat-channel-item
+BUTTON | IA / Ian / Online | Set status for Ian | chat-user-bar-profile
+BUTTON |  | Mute microphone | icon-button chat-user-btn
+BUTTON |  | Deafen audio | icon-button chat-user-btn
+BUTTON |  | Settings | icon-button chat-user-btn
+BUTTON | 👍 | Quick react 👍 | icon-button chat-quick-react-btn
+BUTTON | ❤️ | Quick react ❤️ | icon-button chat-quick-react-btn
+BUTTON | 😂 | Quick react 😂 | icon-button chat-quick-react-btn
+BUTTON |  | Add reaction | icon-button
+BUTTON |  | Reply | icon-button
+BUTTON |  | Pin message | icon-button
+BUTTON |  | Edit message | icon-button
+BUTTON |  | Delete message | icon-button
+BUTTON | 👍 | Quick react 👍 | icon-button chat-quick-react-btn
+BUTTON | ❤️ | Quick react ❤️ | icon-button chat-quick-react-btn
+BUTTON | 😂 | Quick react 😂 | icon-button chat-quick-react-btn
+BUTTON |  | Add reaction | icon-button
+BUTTON |  | Reply | icon-button
+BUTTON |  | Pin message | icon-button
+BUTTON |  | Edit message | icon-button
+BUTTON |  | Delete message | icon-button
+BUTTON | 👍 | Quick react 👍 | icon-button chat-quick-react-btn
+BUTTON | ❤️ | Quick react ❤️ | icon-button chat-quick-react-btn
+BUTTON | 😂 | Quick react 😂 | icon-button chat-quick-react-btn
+BUTTON |  | Add reaction | icon-button
+BUTTON |  | Reply | icon-button
+BUTTON |  | Pin message | icon-button
+BUTTON | 👍 | Quick react 👍 | icon-button chat-quick-react-btn
+BUTTON | ❤️ | Quick react ❤️ | icon-button chat-quick-react-btn
+BUTTON | 😂 | Quick react 😂 | icon-button chat-quick-react-btn
+BUTTON |  | Add reaction | icon-button
+BUTTON |  | Reply | icon-button
+BUTTON |  | Pin message | icon-button
+BUTTON | 👍 | Quick react 👍 | icon-button chat-quick-react-btn
+BUTTON | ❤️ | Quick react ❤️ | icon-button chat-quick-react-btn
+BUTTON | 😂 | Quick react 😂 | icon-button chat-quick-react-btn
+BUTTON |  | Add reaction | icon-button
+BUTTON |  | Reply | icon-button
+BUTTON |  | Pin message | icon-button
+BUTTON |  | Edit message | icon-button
+BUTTON |  | Delete message | icon-button
+BUTTON |  | Upload file | icon-button chat-attach-btn
+TEXTAREA |  | Message #general | chat-composer-input
+BUTTON |  | Open emote picker | icon-button
+BUTTON |  | Send message | button button-primary chat-send-btn
+BUTTON | IA / Ian / Owner |  | chat-member-row
+BUTTON | MA / Maya |  | chat-member-row
+BUTTON | Invite Friends |  | button chat-members-invite-btn

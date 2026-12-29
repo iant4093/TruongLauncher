@@ -1,0 +1,53 @@
+general
+General chat
+WH
+Weekend Hikes
+TEXT CHANNELS
+general
+VOICE CHANNELS
+Lounge
+IA
+Ian
+Online
+Welcome to #general!
+
+General chat
+
+Invite Friends
+Join Lounge Voice
+Members
+1 / 10
+ONLINE — 1
+IA
+Ian
+Owner
+Invite Friends
+-----
+BUTTON |  | Pinned messages | icon-button
+INPUT |  | Search messages | chat-search-input
+BUTTON |  | Hide members list | icon-button is-active
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | WH | Weekend Hikes | chat-group-button is-active
+BUTTON |  | Add a Group | chat-group-button chat-group-add
+BUTTON | Weekend Hikes |  | chat-sidebar-group-btn
+BUTTON |  | Invite People | icon-button chat-sidebar-invite-btn
+BUTTON | TEXT CHANNELS |  | chat-channel-section-toggle
+BUTTON |  | Create text channel | chat-channel-add-btn
+BUTTON | general |  | chat-channel-item is-active
+BUTTON | VOICE CHANNELS |  | chat-channel-section-toggle
+BUTTON |  | Create voice channel | chat-channel-add-btn
+BUTTON | Lounge |  | chat-channel-item
+BUTTON | IA / Ian / Online | Set status for Ian | chat-user-bar-profile
+BUTTON |  | Mute microphone | icon-button chat-user-btn
+BUTTON |  | Deafen audio | icon-button chat-user-btn
+BUTTON |  | Settings | icon-button chat-user-btn
+BUTTON | Invite Friends |  | button button-primary chat-starter-pill
+BUTTON | Join Lounge Voice |  | button chat-starter-pill
+BUTTON |  | Upload file | icon-button chat-attach-btn
+TEXTAREA |  | Message #general | chat-composer-input
+BUTTON |  | Open emote picker | icon-button
+BUTTON |  | Send message | button button-primary chat-send-btn
+BUTTON | IA / Ian / Owner |  | chat-member-row
+BUTTON | Invite Friends |  | button chat-members-invite-btn
