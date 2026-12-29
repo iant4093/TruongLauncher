@@ -1,0 +1,51 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+None
+Drive
+Not linked
+Queue
+Idle
+Settings
+SD Card Import
+SD Card Import
+Refresh Drives
+Browse Folder…
+Quick Setup
+Photos folder
+Choose Folder
+Cloud backup
+Set Up
+Backup drive and GPS folder
+GPS Folder
+Add Drive
+Cards & Drives
+Temp
+Eject
+D:\
+Thunderbolt / USB4
+220 GB free
+-----
+BUTTON | Import |  | nav-item is-active
+BUTTON | Geotag |  | nav-item 
+BUTTON | Cloud Sync |  | nav-item 
+BUTTON | Drive Backup |  | nav-item 
+BUTTON | Activity |  | nav-item 
+BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Refresh Drives |  | button
+BUTTON | Browse Folder… |  | button
+BUTTON |  | Dismiss Quick Setup | icon-button
+BUTTON | Choose Folder |  | button button-primary
+BUTTON | Set Up |  | button 
+BUTTON | GPS Folder |  | button
+BUTTON | Add Drive |  | button
+DIV | Temp / Eject / D:\ / Thunderbolt / USB4 / 220 GB free |  | volume-card  
+BUTTON | Eject | Eject Temp | volume-eject-btn

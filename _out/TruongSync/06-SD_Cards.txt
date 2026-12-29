@@ -1,0 +1,40 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+None
+Drive
+Not linked
+Queue
+Idle
+Settings
+Activity & History
+Activity & History
+Refresh
+All
+Imports
+Geotag
+Cloud Sync
+External Backup
+0 run(s)
+No activity yet
+-----
+BUTTON | Import |  | nav-item 
+BUTTON | Geotag |  | nav-item 
+BUTTON | Cloud Sync |  | nav-item 
+BUTTON | Drive Backup |  | nav-item 
+BUTTON | Activity |  | nav-item is-active
+BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources is-active
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Refresh |  | button
+BUTTON | All |  | button
+BUTTON | Imports |  | button
+BUTTON | Geotag |  | button
+BUTTON | Cloud Sync |  | button
+BUTTON | External Backup |  | button

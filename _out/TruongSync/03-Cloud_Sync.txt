@@ -1,0 +1,39 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+None
+Drive
+Not linked
+Queue
+Idle
+Settings
+Cloud Backup
+Cloud Backup
+Import rclone.conf
+Connect Account
+Add Folder
+No cloud account connected
+Recheck
+Folders
+No folders yet
+Add Folder
+-----
+BUTTON | Import |  | nav-item 
+BUTTON | Geotag |  | nav-item 
+BUTTON | Cloud Sync |  | nav-item is-active
+BUTTON | Drive Backup |  | nav-item 
+BUTTON | Activity |  | nav-item 
+BUTTON | SD Cards / None / Drive / Not linked / Queue / Idle |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Import rclone.conf |  | button
+BUTTON | Connect Account |  | button
+BUTTON | Add Folder |  | button button-primary
+BUTTON | Recheck |  | button button-quiet
+BUTTON | Add Folder |  | button button-primary
