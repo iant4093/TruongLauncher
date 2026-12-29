@@ -1,0 +1,53 @@
+TruongSync
+Import
+Geotag
+Cloud Sync
+Drive Backup
+Activity
+SD Cards
+None
+Drive
+Ready
+Queue
+Idle
+Settings
+External Drive Backup
+External Drive Backup
+Refresh Drives
+Add Backup Drive
+Saved Backup Drives
+Photo SSD
+Connected · 220 GB free
+Up to date · Just now
+Two-Way Sync
+C:\Photos ↔ [Photo SSD]/Photo Backups
+Check Differences
+Restore…
+Sync Now
+Eject
+Edit
+48 up to date
+↑ 0 to drive
+↓ 0 from drive
+0 B pending
+Deep Check (Full Scan)
+-----
+BUTTON | Import |  | nav-item 
+BUTTON | Geotag |  | nav-item 
+BUTTON | Cloud Sync |  | nav-item 
+BUTTON | Drive Backup |  | nav-item is-active
+BUTTON | Activity |  | nav-item 
+BUTTON | SD Cards / None / Drive / Ready / Queue / Idle |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Refresh Drives |  | button
+BUTTON | Add Backup Drive |  | button button-primary
+BUTTON | Check Differences |  | button
+BUTTON | Restore… |  | button
+BUTTON | Sync Now |  | button button-primary
+BUTTON | Eject | Safely eject Photo SSD | button
+BUTTON | Edit |  | button button-quiet
+BUTTON |  | Remove profile | icon-button button-danger-quiet
+BUTTON | Deep Check (Full Scan) |  | button button-quiet
