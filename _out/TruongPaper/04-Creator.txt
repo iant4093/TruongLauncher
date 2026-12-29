@@ -1,0 +1,58 @@
+TruongPaper
+Library
+Photography
+Workshop
+Creator
+Playlists
+Displays
+Photo storage
+5.1 MB
+RAM
+547 MB
+Settings
+Display:
+HyperVMonitor
+Current wallpaper
+Creator
+Build a live wallpaper from scratch or start with a preset.
+Guided tour
+Import
+New wallpaper
+Starter presets
+Afterglow
+Parallax · Water
+Orbit
+Text · Audio response
+Blue hour
+Rain · Fog
+Your projects
+No projects yet
+New projects save here and in your Library as you work.
+Back Home Forever
+Auto-paused on HyperVMonitor
+No wallpaper
+Pause
+Next photo
+-----
+BUTTON | Library |  | nav-item 
+BUTTON | Photography |  | nav-item 
+BUTTON | Workshop |  | nav-item 
+BUTTON | Creator |  | nav-item is-active
+BUTTON | Playlists |  | nav-item 
+BUTTON | Displays |  | nav-item 
+BUTTON | Photo storage / 5.1 MB / RAM / 547 MB |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON | HyperVMonitor | Active display | button dropdown-trigger
+BUTTON | Current wallpaper |  | button
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Guided tour |  | button
+BUTTON | Import |  | button
+BUTTON | New wallpaper |  | button button-primary
+BUTTON | Afterglow / Parallax · Water |  | 
+BUTTON | Orbit / Text · Audio response |  | 
+BUTTON | Blue hour / Rain · Fog |  | 
+BUTTON | No wallpaper | Stop TruongPaper on this display and show the system wallpaper | button playback-control
+BUTTON | Pause | Pause playback on this display | button playback-control
+BUTTON | Next photo |  | button playback-control

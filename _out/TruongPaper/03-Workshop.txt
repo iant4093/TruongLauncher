@@ -1,0 +1,59 @@
+TruongPaper
+Library
+Photography
+Workshop
+Creator
+Playlists
+Displays
+Photo storage
+5.1 MB
+RAM
+491 MB
+Settings
+Display:
+HyperVMonitor
+Current wallpaper
+Workshop
+Import from computer…
+Not signed in to Steam.
+Sign in
+Discover
+Installed
+Search
+Sort
+Trending
+Period
+This week
+Filters
+Loading Steam Workshop…
+Back Home Forever
+Auto-paused on HyperVMonitor
+No wallpaper
+Pause
+Next photo
+-----
+BUTTON | Library |  | nav-item 
+BUTTON | Photography |  | nav-item 
+BUTTON | Workshop |  | nav-item is-active
+BUTTON | Creator |  | nav-item 
+BUTTON | Playlists |  | nav-item 
+BUTTON | Displays |  | nav-item 
+BUTTON | Photo storage / 5.1 MB / RAM / 491 MB |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON | HyperVMonitor | Active display | button dropdown-trigger
+BUTTON | Current wallpaper |  | button
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Import from computer… |  | button
+BUTTON | Sign in |  | button button-quiet
+BUTTON | Discover |  | button
+BUTTON | Installed |  | button
+INPUT |  | Search Steam Workshop | 
+BUTTON | Search |  | button
+BUTTON | Trending | Workshop sort | button dropdown-trigger
+BUTTON | This week | Trending period | button dropdown-trigger
+BUTTON | Filters |  | button
+BUTTON | No wallpaper | Stop TruongPaper on this display and show the system wallpaper | button playback-control
+BUTTON | Pause | Pause playback on this display | button playback-control
+BUTTON | Next photo |  | button playback-control

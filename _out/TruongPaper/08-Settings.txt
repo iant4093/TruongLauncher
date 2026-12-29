@@ -1,0 +1,136 @@
+TruongPaper
+Library
+Photography
+Workshop
+Creator
+Playlists
+Displays
+Photo storage
+5.1 MB
+RAM
+534 MB
+Settings
+Display:
+HyperVMonitor
+Current wallpaper
+Settings
+TruongPaper v2.1.323
+Performance
+Animation smoothness
+Higher uses more power.
+Battery saver (30)
+Smooth (60)
+Very smooth (120)
+Match display
+Picture quality
+Sets the render resolution for scenes. Lower it if a scene stutters.
+Low
+Medium
+High
+Ultra
+Graphics card
+The recommended GPU drives your displays. This computer has one GPU.
+Microsoft Basic Render Driver (integrated)
+In use: Microsoft Basic Render Driver
+Smart pause
+Pause when a fullscreen app or game is active
+Pause when a window is maximized
+When on battery or in Battery Saver
+Keep playing
+Freeze the picture
+Switch to a photo
+Windows color
+Match the accent color to the wallpaper
+Startup
+Launch TruongPaper at login
+Keyboard shortcuts
+Next wallpaper
+Pause / resume
+For example CmdOrCtrl+Alt+Shift+Right. Leave empty to turn off.
+Save shortcuts
+Backup & restore
+Settings, playlists and favorites in one file. Wallpaper files are not included.
+Save backup…
+Restore from backup…
+Steam account
+Not signed in.
+Sign in to Steam
+Theme
+Default
+Graphite
+Nord
+Midnight
+Ocean
+Forest
+Mocha
+Plum
+Rosé
+Solar
+Updates
+Install updates automatically
+Installs while you're away and TruongPaper is idle.
+Check for Updates
+About
+About TruongPaper
+v2.1.323 · Windows (x86_64)
+Open data folder
+Copy details
+C:\Users\runneradmin\AppData\Local\TruongPaper
+Back Home Forever
+Auto-paused on HyperVMonitor
+No wallpaper
+Pause
+Next photo
+-----
+BUTTON | Library |  | nav-item 
+BUTTON | Photography |  | nav-item 
+BUTTON | Workshop |  | nav-item 
+BUTTON | Creator |  | nav-item 
+BUTTON | Playlists |  | nav-item 
+BUTTON | Displays |  | nav-item 
+BUTTON | Photo storage / 5.1 MB / RAM / 534 MB |  | sidebar-resources 
+BUTTON | Settings |  | nav-item is-active
+BUTTON | HyperVMonitor | Active display | button dropdown-trigger
+BUTTON | Current wallpaper |  | button
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Battery saver (30) |  | button
+BUTTON | Smooth (60) |  | button
+BUTTON | Very smooth (120) |  | button
+BUTTON | Match display |  | button
+BUTTON | Low |  | button
+BUTTON | Medium |  | button
+BUTTON | High |  | button
+BUTTON | Ultra |  | button
+BUTTON | Microsoft Basic Render Driver (integrated) | Graphics card | button dropdown-trigger
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+BUTTON | Keep playing |  | button
+BUTTON | Freeze the picture |  | button
+BUTTON | Switch to a photo |  | button
+INPUT |  |  | toggle-switch
+INPUT |  |  | toggle-switch
+INPUT |  | CmdOrCtrl+Alt+Shift+Right | button
+INPUT |  | CmdOrCtrl+Alt+Shift+P | button
+BUTTON | Save shortcuts |  | button
+BUTTON | Save backup… |  | button
+BUTTON | Restore from backup… |  | button
+BUTTON | Sign in to Steam |  | button
+BUTTON | Default |  | theme-swatch is-selected
+BUTTON | Graphite |  | theme-swatch
+BUTTON | Nord |  | theme-swatch
+BUTTON | Midnight |  | theme-swatch
+BUTTON | Ocean |  | theme-swatch
+BUTTON | Forest |  | theme-swatch
+BUTTON | Mocha |  | theme-swatch
+BUTTON | Plum |  | theme-swatch
+BUTTON | Rosé |  | theme-swatch
+BUTTON | Solar |  | theme-swatch
+INPUT |  |  | toggle-switch
+BUTTON | Check for Updates |  | button
+BUTTON | Open data folder |  | button
+BUTTON | Copy details |  | button
+BUTTON | No wallpaper | Stop TruongPaper on this display and show the system wallpaper | button playback-control
+BUTTON | Pause | Pause playback on this display | button playback-control
+BUTTON | Next photo |  | button playback-control
