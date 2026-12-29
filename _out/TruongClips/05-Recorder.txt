@@ -1,0 +1,67 @@
+TruongClips
+Clips
+Favorites
+New Collection
+Recently Deleted
+Recorder
+Exports
+Recorder
+Filling
+Replay
+0:28 / 2:00
+Mic
+On
+Settings
+Save Replay
+Recorder
+Desktop · Native · 60 fps · SDR
+Capture settings
+Mute Mic
+Preview
+Instant Replay
+0:28 / 2:00
+Filling replay
+42.2 fps
+Save last 28s
+Replay settings
+Alt+F10
+Screen Recording
+0:00
+C:\Users\runneradmin\Videos\TruongClips
+No microphone input
+Start recording
+Recording settings
+Alt+F9
+Microsoft Basic Render Driver · X264 · 1024×768
+Bookmark
+Add
+Saved with the next clip.
+Microphone
+Refresh
+Automatic · System Default Microphone (WASAPI)
+Output · System Audio Loopback (WASAPI)
+-----
+BUTTON | Clips |  | nav-item 
+BUTTON | Favorites |  | nav-item nav-sub 
+BUTTON | New Collection |  | nav-item nav-sub nav-quiet
+BUTTON | Recently Deleted |  | nav-item nav-sub 
+BUTTON | Recorder |  | nav-item is-active
+BUTTON | Exports |  | nav-item 
+BUTTON | Recorder / Filling / Replay / 0:28 / 2:00 / Mic / On |  | sidebar-resources is-active
+BUTTON | Settings |  | nav-item 
+BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Capture settings |  | button
+BUTTON | Mute Mic |  | button
+BUTTON | Preview |  | button
+INPUT |  | Toggle Instant Replay | toggle-switch
+BUTTON | Save last 28s |  | button button-primary capture-action
+BUTTON | Replay settings |  | capture-link
+BUTTON | Start recording |  | button capture-action record-button
+BUTTON | Recording settings |  | capture-link
+INPUT |  | Live bookmark note | text-input
+BUTTON | Add | Add bookmark | button
+BUTTON | Refresh | Rescan connected microphones and speakers | button button-quiet timeline-mini-btn
+BUTTON | Automatic · System Default Microphone (WASAPI) | Microphone | button dropdown-trigger

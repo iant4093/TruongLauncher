@@ -1,0 +1,37 @@
+TruongClips
+Clips
+Favorites
+New Collection
+Recently Deleted
+Recorder
+Exports
+Recorder
+Filling
+Replay
+0:14 / 2:00
+Mic
+On
+Settings
+Save Replay
+Clips
+0 clips · Press Alt+F10 to save the last 2 min
+Add Folder
+Filters
+No clips yet
+Press Alt+F10 to save the last 2 min.
+-----
+BUTTON | Clips |  | nav-item is-active
+BUTTON | Favorites |  | nav-item nav-sub 
+BUTTON | New Collection |  | nav-item nav-sub nav-quiet
+BUTTON | Recently Deleted |  | nav-item nav-sub 
+BUTTON | Recorder |  | nav-item 
+BUTTON | Exports |  | nav-item 
+BUTTON | Recorder / Filling / Replay / 0:14 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Settings |  | nav-item 
+BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
+BUTTON |  | Minimize window | caption-button
+BUTTON |  | Maximize window | caption-button
+BUTTON |  | Close window | caption-button caption-close
+BUTTON | Add Folder |  | button
+INPUT |  | Search clips, bookmarks, and captions | text-input
+BUTTON | Filters |  | button 
