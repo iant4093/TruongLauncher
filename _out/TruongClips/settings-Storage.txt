@@ -1,14 +1,18 @@
 TruongClips
 Clips
+7
 Favorites
+1
+Best chases
+2
 New Collection
 Recently Deleted
 Recorder
 Exports
 Recorder
-Filling
+Ready
 Replay
-1:22 / 2:00
+2:00 / 2:00
 Mic
 On
 Settings
@@ -38,18 +42,19 @@ Maximum cache size
 4 GB (default)
 Minimum free space (GB)
 Cache folder
-Replay · 4.7 MB
+Replay · 13.5 MB
 C:\Users\runneradmin\AppData\Local\TruongClips\cache\ring_segments
 Open
 Change…
 -----
-BUTTON | Clips |  | nav-item 
-BUTTON | Favorites |  | nav-item nav-sub 
+BUTTON | Clips / 7 |  | nav-item 
+BUTTON | Favorites / 1 |  | nav-item nav-sub 
+BUTTON | Best chases / 2 |  | nav-item nav-sub 
 BUTTON | New Collection |  | nav-item nav-sub nav-quiet
 BUTTON | Recently Deleted |  | nav-item nav-sub 
 BUTTON | Recorder |  | nav-item 
 BUTTON | Exports |  | nav-item 
-BUTTON | Recorder / Filling / Replay / 1:22 / 2:00 / Mic / On |  | sidebar-resources 
+BUTTON | Recorder / Ready / Replay / 2:00 / 2:00 / Mic / On |  | sidebar-resources 
 BUTTON | Settings |  | nav-item is-active
 BUTTON | Save Replay | Save the last 2 min (Alt+F10) | button button-primary
 BUTTON |  | Minimize window | caption-button
