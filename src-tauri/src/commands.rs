@@ -70,7 +70,7 @@ impl UpdaterAppState for AppState {
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LauncherInfo {
-    pub version: &'static str,
+    pub version: String,
     /// `macos`, `windows` or `other`.
     pub os: &'static str,
     pub apps_auto_update: bool,
@@ -78,7 +78,7 @@ pub struct LauncherInfo {
 
 fn info(launcher: &Launcher) -> LauncherInfo {
     LauncherInfo {
-        version: env!("CARGO_PKG_VERSION"),
+        version: launcher.version(),
         os: if cfg!(target_os = "macos") {
             "macos"
         } else if cfg!(target_os = "windows") {
