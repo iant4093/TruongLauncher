@@ -22,6 +22,7 @@ await p.click('Apps', { css: '.nav-item' }); await p.click('Uninstall TruongPape
 await p.click('Cancel');
 await p.click('Settings', { css: '.nav-item' }); await sleep(800); await p.shot('settings');
 await p.click('Ocean', { css: 'button,label,[role=radio]', optional: true }); await sleep(800); await p.shot('settings-ocean');
+await p.click('Apps', { css: '.nav-item' }); await sleep(1500); await p.eval(`document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})`); await p.shot('theme-ocean');
 await p.click('Default', { css: 'button,label,[role=radio]', optional: true });
 console.log(JSON.stringify(await targets()));
 try { const t = await attach((x) => /tray/i.test(x.url), 9222, 5000); await t.size(400, 480, 2); await sleep(1000); await t.shot('mini'); await t.outline('mini'); } catch (e) { console.log(e.message); }
