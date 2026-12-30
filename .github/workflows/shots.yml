@@ -1,0 +1,48 @@
+name: Radar check
+on:
+  push:
+    branches: [add-truongradar]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      run: ${{ steps.w.outputs.run }}
+    steps:
+      - id: w
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 160); do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA" -q '.workflow_runs[0].id // empty')
+            [ -n "$run" ] && names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" -q '.artifacts[].name') && echo "$run $names"
+            echo "$names" | grep -q '^installers-Windows$' && echo "run=$run" >> "$GITHUB_OUTPUT" && exit 0
+            sleep 30
+          done; exit 1
+  windows:
+    needs: wait
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ needs.wait.outputs.run }} -n installers-Windows -D dl
+          $exe = Get-ChildItem dl -Recurse -Filter *Setup*.exe | Select-Object -First 1
+          $exe.FullName
+          Start-Process $exe.FullName -ArgumentList '/S' -Wait
+          foreach ($h in 'HKLM','HKCU') { reg add "$h\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v "*" /t REG_SZ /d "--remote-debugging-port=9222 --remote-allow-origins=*" /f }
+      - run: node shots/radar.mjs
+        shell: pwsh
+        env:
+          SHOTS_OUT: out
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: radar-pictures
+          path: out
