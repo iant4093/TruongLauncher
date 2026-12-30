@@ -1,7 +1,14 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { Download, ExternalLink, RefreshCw } from 'lucide-react';
-import { MiniActions, MiniView, useMiniViewVisibility, type MiniTone } from './MiniView';
+import {
+  MiniActions,
+  MiniNote,
+  MiniView,
+  showCutText,
+  useMiniViewVisibility,
+  type MiniTone,
+} from './MiniView';
 import { api, isTauri, listen } from '../lib/tauri';
 import type { AppView, TaskAction } from '../types/api';
 
@@ -23,8 +30,7 @@ function appState(app: AppView): string {
     return `${TASK_LABEL[action]}${pct}`;
   }
   if (app.error) return "Didn't finish";
-  if (app.updateAvailable)
-    return app.running ? 'Update ready, quit to install' : `Update to ${app.latestVersion}`;
+  if (app.updateAvailable) return app.running ? 'Quit to update' : `Update to ${app.latestVersion}`;
   if (app.running) return 'Running';
   return app.installedVersion ? `v${app.installedVersion}` : '';
 }
@@ -73,7 +79,8 @@ export const TrayApp: React.FC = () => {
   const working = apps.some((a) => a.task);
 
   let status: { label: string; tone: MiniTone } = { label: 'Up to date', tone: 'ok' };
-  if (working) status = { label: 'Working', tone: 'info' };
+  if (error && apps.length === 0) status = { label: 'Not loaded', tone: 'muted' };
+  else if (working) status = { label: 'Working', tone: 'info' };
   else if (pending.length === 1) status = { label: '1 update', tone: 'warn' };
   else if (pending.length > 1) status = { label: `${pending.length} updates`, tone: 'warn' };
 
@@ -131,29 +138,29 @@ export const TrayApp: React.FC = () => {
         </MiniActions>
       }
     >
-      {installed.length === 0 ? (
-        <div className="mini-view-row">No apps installed yet</div>
-      ) : (
-        installed.map((app) => (
-          <div key={app.id} className="mini-view-row">
-            <span>{app.name}</span>
-            <span className="row" style={{ minWidth: 0, gap: 4 }}>
-              <span className="mini-view-value">{appState(app)}</span>
-              <button
-                type="button"
-                className="icon-button"
-                style={{ width: 22, height: 22, flexShrink: 0 }}
-                aria-label={`Open ${app.name}`}
-                title={`Open ${app.name}`}
-                disabled={app.task !== null}
-                onClick={() => void run(() => api.open(app.id))}
-              >
-                <ExternalLink size={12} />
-              </button>
-            </span>
-          </div>
-        ))
-      )}
+      {installed.length === 0
+        ? !error && <MiniNote>No apps installed yet</MiniNote>
+        : installed.map((app) => (
+            <div key={app.id} className="mini-view-row">
+              <span className="mini-view-label">{app.name}</span>
+              <span className="row" style={{ minWidth: 0, gap: 4, marginRight: -5 }}>
+                <span className="mini-view-value" onMouseEnter={showCutText}>
+                  {appState(app)}
+                </span>
+                <button
+                  type="button"
+                  className="icon-button"
+                  style={{ width: 22, height: 22, flexShrink: 0 }}
+                  aria-label={`Open ${app.name}`}
+                  title={`Open ${app.name}`}
+                  disabled={app.task !== null}
+                  onClick={() => void run(() => api.open(app.id))}
+                >
+                  <ExternalLink size={12} />
+                </button>
+              </span>
+            </div>
+          ))}
     </MiniView>
   );
 };
