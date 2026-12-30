@@ -30,8 +30,7 @@ function appState(app: AppView): string {
     return `${TASK_LABEL[action]}${pct}`;
   }
   if (app.error) return "Didn't finish";
-  if (app.updateAvailable)
-    return app.running ? 'Quit to update' : `Update to ${app.latestVersion}`;
+  if (app.updateAvailable) return app.running ? 'Quit to update' : `Update to ${app.latestVersion}`;
   if (app.running) return 'Running';
   return app.installedVersion ? `v${app.installedVersion}` : '';
 }
