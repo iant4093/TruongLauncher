@@ -65,7 +65,7 @@ pub struct AppView {
     pub id: &'static str,
     pub name: &'static str,
     pub blurb: &'static str,
-    /// `desktop`, `mac`, `iphone` or `web`.
+    /// `desktop`, `mac`, `windows`, `iphone` or `web`.
     pub kind: &'static str,
     pub platforms: Platforms,
     /// The launcher can install this app on this computer.
@@ -113,6 +113,7 @@ fn kind_name(app: &CatalogApp) -> &'static str {
     match app.kind {
         Kind::Desktop(_) => "desktop",
         Kind::MacNative(_) => "mac",
+        Kind::WindowsNative(_) => "windows",
         Kind::Ios(_) => "iphone",
         Kind::Web(_) => "web",
     }
@@ -204,6 +205,7 @@ impl Launcher {
                     && latest.is_some_and(|l| l.download.is_none());
                 let unavailable = match app.kind {
                     Kind::MacNative(_) if !installable_os => Some("Mac only".to_string()),
+                    Kind::WindowsNative(_) if !installable_os => Some("Windows only".to_string()),
                     Kind::Desktop(_) if !installable_os => {
                         Some("Needs macOS or Windows".to_string())
                     }

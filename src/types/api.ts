@@ -2,9 +2,9 @@
 
 export type NavTab = 'library' | 'updates' | 'settings';
 
-export type AppKind = 'desktop' | 'mac' | 'iphone' | 'web';
+export type AppKind = 'desktop' | 'mac' | 'windows' | 'iphone' | 'web';
 
-export type Platforms = 'macAndWindows' | 'macOnly' | 'iphone' | 'web';
+export type Platforms = 'macAndWindows' | 'macOnly' | 'windowsOnly' | 'iphone' | 'web';
 
 export type TaskAction = 'installing' | 'updating' | 'uninstalling' | 'downloading' | 'quitting';
 

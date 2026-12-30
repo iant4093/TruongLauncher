@@ -12,7 +12,7 @@ fn bundle_name(app: &CatalogApp) -> Option<String> {
     match app.kind {
         Kind::Desktop(d) => Some(format!("{}.app", d.product)),
         Kind::MacNative(n) => Some(n.bundle.to_string()),
-        Kind::Ios(_) | Kind::Web(_) => None,
+        Kind::WindowsNative(_) | Kind::Ios(_) | Kind::Web(_) => None,
     }
 }
 
@@ -20,7 +20,7 @@ fn identifier(app: &CatalogApp) -> Option<&'static str> {
     match app.kind {
         Kind::Desktop(d) => Some(d.identifier),
         Kind::MacNative(n) => Some(n.identifier),
-        Kind::Ios(_) | Kind::Web(_) => None,
+        Kind::WindowsNative(_) | Kind::Ios(_) | Kind::Web(_) => None,
     }
 }
 

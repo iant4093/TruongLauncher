@@ -71,7 +71,7 @@ export const TrayApp: React.FC = () => {
   );
 
   const installed = apps.filter(
-    (a) => a.installedVersion && (a.kind === 'desktop' || a.kind === 'mac'),
+    (a) => a.installedVersion && a.kind !== 'iphone' && a.kind !== 'web',
   );
   const pending = apps.filter((a) => a.updateAvailable);
   // Apps that are open get updated from the launcher window, where it asks before closing them.

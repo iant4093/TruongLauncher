@@ -14,7 +14,7 @@ One place to install, open and update every Truong app.
 
 </div>
 
-TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongPaper, TruongFlix, TruongCode, TruongChat, TruongCleaner and TruongRoom, the iPhone apps TruongCam, TruongNoiser and TruongScaler, and the Ian Truong Photography website, with your version and the newest one for each. Every download is checked before anything changes, and an app that is open is never replaced.
+TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongPaper, TruongFlix, TruongCode, TruongChat, TruongCleaner, TruongRoom and TruongRadar, the iPhone apps TruongCam, TruongNoiser and TruongScaler, and the Ian Truong Photography website, with your version and the newest one for each. Every download is checked before anything changes, and an app that is open is never replaced.
 
 ## Screenshots
 
@@ -35,7 +35,7 @@ TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongP
 
 ## Features
 
-- **One list:** installed and newest versions and whether each app is open, grouped into Mac and Windows, Mac only, iPhone and Website.
+- **One list:** installed and newest versions and whether each app is open, grouped into Mac and Windows, Mac only, Windows only, iPhone and Website.
 - **Install and update:** Install, Open, Update, Quit and update, Update all (closed apps only), and several at once.
 - **Uninstall:** removes the app and anything it runs at login; tick **Also delete data** to remove its settings and library too (your own photos, clips and exports are kept, and so are TruongCode's sessions and sign-ins, which its terminal app shares).
 - **Verified downloads:** Tauri apps against their own updater keys, native apps against signed or published SHA-256 checksums.

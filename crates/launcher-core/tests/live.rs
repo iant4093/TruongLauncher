@@ -27,7 +27,7 @@ async fn downloads_pass_their_checks() {
     let net = net();
     let dir = tempfile::tempdir().unwrap();
     let cancel = AtomicBool::new(false);
-    for id in ["truongcleaner", "truongroom", "truongcam"] {
+    for id in ["truongcleaner", "truongroom", "truongradar", "truongcam"] {
         let app = find(id).unwrap();
         let latest = net.latest(app).await.unwrap().unwrap();
         let path = net

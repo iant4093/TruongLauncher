@@ -44,6 +44,16 @@ describe('version line', () => {
   });
   it('explains apps that cannot be installed here', () => {
     expect(versionLine(app({ installable: false, unavailable: 'Mac only' }))).toBe('Mac only');
+    expect(
+      versionLine(
+        app({
+          kind: 'windows',
+          installable: false,
+          unavailable: 'Windows only',
+          latestVersion: '1.0.4',
+        }),
+      ),
+    ).toBe('Windows only');
   });
   it('shows the last saved iPhone build', () => {
     expect(

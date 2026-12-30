@@ -1,5 +1,6 @@
-//! Windows: the apps' own NSIS installers, run silently. They install for the current user (no
-//! admin prompt) and record themselves under the Uninstall key, which is how they are found.
+//! Windows: the apps' own installers (NSIS, or Inno Setup for the native Windows apps), run
+//! silently. They install for the current user (no admin prompt) and record themselves under the
+//! Uninstall key, which is how they are found.
 use super::Installed;
 use launcher_core::catalog::{CatalogApp, Kind};
 use std::os::windows::process::CommandExt;
@@ -13,15 +14,24 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const DETACHED_PROCESS: u32 = 0x0000_0008;
 const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
 
-fn product(app: &CatalogApp) -> Option<&'static str> {
+/// Silent switches for Inno Setup's installer and uninstaller.
+const INNO_SILENT: [&str; 3] = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"];
+
+/// The name of the app's record under the Uninstall key.
+fn record_name(app: &CatalogApp) -> Option<&'static str> {
     match app.kind {
         Kind::Desktop(d) => Some(d.product),
+        Kind::WindowsNative(n) => Some(n.uninstall_key),
         _ => None,
     }
 }
 
-fn uninstall_key(product: &str) -> Option<RegKey> {
-    let path = format!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{product}");
+fn is_inno(app: &CatalogApp) -> bool {
+    matches!(app.kind, Kind::WindowsNative(_))
+}
+
+fn uninstall_key(record: &str) -> Option<RegKey> {
+    let path = format!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{record}");
     RegKey::predef(HKEY_CURRENT_USER)
         .open_subkey_with_flags(&path, KEY_READ)
         .or_else(|_| RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(&path, KEY_READ))
@@ -40,7 +50,7 @@ fn unquote(value: &str) -> &str {
 }
 
 pub fn find_installed(app: &CatalogApp) -> Option<Installed> {
-    let key = uninstall_key(product(app)?)?;
+    let key = uninstall_key(record_name(app)?)?;
     let version: String = key.get_value("DisplayVersion").ok()?;
     let location: String = key.get_value("InstallLocation").ok()?;
     let location = PathBuf::from(unquote(&location));
@@ -69,13 +79,17 @@ pub fn install(
     file: &Path,
     existing: Option<&Installed>,
 ) -> Result<Installed, String> {
-    if product(app).is_none() {
+    if record_name(app).is_none() {
         return Err("This app can't be installed on Windows".into());
     }
     let mut cmd = Command::new(file);
-    cmd.arg("/S");
-    if existing.is_some() {
-        cmd.arg("/UPDATE");
+    if is_inno(app) {
+        cmd.args(INNO_SILENT).args(["/SP-", "/NOCLOSEAPPLICATIONS"]);
+    } else {
+        cmd.arg("/S");
+        if existing.is_some() {
+            cmd.arg("/UPDATE");
+        }
     }
     let mut child = cmd
         .creation_flags(CREATE_NO_WINDOW)
@@ -95,6 +109,14 @@ pub fn install(
         }
         std::thread::sleep(Duration::from_millis(250));
     };
+    // Inno Setup's code when it can't start, most often because a copy that the launcher didn't
+    // install (the extracted ZIP) is running.
+    if is_inno(app) && status.code() == Some(1) {
+        return Err(format!(
+            "The installer couldn't start. If {} is open, quit it from its tray icon and try again.",
+            app.name
+        ));
+    }
     if !status.success() {
         return Err(format!(
             "The installer stopped with code {}",
@@ -109,8 +131,8 @@ pub fn install(
 /// is the same as ticking "Delete app data" in the uninstaller (`/DELETEAPPDATA`), then what is
 /// left of the app's data goes to the Recycle Bin (older uninstallers ignore the switch).
 pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> Result<(), String> {
-    let product = product(app).ok_or("This app can't be removed here")?;
-    let key = uninstall_key(product).ok_or("The app's uninstaller wasn't found")?;
+    let record = record_name(app).ok_or("This app can't be removed here")?;
+    let key = uninstall_key(record).ok_or("The app's uninstaller wasn't found")?;
     let command: String = key
         .get_value("UninstallString")
         .map_err(|_| "The app's uninstaller wasn't found".to_string())?;
@@ -120,9 +142,13 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
         return Err("The app's uninstaller wasn't found".into());
     }
     let mut command = Command::new(&uninstaller);
-    command.arg("/S");
-    if delete_data {
-        command.arg("/DELETEAPPDATA");
+    if is_inno(app) {
+        command.args(INNO_SILENT);
+    } else {
+        command.arg("/S");
+        if delete_data {
+            command.arg("/DELETEAPPDATA");
+        }
     }
     let status = command
         .creation_flags(CREATE_NO_WINDOW)
@@ -137,7 +163,7 @@ pub fn uninstall(app: &CatalogApp, installed: &Installed, delete_data: bool) -> 
     // The uninstaller copies itself to a temporary folder and carries on from there, so wait
     // for its record to disappear.
     let started = Instant::now();
-    while uninstall_key(product).is_some() {
+    while uninstall_key(record).is_some() {
         if started.elapsed() > Duration::from_secs(120) {
             return Err(
                 "The uninstaller is taking too long. Check Installed apps in Settings.".into(),
