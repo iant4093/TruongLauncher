@@ -25,7 +25,7 @@ TruongLauncher lists TruongPhoto, TruongSync, TruongClips, TruongStream, TruongP
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/3-installing.webp" alt="An app installing from its card"><p align="center"><sub><b>Installing</b></sub></p></td>
-    <td width="50%"><img src="docs/screenshots/4-iphone-website.webp" alt="Mac apps, iPhone downloads and the website"><p align="center"><sub><b>iPhone and Website</b></sub></p></td>
+    <td width="50%"><img src="docs/screenshots/4-iphone-website.webp" alt="TruongRadar for Windows, iPhone downloads and the website"><p align="center"><sub><b>Windows, iPhone and Website</b></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/5-uninstall.webp" alt="Uninstall question that keeps settings unless ticked"><p align="center"><sub><b>Uninstall</b></sub></p></td>
