@@ -34,6 +34,7 @@ pub fn installable_here(app: &CatalogApp) -> bool {
     match app.kind {
         Kind::Desktop(_) => cfg!(any(target_os = "macos", target_os = "windows")),
         Kind::MacNative(_) => cfg!(target_os = "macos"),
+        Kind::WindowsNative(_) => cfg!(target_os = "windows"),
         Kind::Ios(_) | Kind::Web(_) => false,
     }
 }
@@ -118,7 +119,7 @@ pub fn write_app_auto_update(app: &CatalogApp, enabled: bool) -> Result<(), Stri
             Some(key) => write_user_default(native.identifier, key, enabled),
             None => Ok(()),
         },
-        Kind::Ios(_) | Kind::Web(_) => Ok(()),
+        Kind::WindowsNative(_) | Kind::Ios(_) | Kind::Web(_) => Ok(()),
     }
 }
 
@@ -127,7 +128,7 @@ pub fn has_own_auto_update(app: &CatalogApp) -> bool {
     match app.kind {
         Kind::Desktop(d) => d.auto_update.is_some(),
         Kind::MacNative(n) => n.auto_update_default.is_some(),
-        Kind::Ios(_) | Kind::Web(_) => false,
+        Kind::WindowsNative(_) | Kind::Ios(_) | Kind::Web(_) => false,
     }
 }
 
@@ -213,6 +214,7 @@ pub fn extra_data_paths(app: &CatalogApp) -> Vec<(PathBuf, &'static [&'static st
     let extra: &[ExtraData] = match app.kind {
         Kind::Desktop(d) => d.extra_data,
         Kind::MacNative(n) => n.extra_data,
+        Kind::WindowsNative(n) => n.extra_data,
         Kind::Ios(_) | Kind::Web(_) => &[],
     };
     let mut paths: Vec<(PathBuf, &'static [&'static str])> = extra
@@ -333,6 +335,18 @@ mod tests {
         std::fs::remove_file(dir.join("data/uploads/IMG_1.heic")).unwrap();
         trash_keeping_with(&dir, &["uploads", "data/uploads"], &mut remove).unwrap();
         assert!(!dir.exists());
+    }
+
+    #[test]
+    fn radar_installs_on_windows_only() {
+        let app = launcher_core::catalog::find("truongradar").unwrap();
+        assert_eq!(installable_here(app), cfg!(target_os = "windows"));
+        assert!(!has_own_auto_update(app));
+        assert!(app_home(app).is_none());
+        // Its settings folder, not the folder it is installed in.
+        let data = extra_data_paths(app);
+        assert_eq!(data.len(), 1);
+        assert!(data[0].0.ends_with("TruongRadar") && data[0].1.is_empty());
     }
 
     #[test]

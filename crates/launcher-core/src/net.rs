@@ -72,7 +72,7 @@ impl Net {
                 let tag = self.latest_tag(app, style).await?;
                 Ok(Some(tagged(tag, style)?))
             }
-            Kind::Ios(_) => {
+            Kind::Ios(_) | Kind::WindowsNative(_) => {
                 let style = TagStyle::Semver;
                 let tag = self.latest_tag(app, style).await?;
                 Ok(Some(tagged(tag, style)?))
@@ -258,6 +258,10 @@ impl Net {
                     cancel,
                 )
                 .await
+            }
+            Kind::WindowsNative(native) => {
+                self.fetch_by_checksum(app, latest, native.asset, &[], dir, progress, cancel)
+                    .await
             }
             Kind::Ios(ios) => {
                 self.fetch_by_checksum(app, latest, ios.asset, &[], dir, progress, cancel)

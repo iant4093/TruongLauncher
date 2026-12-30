@@ -12,6 +12,8 @@ pub enum Kind {
     Desktop(Desktop),
     /// Native Mac app released as a zip or disk image under a tag.
     MacNative(MacNative),
+    /// Native Windows app released as an Inno Setup installer under a `vX.Y.Z` tag.
+    WindowsNative(WindowsNative),
     /// iPhone app released as an unsigned IPA the user signs with their own tool.
     Ios(Ios),
     /// A website that opens in the default browser.
@@ -121,12 +123,23 @@ pub struct Web {
     pub url: &'static str,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WindowsNative {
+    /// The installer's record under the Windows Uninstall key: Inno Setup's `AppId` plus `_is1`.
+    pub uninstall_key: &'static str,
+    /// The installer in the release, checked against the release's `SHA256SUMS`.
+    pub asset: &'static str,
+    /// Data folders moved to the Recycle Bin on "Also delete data".
+    pub extra_data: &'static [ExtraData],
+}
+
 /// Which computers an app can be installed on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Platforms {
     MacAndWindows,
     MacOnly,
+    WindowsOnly,
     Iphone,
     Web,
 }
@@ -145,6 +158,7 @@ impl CatalogApp {
         match self.kind {
             Kind::Desktop(_) => Platforms::MacAndWindows,
             Kind::MacNative(_) => Platforms::MacOnly,
+            Kind::WindowsNative(_) => Platforms::WindowsOnly,
             Kind::Ios(_) => Platforms::Iphone,
             Kind::Web(_) => Platforms::Web,
         }
@@ -317,6 +331,17 @@ pub const APPS: &[CatalogApp] = &[
         }),
     },
     CatalogApp {
+        id: "truongradar",
+        name: "TruongRadar",
+        repo: "TruongRadar",
+        blurb: "Shows game sounds on screen for Deaf and hard-of-hearing players.",
+        kind: Kind::WindowsNative(WindowsNative {
+            uninstall_key: "IanTruong.TruongRadar_is1",
+            asset: "TruongRadar-Windows-Setup.exe",
+            extra_data: &[ExtraData::all(SettingsDir::LocalData("TruongRadar"))],
+        }),
+    },
+    CatalogApp {
         id: "truongcam",
         name: "TruongCam",
         repo: "TruongCam",
@@ -399,5 +424,8 @@ mod tests {
             "https://github.com/iant4093/TruongPhoto/releases/download/v1.0.2/x.zip"
         );
         assert!(find("truongcam").unwrap().feed_url().is_none());
+        let radar = find("truongradar").unwrap();
+        assert!(radar.feed_url().is_none());
+        assert_eq!(radar.platforms(), Platforms::WindowsOnly);
     }
 }

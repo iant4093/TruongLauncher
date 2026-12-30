@@ -17,6 +17,7 @@ export function checkedLine(at: number): string {
 const GROUPS: ReadonlyArray<readonly [AppView['kind'], string]> = [
   ['desktop', 'Mac and Windows'],
   ['mac', 'Mac only'],
+  ['windows', 'Windows only'],
   ['iphone', 'iPhone'],
   ['web', 'Website'],
 ];
