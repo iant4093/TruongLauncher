@@ -25,7 +25,7 @@ ok('found and update offered', /1\.0\.3 · Newest 1\.0\.4/.test(await card()));
 ok('open from the launcher', await button('Open')); await sleep(5000);
 const before = procs(); ok('running', before.includes('Programs\\TruongRadar\\TruongRadar.exe'), before);
 await p.click('Check now'); await sleep(4000); console.log(await card());
-ok('quit and update offered', await button('Quit and update'));
+ok('quit and update offered', await button('Quit and update')); await sleep(800); await p.shot('1b-ask'); await p.eval(`[...document.querySelectorAll('.confirm-dialog button,[role=alertdialog] button')].find(b=>b.innerText.trim()==='Quit and update').click()`);
 ok('updated', await until(async () => /1\.0\.4 · Up to date/.test(await card())), await card());
 await sleep(4000); const after = procs();
 ok('opened again on the new version', after && !after.startsWith('ERR') && after.split(' ')[0] !== before.split(' ')[0], after);
