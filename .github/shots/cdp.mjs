@@ -1,3 +1,4 @@
+/* eslint-disable */
 // Drives the installed app's real window through WebView2's debugging port and saves pictures.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { spawn, execSync } from 'node:child_process';

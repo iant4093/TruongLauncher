@@ -37,7 +37,7 @@ jobs:
           $exe.FullName
           Start-Process $exe.FullName -ArgumentList '/S' -Wait
           foreach ($h in 'HKLM','HKCU') { reg add "$h\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v "*" /t REG_SZ /d "--remote-debugging-port=9222 --remote-allow-origins=*" /f }
-      - run: node shots/radar.mjs
+      - run: node .github/shots/radar.mjs
         shell: pwsh
         env:
           SHOTS_OUT: out

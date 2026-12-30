@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
 import { launch, attach, installed, sleep } from './cdp.mjs';
